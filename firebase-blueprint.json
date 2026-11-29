@@ -541,7 +541,7 @@
     },
     "ChallengeVideo": {
       "title": "ChallengeVideo",
-      "description": "Vertical video entry for the 14-day MoodSpace Video Arena round (30-90s, <15MB, max 1 per user per round).",
+      "description": "Vertical video entry for the monthly MoodSpace Video Arena reward round (30-90s, <15MB, max 1 per user per month).",
       "type": "object",
       "properties": {
         "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
@@ -682,7 +682,7 @@
     },
     "CreatorSubscription": {
       "title": "CreatorSubscription",
-      "description": "Single $1/week Paystack Creator Pass membership supporting Pan-African currency auto-conversion (GHS, NGN, KES, ZAR, USD).",
+      "description": "Single monthly Paystack Creator Pass membership (GH₵20/month in Ghana, $2 USD/month outside Ghana with Pan-African/international currency support).",
       "type": "object",
       "properties": {
         "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
@@ -750,7 +750,7 @@
     },
     "/publicProfiles/{userId}/profileViews/{viewerId}": {
       "schema": { "$ref": "#/entities/ProfileView" },
-      "description": "Profile views readable exclusively by the profile owner with an active $1/week Creator Pass."
+      "description": "Profile views readable exclusively by the profile owner with an active monthly Creator Pass."
     },
     "/userPrivate/{userId}": {
       "schema": { "$ref": "#/entities/UserPrivate" },
@@ -786,7 +786,7 @@
     },
     "/challengeVideos/{videoId}": {
       "schema": { "$ref": "#/entities/ChallengeVideo" },
-      "description": "14-day round African video story entries (paid Creator Pass required to enter, 1 per user per round, 30-90s, <15MB)."
+      "description": "Monthly African video story entries competing for an anonymous surprise monthly reward (paid Creator Pass required to enter, 1 per user per month, 30-90s, <15MB)."
     },
     "/challengeVideos/{videoId}/chunks/{chunkId}": {
       "schema": { "$ref": "#/entities/ChallengeVideoChunk" },
@@ -818,7 +818,7 @@
     },
     "/creatorSubscriptions/{subId}": {
       "schema": { "$ref": "#/entities/CreatorSubscription" },
-      "description": "Single $1/week Paystack Creator Pass subscriptions."
+      "description": "Monthly Paystack Creator Pass subscriptions (GH₵20/month in Ghana, $2 USD/month outside Ghana)."
     }
   }
 }

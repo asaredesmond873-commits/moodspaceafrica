@@ -12,7 +12,8 @@ function getPaystackSecretKey(): string {
   return (process.env.PAYSTACK_SECRET_KEY || '').trim();
 }
 
-const USD_WEEKLY_PRICE = 1;
+const GHS_MONTHLY_PRICE = 20;
+const USD_MONTHLY_PRICE = 2;
 const SUPPORTED_CURRENCIES = ['GHS', 'NGN', 'KES', 'ZAR', 'USD'] as const;
 type SupportedCurrency = (typeof SUPPORTED_CURRENCIES)[number];
 
@@ -77,8 +78,14 @@ async function getUsdExchangeRates(): Promise<{
   return cachedRates;
 }
 
-function computeLocalWeeklyPrice(currency: SupportedCurrency, rate: number): number {
-  const raw = USD_WEEKLY_PRICE * rate;
+function computeLocalMonthlyPrice(currency: SupportedCurrency, rate: number): number {
+  if (currency === 'GHS') {
+    return GHS_MONTHLY_PRICE;
+  }
+  if (currency === 'USD') {
+    return USD_MONTHLY_PRICE;
+  }
+  const raw = USD_MONTHLY_PRICE * rate;
   if (currency === 'NGN' || currency === 'KES') {
     return Math.round(raw);
   }
@@ -95,7 +102,8 @@ async function startServer() {
 
   app.get('/api/paystack/config', (_req, res) => {
     res.json({
-      usdAmount: USD_WEEKLY_PRICE,
+      ghsAmount: GHS_MONTHLY_PRICE,
+      usdAmount: USD_MONTHLY_PRICE,
       publicKey: (process.env.VITE_PAYSTACK_PUBLIC_KEY || '').trim(),
       liveConfigured: Boolean(getPaystackSecretKey()),
     });
@@ -104,15 +112,16 @@ async function startServer() {
   app.get('/api/paystack/rates', async (_req, res) => {
     const { rates, source, fetchedAt } = await getUsdExchangeRates();
     const localPrices: Record<SupportedCurrency, number> = {
-      GHS: computeLocalWeeklyPrice('GHS', rates.GHS),
-      NGN: computeLocalWeeklyPrice('NGN', rates.NGN),
-      KES: computeLocalWeeklyPrice('KES', rates.KES),
-      ZAR: computeLocalWeeklyPrice('ZAR', rates.ZAR),
-      USD: USD_WEEKLY_PRICE,
+      GHS: GHS_MONTHLY_PRICE,
+      NGN: computeLocalMonthlyPrice('NGN', rates.NGN),
+      KES: computeLocalMonthlyPrice('KES', rates.KES),
+      ZAR: computeLocalMonthlyPrice('ZAR', rates.ZAR),
+      USD: USD_MONTHLY_PRICE,
     };
 
     res.json({
-      usdAmount: USD_WEEKLY_PRICE,
+      ghsAmount: GHS_MONTHLY_PRICE,
+      usdAmount: USD_MONTHLY_PRICE,
       rates,
       localPrices,
       source,
@@ -145,7 +154,7 @@ async function startServer() {
 
     const currency = body.currency;
     const { rates } = await getUsdExchangeRates();
-    const localAmount = computeLocalWeeklyPrice(currency, rates[currency]);
+    const localAmount = computeLocalMonthlyPrice(currency, rates[currency]);
     const amountSubunits = Math.round(localAmount * 100);
     const paystackSecret = getPaystackSecretKey();
     const publicKey = (process.env.VITE_PAYSTACK_PUBLIC_KEY || '').trim();
@@ -157,7 +166,8 @@ async function startServer() {
         reference: previewRef,
         currency,
         localAmount,
-        usdAmount: USD_WEEKLY_PRICE,
+        ghsAmount: GHS_MONTHLY_PRICE,
+        usdAmount: USD_MONTHLY_PRICE,
         publicKey,
       });
       return;
@@ -181,8 +191,9 @@ async function startServer() {
             uid,
             country,
             plan: 'creator_pass',
-            interval: 'weekly',
-            usdAmount: USD_WEEKLY_PRICE,
+            interval: 'monthly',
+            ghsAmount: GHS_MONTHLY_PRICE,
+            usdAmount: USD_MONTHLY_PRICE,
           },
         }),
       });
@@ -211,7 +222,8 @@ async function startServer() {
         authorizationUrl: payload.data.authorization_url || '',
         currency,
         localAmount,
-        usdAmount: USD_WEEKLY_PRICE,
+        ghsAmount: GHS_MONTHLY_PRICE,
+        usdAmount: USD_MONTHLY_PRICE,
         publicKey,
       });
     } catch {

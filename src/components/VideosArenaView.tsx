@@ -83,7 +83,7 @@ const DEFAULT_ARENA_CONFIG: ChallengeConfig = {
   winnerLocation: 'Accra, Ghana',
   winnerTitle: 'Voices Along the Coast — Pan-African Rhythm',
   winnerThumbnailUrl: '',
-  winnerRoundLabel: 'Last Round',
+  winnerRoundLabel: 'Last Month',
   winnerPrizeGhs: CHALLENGE_LIMITS.PRIZE_GHS,
   updatedAt: null,
 };
@@ -189,9 +189,10 @@ export function VideosArenaView({
     [roundVideos, user]
   );
 
-  // Following & Saved scopes pull across all rounds so friends' and bookmarked stories stay visible
+  // Following & Saved scopes pull across all months; For You showcases current month or all stories if new month just started
   const effectiveScope = mode === 'following' ? 'following' : feedScope;
-  const baseVideoList = effectiveScope === 'for_you' ? roundVideos : allVideos;
+  const baseVideoList =
+    effectiveScope === 'for_you' ? (roundVideos.length > 0 ? roundVideos : allVideos) : allVideos;
 
   const filteredVideos = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -380,7 +381,7 @@ export function VideosArenaView({
         winnerRoundLabel: round.label,
         winnerPrizeGhs: CHALLENGE_LIMITS.PRIZE_GHS,
       });
-      onNotify(`${video.authorName} crowned as this round's Champion!`);
+      onNotify(`${video.authorName} crowned as this month's Champion!`);
     } catch {
       onNotify('Could not save winner spotlight.');
     }
@@ -756,16 +757,19 @@ export function VideosArenaView({
           {/* Calm Desktop Sidebar (Hidden on Mobile so Mobile Feed is Pure TikTok-Style) */}
           <aside className="hidden lg:block lg:col-span-5 space-y-5 lg:sticky lg:top-20">
             <section
-              aria-label="Storyteller Reward and Daily Vote"
+              aria-label="Monthly Surprise Reward and Daily Vote"
               className="bg-white border border-[#E7E5E0] rounded-2xl p-5 space-y-4"
             >
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <p className="text-xs font-medium text-[#5E5D59]">
-                    {round.label} Storyteller Reward
+                    {round.label} Monthly Reward
                   </p>
                   <p className="font-display text-xl font-bold text-[#141413]">
-                    Round Champion Award
+                    Surprise Monthly Reward
+                  </p>
+                  <p className="text-[11px] text-[#5E5D59] mt-0.5">
+                    Anonymous reward amount — revealed as a surprise to the monthly winner.
                   </p>
                 </div>
                 <div className="w-10 h-10 rounded-xl bg-[#FEF3C7] text-[#D97706] flex items-center justify-center shrink-0">
@@ -813,7 +817,7 @@ export function VideosArenaView({
                     onClick={onOpenSubscribe}
                     className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-[#0E7C5B] text-white text-xs font-semibold hover:bg-[#095E44] cursor-pointer"
                   >
-                    Subscribe ($1/wk)
+                    Subscribe (GH₵20 / $2 mo)
                   </button>
                 )}
               </div>

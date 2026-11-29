@@ -320,22 +320,59 @@ export function VideoReelCard({
     return `https://wa.me/?text=${encodeURIComponent(message)}`;
   })();
 
+  const copyStoryLink = async (url: string): Promise<boolean> => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(url);
+        return true;
+      }
+    } catch {
+      // Fallback for restricted iframe clipboard contexts
+    }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const copied = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return copied;
+    } catch {
+      return false;
+    }
+  };
+
   const handleShare = async () => {
     const shareUrl = getStoryDeepLink();
-    try {
-      if (navigator.share) {
+    let shared = false;
+    if (navigator.share) {
+      try {
         await navigator.share({
           title: `${video.title} on MoodSpace Africa`,
           text: `Watch ${video.authorName}'s African story on MoodSpace Africa!`,
           url: shareUrl,
         });
-      } else if (navigator.clipboard) {
-        await navigator.clipboard.writeText(shareUrl);
-        onNotify('Story link copied!');
+        shared = true;
+      } catch (err) {
+        if (err instanceof Error && err.name === 'AbortError') {
+          return;
+        }
       }
+    }
+
+    if (!shared) {
+      const copied = await copyStoryLink(shareUrl);
+      if (copied) {
+        onNotify('Story link copied! Share it with friends.');
+        shared = true;
+      }
+    }
+
+    if (shared) {
       await incrementChallengeVideoShare(video.id);
-    } catch {
-      // Cancelled share or clipboard fallback
     }
   };
 
@@ -690,23 +727,63 @@ export function VideoReelCard({
         </div>
       </div>
 
-      {/* Footer: Free Daily Vote, Share to WhatsApp & Storyteller Profile */}
-      <div className="px-4 py-2.5 bg-white border-t border-[#E7E5E0] flex items-center justify-between gap-2 flex-wrap text-xs">
-        <button
-          type="button"
-          onClick={() => void handleVoteClick()}
-          disabled={voteBusy}
-          className={`min-h-[36px] px-2.5 py-1 rounded-lg font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
-            hasVotedThisVideo
-              ? 'bg-[#ECFDF5] text-[#0E7C5B]'
-              : 'text-[#5E5D59] hover:bg-[#FAF9F7] hover:text-[#141413]'
-          }`}
-        >
-          <ThumbsUp className="w-3.5 h-3.5" />
-          <span className="tabular-nums">
-            {hasVotedThisVideo ? 'Voted Today' : `Vote (${video.votesCount})`}
-          </span>
-        </button>
+      {/* Action Bar: Like, Comment, Share, Vote, WhatsApp & Profile */}
+      <div className="px-3.5 py-2.5 bg-white border-t border-[#E7E5E0] flex items-center justify-between gap-1.5 flex-wrap text-xs">
+        <div className="flex items-center gap-1 flex-wrap">
+          <button
+            type="button"
+            onClick={() => void handleLike()}
+            disabled={likeBusy}
+            aria-pressed={liked}
+            className={`min-h-[36px] px-2.5 py-1 rounded-lg font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+              liked
+                ? 'bg-[#FEF2F2] text-[#DC2626]'
+                : 'text-[#5E5D59] hover:bg-[#FAF9F7] hover:text-[#141413]'
+            }`}
+          >
+            <Heart className={`w-3.5 h-3.5 ${liked ? 'fill-current' : ''}`} />
+            <span className="tabular-nums">Like ({formatCompactCount(video.likesCount)})</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleOpenAndFocusComments}
+            aria-expanded={commentsOpen}
+            className={`min-h-[36px] px-2.5 py-1 rounded-lg font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+              commentsOpen
+                ? 'bg-[#ECFDF5] text-[#0E7C5B]'
+                : 'text-[#5E5D59] hover:bg-[#FAF9F7] hover:text-[#141413]'
+            }`}
+          >
+            <MessageCircle className="w-3.5 h-3.5" />
+            <span className="tabular-nums">Comment ({formatCompactCount(video.commentsCount)})</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => void handleShare()}
+            className="min-h-[36px] px-2.5 py-1 rounded-lg font-semibold inline-flex items-center gap-1.5 text-[#5E5D59] hover:bg-[#FAF9F7] hover:text-[#141413] cursor-pointer transition-colors"
+          >
+            <Share2 className="w-3.5 h-3.5" />
+            <span className="tabular-nums">Share ({formatCompactCount(video.sharesCount)})</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => void handleVoteClick()}
+            disabled={voteBusy}
+            className={`min-h-[36px] px-2.5 py-1 rounded-lg font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+              hasVotedThisVideo
+                ? 'bg-[#ECFDF5] text-[#0E7C5B]'
+                : 'text-[#5E5D59] hover:bg-[#FAF9F7] hover:text-[#141413]'
+            }`}
+          >
+            <ThumbsUp className="w-3.5 h-3.5" />
+            <span className="tabular-nums">
+              {hasVotedThisVideo ? 'Voted Today' : `Vote (${video.votesCount})`}
+            </span>
+          </button>
+        </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
           <a

@@ -92,12 +92,12 @@ export function VideoUploadModal({
     setError(null);
 
     if (!hasCreatorPass) {
-      setError('An active $1/week Creator Pass is required to upload a story and enter to win the prize.');
+      setError('An active monthly Creator Pass (GH₵20 in Ghana or $2 outside Ghana) is required to upload a story and compete for the surprise reward.');
       return;
     }
 
     if (existingEntry) {
-      setError('You have already uploaded your 1 story video for this 14-day round.');
+      setError('You have already uploaded your 1 story video for this month.');
       return;
     }
 
@@ -173,7 +173,7 @@ export function VideoUploadModal({
 
         <div className="p-5 space-y-4">
           <div className="flex items-center justify-between text-xs text-[#5E5D59] bg-[#FAF9F7] border border-[#E7E5E0] rounded-xl px-3.5 py-2.5">
-            <span>1 story per 14 days</span>
+            <span>1 story per month</span>
             <span aria-hidden="true">·</span>
             <span>30s to 90s</span>
             <span aria-hidden="true">·</span>
@@ -191,7 +191,7 @@ export function VideoUploadModal({
                     Subscribe to Post &amp; Enter to Win
                   </h3>
                   <p className="text-xs text-[#5E5D59] leading-relaxed">
-                    Free members can watch, like, comment, follow, and vote. Only subscribed Creator Pass members ($1/week via Paystack) can post a story to compete for the prize.
+                    Free members can watch, like, comment, share, follow, and vote. Only subscribed Creator Pass members (GH₵20/month in Ghana or $2/month outside Ghana via Paystack) can post a story to compete for the monthly surprise reward.
                   </p>
                 </div>
               </div>
@@ -199,7 +199,7 @@ export function VideoUploadModal({
               <ul className="space-y-2 text-xs text-[#353431] bg-white border border-[#E7E5E0] rounded-xl p-3.5">
                 <li className="flex items-center gap-2">
                   <Trophy className="w-4 h-4 text-[#0E7C5B] shrink-0" />
-                  <span>Post your African story video &amp; enter to win the prize</span>
+                  <span>Post your African story video &amp; compete for a surprise monthly reward</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <BadgeCheck className="w-4 h-4 text-[#0E7C5B] shrink-0" />
@@ -227,7 +227,7 @@ export function VideoUploadModal({
                   }}
                   className="flex-[1.5] min-h-[44px] px-4 py-2.5 text-sm font-semibold text-white bg-[#0E7C5B] rounded-xl hover:bg-[#095E44] cursor-pointer"
                 >
-                  Subscribe · $1/wk
+                  Subscribe · GH₵20 / $2 mo
                 </button>
               </div>
             </div>
@@ -240,7 +240,7 @@ export function VideoUploadModal({
                     Your {round.label} story is already live
                   </p>
                   <p className="text-xs text-[#5E5D59]">
-                    Each storyteller can upload 1 video per 14-day round. Share it so viewers across Africa can watch and vote for your story!
+                    Each storyteller can upload 1 video per month. Share it so viewers can watch, like, comment, and vote for your story!
                   </p>
                 </div>
               </div>

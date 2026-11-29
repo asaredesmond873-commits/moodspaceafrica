@@ -43,7 +43,7 @@ const DEFAULT_CONFIG: ChallengeConfig = {
   winnerLocation: 'Accra, Ghana',
   winnerTitle: 'Voices Along the Coast — Pan-African Rhythm',
   winnerThumbnailUrl: '',
-  winnerRoundLabel: 'Previous Round',
+  winnerRoundLabel: 'Last Month',
   winnerPrizeGhs: CHALLENGE_LIMITS.PRIZE_GHS,
   updatedAt: null,
 };
@@ -185,7 +185,7 @@ export async function uploadChallengeVideo(
   if (existingSnap.exists()) {
     const existingData = existingSnap.data() as ChallengeVideo;
     if (existingData.videoReady) {
-      throw new Error('You already uploaded your 1 video for this 14-day round.');
+      throw new Error('You already uploaded your 1 video for this monthly reward round.');
     }
     await deleteChallengeVideo(videoId);
   }
@@ -530,7 +530,7 @@ export async function toggleSavedVideo(
   }
 }
 
-// --- Single $1/week Paystack Creator Pass Subscription ---
+// --- Single Monthly Paystack Creator Pass Subscription (GH₵20 Ghana / $2 Outside Ghana) ---
 
 export function subscribeMySubscriptions(
   uid: string,
@@ -577,7 +577,7 @@ export async function activateCreatorPassSubscription(input: {
     if (existing.exists()) {
       batch.update(ref, {
         status: 'active',
-        usdAmount: SUBSCRIPTION_PLANS.USD_WEEKLY,
+        usdAmount: SUBSCRIPTION_PLANS.USD_MONTHLY,
         currency: input.currency,
         localAmount: input.localAmount,
         country: cleanCountry,
@@ -593,7 +593,7 @@ export async function activateCreatorPassSubscription(input: {
         targetId: SUBSCRIPTION_PLANS.PLAN_ID,
         targetName: SUBSCRIPTION_PLANS.PLAN_NAME,
         planType: 'creator_pass',
-        usdAmount: SUBSCRIPTION_PLANS.USD_WEEKLY,
+        usdAmount: SUBSCRIPTION_PLANS.USD_MONTHLY,
         currency: input.currency,
         localAmount: input.localAmount,
         country: cleanCountry,

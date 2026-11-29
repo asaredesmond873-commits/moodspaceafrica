@@ -104,7 +104,7 @@ export function WinnerSpotlightCard({
 
       ctx.fillStyle = '#A7F3D0';
       ctx.font = '600 11px sans-serif';
-      ctx.fillText('Round Champion', cx, h * 0.91);
+      ctx.fillText('Monthly Champion', cx, h * 0.91);
 
       if (reelPlaying) {
         phase += 0.04;
@@ -217,7 +217,7 @@ export function WinnerSpotlightCard({
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-1.5 text-xs font-semibold text-[#D97706]">
                 <Trophy className="w-4 h-4 shrink-0" />
-                <span>Previous Winner · {config.winnerRoundLabel || 'Last Round'}</span>
+                <span>Previous Winner · {config.winnerRoundLabel || 'Last Month'}</span>
               </div>
               <button
                 type="button"
@@ -247,7 +247,7 @@ export function WinnerSpotlightCard({
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#E7E5E0]">
             <div className="flex items-center gap-2 text-xs">
               <Award className="w-4 h-4 text-[#0E7C5B]" />
-              <span className="font-semibold text-[#0E7C5B]">Round Champion Award</span>
+              <span className="font-semibold text-[#0E7C5B]">Monthly Surprise Reward</span>
             </div>
 
             {isAdmin && sortedBySupport.length > 0 && (

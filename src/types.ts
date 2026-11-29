@@ -223,6 +223,7 @@ export const AFRICAN_PAYSTACK_COUNTRIES: readonly AfricanCountryOption[] = [
   { country: 'Namibia', currency: 'USD', symbol: '$' },
   { country: 'DR Congo', currency: 'USD', symbol: '$' },
   { country: 'Other African Country', currency: 'USD', symbol: '$' },
+  { country: 'Outside Africa / International', currency: 'USD', symbol: '$' },
 ] as const;
 
 export const CURRENCY_SYMBOLS: Record<PaystackCurrency, string> = {
@@ -266,9 +267,10 @@ export interface ProfileViewRecord {
 export const SUBSCRIPTION_PLANS = {
   PLAN_ID: 'moodspace_pass',
   PLAN_NAME: 'MoodSpace Creator Pass',
-  USD_WEEKLY: 1,
-  DURATION_DAYS: 7,
-  DURATION_MS: 7 * 24 * 60 * 60 * 1000,
+  GHS_MONTHLY: 20,
+  USD_MONTHLY: 2,
+  DURATION_DAYS: 30,
+  DURATION_MS: 30 * 24 * 60 * 60 * 1000,
 } as const;
 
 export interface ChallengeVideo {
@@ -331,7 +333,7 @@ export interface ChallengeConfig {
 }
 
 export const CHALLENGE_LIMITS = {
-  ROUND_DAYS: 14,
+  ROUND_DAYS: 30,
   MIN_DURATION_SEC: 30,
   MAX_DURATION_SEC: 90,
   MAX_FILE_BYTES: 15 * 1024 * 1024, // strictly < 15MB (15,728,640 bytes)
@@ -341,5 +343,5 @@ export const CHALLENGE_LIMITS = {
   CAPTION_MAX: 400,
   COMMENT_MAX: 500,
   THUMBNAIL_MAX: 195000,
-  PRIZE_GHS: 300,
+  PRIZE_GHS: 0,
 } as const;

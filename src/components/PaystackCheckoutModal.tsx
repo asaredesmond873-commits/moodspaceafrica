@@ -32,6 +32,7 @@ interface PaystackCheckoutModalProps {
 }
 
 interface RatesPayload {
+  ghsAmount?: number;
   usdAmount: number;
   localPrices: Record<PaystackCurrency, number>;
   source: 'live' | 'fallback';
@@ -39,11 +40,11 @@ interface RatesPayload {
 }
 
 const DEFAULT_LOCAL_PRICES: Record<PaystackCurrency, number> = {
-  GHS: 15.5,
-  NGN: 1600,
-  KES: 130,
-  ZAR: 18.5,
-  USD: 1,
+  GHS: 20,
+  NGN: 3200,
+  KES: 260,
+  ZAR: 37,
+  USD: 2,
 };
 
 interface PaystackPopInstance {
@@ -88,7 +89,8 @@ export function PaystackCheckoutModal({
     detectPaystackCountryFromLocation(profile?.location || '')
   );
   const [rates, setRates] = useState<RatesPayload>({
-    usdAmount: SUBSCRIPTION_PLANS.USD_WEEKLY,
+    ghsAmount: SUBSCRIPTION_PLANS.GHS_MONTHLY,
+    usdAmount: SUBSCRIPTION_PLANS.USD_MONTHLY,
     localPrices: DEFAULT_LOCAL_PRICES,
     source: 'fallback',
     liveConfigured: false,
@@ -132,7 +134,10 @@ export function PaystackCheckoutModal({
     );
   }, [selectedCountry]);
 
-  const localAmount = rates.localPrices[countryMeta.currency] ?? DEFAULT_LOCAL_PRICES[countryMeta.currency];
+  const isGhanaSelected = countryMeta.currency === 'GHS';
+  const localAmount = isGhanaSelected
+    ? SUBSCRIPTION_PLANS.GHS_MONTHLY
+    : (rates.localPrices[countryMeta.currency] ?? DEFAULT_LOCAL_PRICES[countryMeta.currency]);
   const formattedLocalPrice = formatLocalCurrencyPrice(
     localAmount,
     CURRENCY_SYMBOLS[countryMeta.currency],
@@ -275,7 +280,7 @@ export function PaystackCheckoutModal({
               Subscribe · MoodSpace Creator Pass
             </h2>
             <p className="text-xs text-[#5E5D59]">
-              $1 / week · Powered by Paystack across Africa
+              GH₵20 / month in Ghana · $2 / month outside Ghana
             </p>
           </div>
           <button
@@ -295,7 +300,7 @@ export function PaystackCheckoutModal({
               Creator Pass Active
             </h3>
             <p className="text-sm text-[#5E5D59]">
-              You can now upload story videos to enter the prize round, carry your Verified Creator badge, and see who viewed your profile.
+              You can now upload story videos to compete for the monthly surprise reward, carry your Verified Creator badge, and see who viewed your profile.
             </p>
           </div>
         ) : pendingAuthUrl ? (
@@ -352,14 +357,20 @@ export function PaystackCheckoutModal({
             <div className="bg-[#FAF9F7] border border-[#E7E5E0] rounded-xl p-4 space-y-3">
               <div className="flex items-baseline justify-between gap-3">
                 <div>
-                  <p className="text-xs font-semibold text-[#0E7C5B]">Weekly Membership</p>
+                  <p className="text-xs font-semibold text-[#0E7C5B]">
+                    {isGhanaSelected ? 'Ghana Monthly Rate' : 'International Monthly Rate'}
+                  </p>
                   <p className="font-display text-lg font-bold text-[#141413]">
-                    $1 USD / week
+                    {isGhanaSelected ? 'GH₵20 / month' : '$2 USD / month'}
                   </p>
                 </div>
                 <div className="text-right">
                   <p className="text-[11px] text-[#5E5D59]">
-                    {ratesLoading ? 'Converting...' : `Converted (${countryMeta.currency})`}
+                    {isGhanaSelected
+                      ? 'Fixed Ghana rate'
+                      : ratesLoading
+                        ? 'Converting...'
+                        : `You pay (${countryMeta.currency})`}
                   </p>
                   <p className="font-display text-lg font-bold text-[#0E7C5B] tabular-nums">
                     {formattedLocalPrice}
@@ -370,7 +381,7 @@ export function PaystackCheckoutModal({
               <ul className="space-y-2 pt-2 border-t border-[#E7E5E0] text-xs text-[#353431]">
                 <li className="flex items-center gap-2">
                   <Trophy className="w-4 h-4 text-[#0E7C5B] shrink-0" />
-                  <span>Post story videos to enter and win round prizes</span>
+                  <span>Post story videos to compete for a surprise monthly reward</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <BadgeCheck className="w-4 h-4 text-[#0E7C5B] shrink-0" />
@@ -386,7 +397,7 @@ export function PaystackCheckoutModal({
             {/* Country & Auto Currency Selector */}
             <div className="space-y-1.5">
               <label htmlFor="paystack-country" className="block text-xs font-semibold text-[#141413]">
-                African Country &amp; Local Currency
+                Country &amp; Local Currency
               </label>
               <div className="relative">
                 <Globe2 className="w-4 h-4 text-[#0E7C5B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -404,7 +415,7 @@ export function PaystackCheckoutModal({
                 </select>
               </div>
               <p className="text-[11px] text-[#5E5D59]">
-                Auto-converts $1 USD to Ghana (GHS), Nigeria (NGN), Kenya (KES), South Africa (ZAR), or USD across Africa.
+                GH₵20/month for Ghana · $2 USD/month outside Ghana (auto-converts to NGN, KES, ZAR, or USD).
               </p>
             </div>
 
@@ -456,7 +467,7 @@ export function PaystackCheckoutModal({
                 <span>
                   {submitting
                     ? 'Connecting Paystack...'
-                    : `Subscribe · ${formattedLocalPrice}/wk`}
+                    : `Subscribe · ${formattedLocalPrice}/mo`}
                 </span>
               </button>
             </div>

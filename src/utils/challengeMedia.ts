@@ -1,8 +1,5 @@
 import { CHALLENGE_LIMITS, type AfricanRegion, type ChallengeVideo } from '../types';
 
-const ROUND_EPOCH_MS = Date.UTC(2026, 10, 16, 0, 0, 0); // 2026-11-16T00:00:00Z
-const ROUND_DURATION_MS = CHALLENGE_LIMITS.ROUND_DAYS * 24 * 60 * 60 * 1000;
-
 export interface ChallengeRoundInfo {
   roundNumber: number;
   roundId: string;
@@ -12,16 +9,22 @@ export interface ChallengeRoundInfo {
 }
 
 export function getCurrentChallengeRound(nowMs = Date.now()): ChallengeRoundInfo {
-  const roundNumber = Math.max(
-    1,
-    Math.floor((nowMs - ROUND_EPOCH_MS) / ROUND_DURATION_MS) + 1
-  );
-  const startMs = ROUND_EPOCH_MS + (roundNumber - 1) * ROUND_DURATION_MS;
-  const endMs = startMs + ROUND_DURATION_MS;
+  const now = new Date(nowMs);
+  const year = now.getUTCFullYear();
+  const monthIndex = now.getUTCMonth();
+  const monthStr = String(monthIndex + 1).padStart(2, '0');
+  const startMs = Date.UTC(year, monthIndex, 1, 0, 0, 0);
+  const endMs = Date.UTC(year, monthIndex + 1, 1, 0, 0, 0);
+  const roundNumber = Math.max(1, (year - 2026) * 12 + monthIndex + 1);
+  const label = now.toLocaleString('en-US', {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
   return {
     roundNumber,
-    roundId: `round_${roundNumber}`,
-    label: `Round ${roundNumber}`,
+    roundId: `month_${year}_${monthStr}`,
+    label,
     startMs,
     endMs,
   };
@@ -149,7 +152,8 @@ export function detectPaystackCountryFromLocation(location: string): string {
   if (loc.includes('botswana') || loc.includes('gaborone')) return 'Botswana';
   if (loc.includes('namibia') || loc.includes('windhoek')) return 'Namibia';
   if (loc.includes('congo') || loc.includes('kinshasa')) return 'DR Congo';
-  return 'Ghana';
+  if (loc.includes('africa')) return 'Other African Country';
+  return 'Outside Africa / International';
 }
 
 export function formatLocalCurrencyPrice(amount: number, symbol: string, currency: string): string {

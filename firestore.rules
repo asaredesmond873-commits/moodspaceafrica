@@ -413,9 +413,10 @@ service cloud.firestore {
         && isValidId(data.targetId) && data.targetId == 'moodspace_pass'
         && data.targetName is string && data.targetName.size() >= 1 && data.targetName.size() <= 80
         && data.planType == 'creator_pass'
-        && data.usdAmount is int && data.usdAmount == 1
+        && data.usdAmount is int && data.usdAmount == 2
         && data.currency in ['GHS', 'NGN', 'KES', 'ZAR', 'USD']
         && data.localAmount is number && data.localAmount > 0
+        && (data.currency != 'GHS' || data.localAmount == 20)
         && data.country is string && data.country.size() >= 2 && data.country.size() <= 80
         && data.paymentProvider == 'Paystack'
         && data.paystackReference is string && data.paystackReference.size() >= 4 && data.paystackReference.size() <= 120

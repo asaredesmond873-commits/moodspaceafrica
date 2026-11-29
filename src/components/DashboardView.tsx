@@ -100,7 +100,7 @@ const DEFAULT_CONFIG: ChallengeConfig = {
   winnerLocation: 'Accra, Ghana',
   winnerTitle: 'Voices Along the Coast — Pan-African Rhythm',
   winnerThumbnailUrl: '',
-  winnerRoundLabel: 'Last Round',
+  winnerRoundLabel: 'Last Month',
   winnerPrizeGhs: CHALLENGE_LIMITS.PRIZE_GHS,
   updatedAt: null,
 };
@@ -290,7 +290,7 @@ export function DashboardView({
         winnerRoundLabel: round.label,
         winnerPrizeGhs: CHALLENGE_LIMITS.PRIZE_GHS,
       });
-      onNotify(`${video.authorName} crowned as this round's Champion!`);
+      onNotify(`${video.authorName} crowned as this month's Champion!`);
     } catch {
       onNotify('Could not save winner selection.');
     } finally {
@@ -415,7 +415,7 @@ export function DashboardView({
             Sign in to your Creator Studio
           </h1>
           <p className="text-sm text-[#5E5D59]">
-            Watch African video stories, track votes and leaderboard standings, manage your $1/week Creator Pass, and see who viewed your profile.
+            Watch African video stories, track votes and leaderboard standings, manage your monthly Creator Pass (GH₵20 in Ghana or $2 outside Ghana), and see who viewed your profile.
           </p>
           <button
             type="button"
@@ -723,8 +723,8 @@ export function DashboardView({
                 <p className="text-sm font-semibold text-[#141413]">No video stories uploaded yet</p>
                 <p className="text-xs text-[#5E5D59]">
                   {hasCreatorPass
-                    ? 'Upload a 30s–90s video under 15 MB to enter the prize round.'
-                    : 'Subscribe to the Creator Pass in your Profile to upload a video and enter the prize round.'}
+                    ? 'Upload a 30s–90s video under 15 MB to compete for the monthly surprise reward.'
+                    : 'Subscribe to the Creator Pass in your Profile to upload a video and compete for the monthly surprise reward.'}
                 </p>
               </div>
             ) : (
@@ -965,7 +965,7 @@ export function DashboardView({
               <div className="flex items-center gap-2">
                 <BadgeCheck className="w-5 h-5 text-[#0E7C5B]" />
                 <h2 className="font-display text-base font-bold text-[#141413]">
-                  MoodSpace Creator Pass · $1 / week
+                  MoodSpace Creator Pass · GH₵20 / mo (Ghana) · $2 / mo (Outside Ghana)
                 </h2>
               </div>
               {hasCreatorPass && activePass ? (
@@ -986,7 +986,7 @@ export function DashboardView({
                 </div>
               ) : (
                 <p className="text-xs text-[#5E5D59]">
-                  Powered by Paystack across Africa (auto-converts to GHS, NGN, KES, ZAR, or USD). Unlock posting videos to win round prizes, a Verified Creator badge, and seeing who viewed your profile.
+                  GH₵20/month in Ghana or $2/month outside Ghana via Paystack (auto-converts to NGN, KES, ZAR, or USD). Unlock posting videos for the monthly surprise reward, a Verified Creator badge, and seeing who viewed your profile.
                 </p>
               )}
             </div>
@@ -1033,7 +1033,7 @@ export function DashboardView({
               <div className="py-8 text-center space-y-3">
                 <Lock className="w-7 h-7 text-[#5E5D59] mx-auto" />
                 <p className="text-xs text-[#5E5D59] max-w-sm mx-auto">
-                  Subscribe to the $1/week Creator Pass to see everyone who viewed your profile, enter story rounds to win prizes, and carry a Verified Creator badge.
+                  Subscribe to the monthly Creator Pass (GH₵20/mo in Ghana, $2/mo outside Ghana) to see everyone who viewed your profile, compete for the monthly surprise reward, and carry a Verified Creator badge.
                 </p>
                 <button
                   type="button"
@@ -1355,7 +1355,7 @@ export function DashboardView({
                 </p>
               </div>
               <span className="text-xs font-semibold text-[#0E7C5B] bg-[#ECFDF5] border border-[#A7F3D0] px-3 py-1.5 rounded-lg">
-                Round Champion Pick
+                Monthly Surprise Reward
               </span>
             </div>
 
