@@ -50,6 +50,7 @@ export function VideoUploadModal({
 
   const hasPremiumAccess = hasCreatorPass || isAdmin;
   const hitFreeLimit = !hasPremiumAccess && userTotalPostsCount >= SUBSCRIPTION_PLANS.FREE_POST_LIMIT;
+  const remainingFreePosts = Math.max(0, SUBSCRIPTION_PLANS.FREE_POST_LIMIT - userTotalPostsCount);
 
   useEffect(() => {
     return () => {
@@ -161,9 +162,12 @@ export function VideoUploadModal({
             <div className="w-9 h-9 rounded-lg bg-[#ECFDF5] border border-[#A7F3D0] flex items-center justify-center text-[#0E7C5B]">
               <Video className="w-4 h-4" />
             </div>
-            <h2 id="video-upload-title" className="font-display text-base font-bold text-[#141413]">
-              Upload Story ({round.label})
-            </h2>
+            <div>
+              <h2 id="video-upload-title" className="font-display text-base font-bold text-[#141413]">
+                Upload Story ({round.label})
+              </h2>
+              <p className="text-xs text-[#5E5D59]">Share a 30s–90s African video story</p>
+            </div>
           </div>
           <button
             type="button"
@@ -195,7 +199,7 @@ export function VideoUploadModal({
                   Creator Pass Required
                 </h3>
                 <p className="text-xs text-[#5E5D59]">
-                  GH₵20/mo (Ghana) · $2/mo (Outside Ghana)
+                  2 free posts used. Subscribe to keep posting · GH₵20/mo (Ghana) · $2/mo (Outside Ghana)
                 </p>
               </div>
 
@@ -221,6 +225,11 @@ export function VideoUploadModal({
             </div>
           ) : (
             <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
+              {!hasPremiumAccess && (
+                <p className="text-xs text-[#5E5D59]">
+                  {remainingFreePosts} free {remainingFreePosts === 1 ? 'post' : 'posts'} left before Creator Pass.
+                </p>
+              )}
 
               <label
                 htmlFor="challenge-video-file"

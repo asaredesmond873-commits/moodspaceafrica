@@ -560,6 +560,9 @@ export function DashboardView({
           <h1 className="font-display text-2xl font-bold text-[#141413]">
             Creator Studio
           </h1>
+          <p className="text-sm text-[#5E5D59]">
+            Manage your stories, analytics, and Creator Pass.
+          </p>
           <button
             type="button"
             disabled={authBusy}
@@ -775,9 +778,14 @@ export function DashboardView({
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <BarChart3 className="w-5 h-5 text-[#0E7C5B]" />
-                <h2 className="font-display text-base font-bold text-[#141413]">
-                  Creator Insights
-                </h2>
+                <div>
+                  <h2 className="font-display text-base font-bold text-[#141413]">
+                    Creator Insights
+                  </h2>
+                  <p className="text-xs text-[#5E5D59]">
+                    Engagement rate, top story, and CSV export
+                  </p>
+                </div>
               </div>
 
               {hasPremiumAccess ? (
@@ -887,6 +895,7 @@ export function DashboardView({
                 <p className="font-display text-3xl font-bold text-[#141413] tabular-nums">
                   {supporterStreak.count} {supporterStreak.count === 1 ? 'day' : 'days'}
                 </p>
+                <p className="text-xs text-[#5E5D59]">Vote daily to grow your streak.</p>
               </div>
               <div className="flex items-center gap-2">
                 <button
@@ -910,9 +919,14 @@ export function DashboardView({
           {/* Story Performance Table */}
           <section className="bg-white border border-[#E7E5E0] rounded-2xl overflow-hidden">
             <div className="px-5 py-4 border-b border-[#E7E5E0] flex items-center justify-between gap-3">
-              <h2 className="font-display text-base font-bold text-[#141413]">
-                Story Performance
-              </h2>
+              <div>
+                <h2 className="font-display text-base font-bold text-[#141413]">
+                  Story Performance
+                </h2>
+                <p className="text-xs text-[#5E5D59]">
+                  Views, votes, likes, comments, and shares
+                </p>
+              </div>
               <button
                 type="button"
                 onClick={onUploadStory}
@@ -1292,7 +1306,7 @@ export function DashboardView({
                 <p className="text-xs text-[#0E7C5B] font-semibold">Admin Access</p>
               ) : (
                 <p className="text-xs text-[#5E5D59]">
-                  {freePostsRemaining} of 2 free posts left
+                  {freePostsRemaining} of 2 free posts left · Subscribe for unlimited posts &amp; profile views.
                 </p>
               )}
             </div>
@@ -1338,6 +1352,9 @@ export function DashboardView({
             {!hasPremiumAccess ? (
               <div className="py-8 text-center space-y-3">
                 <Lock className="w-7 h-7 text-[#5E5D59] mx-auto" />
+                <p className="text-xs text-[#5E5D59]">
+                  Subscribe to see who visited your profile.
+                </p>
                 <button
                   type="button"
                   onClick={onOpenSubscribe}
@@ -1401,9 +1418,14 @@ export function DashboardView({
       {activeTab === 'verification' && (
         <section className="bg-white border border-[#E7E5E0] rounded-2xl p-5 sm:p-6 space-y-5 max-w-2xl">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="font-display text-lg font-bold text-[#141413]">
-              Creator Verification
-            </h2>
+            <div>
+              <h2 className="font-display text-lg font-bold text-[#141413]">
+                Creator Verification
+              </h2>
+              <p className="text-xs text-[#5E5D59]">
+                Apply for a verified storyteller badge.
+              </p>
+            </div>
             <ShieldCheck className="w-6 h-6 text-[#0E7C5B] shrink-0" />
           </div>
 
@@ -1833,9 +1855,14 @@ export function DashboardView({
       {/* TAB: PROFILE & REGION */}
       {activeTab === 'profile' && (
         <section className="bg-white border border-[#E7E5E0] rounded-2xl p-5 sm:p-6 max-w-2xl space-y-5">
-          <h2 className="font-display text-lg font-bold text-[#141413]">
-            Profile &amp; Region
-          </h2>
+          <div>
+            <h2 className="font-display text-lg font-bold text-[#141413]">
+              Profile &amp; Region
+            </h2>
+            <p className="text-xs text-[#5E5D59]">
+              Set your city and bio for regional discovery.
+            </p>
+          </div>
 
           <form onSubmit={(e) => void handleSaveProfile(e)} className="space-y-4">
             <div className="flex items-center gap-4">

@@ -276,6 +276,9 @@ export function PaystackCheckoutModal({
             <h2 id="paystack-modal-title" className="font-display text-base font-bold text-[#141413]">
               Creator Pass
             </h2>
+            <p className="text-xs text-[#5E5D59]">
+              Unlimited posts, verified badge &amp; profile views
+            </p>
           </div>
           <button
             type="button"

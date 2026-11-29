@@ -461,11 +461,11 @@ function MoodSpaceShell() {
                 Firebase API Key Required
               </h1>
               <p className="text-sm text-[#5E5D59]">
-                Set{' '}
+                Add{' '}
                 <code className="px-1.5 py-0.5 bg-[#FAF9F7] border border-[#E7E5E0] rounded text-xs font-mono text-[#141413]">
                   VITE_FIREBASE_API_KEY
                 </code>{' '}
-                in Secrets to connect.
+                in AI Studio Secrets to connect.
               </p>
             </div>
           </div>
@@ -476,9 +476,14 @@ function MoodSpaceShell() {
         ) : !user ? (
           <div className="max-w-sm mx-auto px-4 sm:px-6 py-20">
             <div className="bg-white border border-[#E7E5E0] rounded-2xl p-6 sm:p-8 space-y-5 text-center shadow-xs">
-              <h1 className="font-display text-2xl font-bold text-[#141413]">
-                MoodSpace Africa
-              </h1>
+              <div className="space-y-1.5">
+                <h1 className="font-display text-2xl font-bold text-[#141413]">
+                  MoodSpace Africa
+                </h1>
+                <p className="text-sm text-[#5E5D59]">
+                  Watch and share Pan-African video stories.
+                </p>
+              </div>
               <button
                 type="button"
                 disabled={authBusy}
@@ -582,6 +587,7 @@ function MoodSpaceShell() {
       <footer className="hidden md:block border-t border-[#E7E5E0] bg-[#FAF9F7] mt-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex items-center justify-between text-xs text-[#5E5D59]">
           <p className="font-medium text-[#141413]">MoodSpace Africa</p>
+          <p>Pan-African video stories</p>
         </div>
       </footer>
 

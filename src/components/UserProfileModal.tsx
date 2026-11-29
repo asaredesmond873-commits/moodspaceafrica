@@ -598,6 +598,9 @@ export function UserProfileModal({
                   <h3 className="font-display text-base font-bold text-[#141413]">
                     Profile Views
                   </h3>
+                  <p className="text-xs text-[#5E5D59]">
+                    Subscribe to see who viewed your profile.
+                  </p>
                   <button
                     type="button"
                     onClick={() => {

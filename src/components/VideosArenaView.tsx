@@ -430,9 +430,12 @@ export function VideosArenaView({
               /* Friendly Following / Friends Header + Discover Creators */
               <div className="max-w-[440px] mx-auto space-y-4">
                 <div className="flex items-center justify-between gap-3">
-                  <h1 className="font-display text-xl sm:text-2xl font-bold text-[#141413]">
-                    Following
-                  </h1>
+                  <div>
+                    <h1 className="font-display text-xl sm:text-2xl font-bold text-[#141413]">
+                      Following
+                    </h1>
+                    <p className="text-xs text-[#5E5D59]">Stories from creators you follow</p>
+                  </div>
                   <button
                     type="button"
                     onClick={toggleDataSaver}
@@ -685,15 +688,26 @@ export function VideosArenaView({
                 <div className="w-12 h-12 rounded-2xl bg-[#ECFDF5] text-[#0E7C5B] flex items-center justify-center mx-auto">
                   <Video className="w-6 h-6" />
                 </div>
-                <h2 className="font-display text-lg font-bold text-[#141413]">
-                  {effectiveScope === 'saved'
-                    ? 'No saved stories'
-                    : effectiveScope === 'following'
-                      ? 'No following stories'
-                      : searchQuery || selectedRegion !== 'All Africa'
-                        ? 'No matches'
-                        : 'No stories yet'}
-                </h2>
+                <div className="space-y-1">
+                  <h2 className="font-display text-lg font-bold text-[#141413]">
+                    {effectiveScope === 'saved'
+                      ? 'No saved stories'
+                      : effectiveScope === 'following'
+                        ? 'No following stories'
+                        : searchQuery || selectedRegion !== 'All Africa'
+                          ? 'No matches'
+                          : 'No stories yet'}
+                  </h2>
+                  <p className="text-xs text-[#5E5D59]">
+                    {effectiveScope === 'saved'
+                      ? 'Bookmark stories to find them here.'
+                      : effectiveScope === 'following'
+                        ? 'Follow creators to see their stories here.'
+                        : searchQuery || selectedRegion !== 'All Africa'
+                          ? 'Try another search or region.'
+                          : 'Share a 30s–90s video story.'}
+                  </p>
+                </div>
                 <div className="flex items-center justify-center gap-2.5 flex-wrap">
                   {effectiveScope !== 'for_you' || selectedRegion !== 'All Africa' || searchQuery ? (
                     <button
@@ -751,6 +765,9 @@ export function VideosArenaView({
                   <p className="text-xs font-medium text-[#5E5D59]">{round.label}</p>
                   <p className="font-display text-xl font-bold text-[#141413]">
                     Surprise Monthly Reward
+                  </p>
+                  <p className="text-[11px] text-[#5E5D59] mt-0.5">
+                    Surprise prize for the monthly winner.
                   </p>
                 </div>
                 <div className="w-10 h-10 rounded-xl bg-[#FEF3C7] text-[#D97706] flex items-center justify-center shrink-0">

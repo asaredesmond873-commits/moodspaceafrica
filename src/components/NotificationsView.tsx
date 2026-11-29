@@ -286,6 +286,9 @@ export function NotificationsView({
           <h1 className="font-display text-2xl font-bold text-[#141413]">
             Notifications
           </h1>
+          <p className="text-sm text-[#5E5D59]">
+            Followers, comments, and profile views.
+          </p>
           <button
             type="button"
             onClick={() => void signInWithGoogle()}
@@ -348,6 +351,9 @@ export function NotificationsView({
         <div className="bg-white border border-[#E7E5E0] rounded-2xl p-10 text-center space-y-2.5">
           <Bell className="w-8 h-8 text-[#0E7C5B] mx-auto" />
           <h2 className="font-display text-base font-bold text-[#141413]">No activity yet</h2>
+          <p className="text-xs text-[#5E5D59]">
+            Updates from your stories and followers appear here.
+          </p>
         </div>
       ) : (
         <ul className="bg-white border border-[#E7E5E0] rounded-2xl divide-y divide-[#F0EEE9] overflow-hidden">
