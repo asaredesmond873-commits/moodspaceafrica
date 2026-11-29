@@ -367,7 +367,7 @@ function MoodSpaceShell() {
       badgeVerified: true,
       verifiedLabel: 'Verified Creator',
     });
-    showToast('MoodSpace Creator Pass active! You can now post stories and enter to win.');
+    showToast('Creator Pass active');
   };
 
   const handleCancelCreatorPass = async () => {
@@ -460,30 +460,25 @@ function MoodSpaceShell() {
               <h1 className="font-display text-xl font-bold text-[#141413]">
                 Firebase API Key Required
               </h1>
-              <p className="text-sm text-[#5E5D59] leading-relaxed">
-                The hardcoded Firebase key was removed for security. Rotate your Web API key in Google Cloud / Firebase Console and set{' '}
+              <p className="text-sm text-[#5E5D59]">
+                Set{' '}
                 <code className="px-1.5 py-0.5 bg-[#FAF9F7] border border-[#E7E5E0] rounded text-xs font-mono text-[#141413]">
                   VITE_FIREBASE_API_KEY
                 </code>{' '}
-                in Secrets (or <code className="px-1.5 py-0.5 bg-[#FAF9F7] border border-[#E7E5E0] rounded text-xs font-mono text-[#141413]">.env</code>) to reconnect.
+                in Secrets to connect.
               </p>
             </div>
           </div>
         ) : !authReady ? (
           <div className="max-w-lg mx-auto px-4 sm:px-6 py-16 text-center text-sm text-[#5E5D59]">
-            Connecting to MoodSpace Africa...
+            Connecting...
           </div>
         ) : !user ? (
-          <div className="max-w-lg mx-auto px-4 sm:px-6 py-16">
+          <div className="max-w-sm mx-auto px-4 sm:px-6 py-20">
             <div className="bg-white border border-[#E7E5E0] rounded-2xl p-6 sm:p-8 space-y-5 text-center shadow-xs">
-              <div className="space-y-2">
-                <h1 className="font-display text-2xl font-bold text-[#141413]">
-                  Welcome to MoodSpace Africa
-                </h1>
-                <p className="text-sm text-[#5E5D59] leading-relaxed">
-                  Sign in with Google to watch and share Pan-African video stories, vote daily, comment, and manage your Creator Pass.
-                </p>
-              </div>
+              <h1 className="font-display text-2xl font-bold text-[#141413]">
+                MoodSpace Africa
+              </h1>
               <button
                 type="button"
                 disabled={authBusy}
@@ -585,11 +580,8 @@ function MoodSpaceShell() {
       </div>
 
       <footer className="hidden md:block border-t border-[#E7E5E0] bg-[#FAF9F7] mt-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#5E5D59]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex items-center justify-between text-xs text-[#5E5D59]">
           <p className="font-medium text-[#141413]">MoodSpace Africa</p>
-          <p>
-            Pan-African video storytelling, community votes, and Creator Pass membership via Paystack.
-          </p>
         </div>
       </footer>
 

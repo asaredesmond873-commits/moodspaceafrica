@@ -1,12 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  BadgeCheck,
   CheckCircle2,
-  Eye,
   Globe2,
   Lock,
   ShieldCheck,
-  Trophy,
   X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -277,11 +274,8 @@ export function PaystackCheckoutModal({
         <div className="px-5 py-4 border-b border-[#E7E5E0] flex items-center justify-between">
           <div className="min-w-0">
             <h2 id="paystack-modal-title" className="font-display text-base font-bold text-[#141413]">
-              Subscribe · MoodSpace Creator Pass
+              Creator Pass
             </h2>
-            <p className="text-xs text-[#5E5D59]">
-              GH₵20 / month in Ghana · $2 / month outside Ghana
-            </p>
           </div>
           <button
             type="button"
@@ -299,20 +293,17 @@ export function PaystackCheckoutModal({
             <h3 className="font-display text-lg font-bold text-[#141413]">
               Creator Pass Active
             </h3>
-            <p className="text-sm text-[#5E5D59]">
-              You can now upload story videos to compete for the monthly surprise reward, carry your Verified Creator badge, and see who viewed your profile.
-            </p>
           </div>
         ) : pendingAuthUrl ? (
           <div className="p-5 space-y-4">
             <div className="bg-[#FAF9F7] border border-[#E7E5E0] rounded-xl p-4 space-y-2 text-xs text-[#5E5D59]">
-              <p className="font-bold text-[#141413]">Complete Payment in Paystack</p>
+              <p className="font-bold text-[#141413]">Complete Payment</p>
               <p>
-                Open the Paystack checkout page below to pay{' '}
+                Pay{' '}
                 <span className="font-semibold text-[#141413]">
                   {formattedLocalPrice} ({countryMeta.currency})
-                </span>
-                , then return here and click Verify Payment.
+                </span>{' '}
+                on Paystack, then verify below.
               </p>
               <a
                 href={pendingAuthUrl}
@@ -354,50 +345,31 @@ export function PaystackCheckoutModal({
         ) : (
           <form onSubmit={(e) => void handleStartPaystack(e)} className="p-5 space-y-4">
             {/* Single Plan Summary Box */}
-            <div className="bg-[#FAF9F7] border border-[#E7E5E0] rounded-xl p-4 space-y-3">
+            <div className="bg-[#FAF9F7] border border-[#E7E5E0] rounded-xl p-4">
               <div className="flex items-baseline justify-between gap-3">
                 <div>
                   <p className="text-xs font-semibold text-[#0E7C5B]">
-                    {isGhanaSelected ? 'Ghana Monthly Rate' : 'International Monthly Rate'}
+                    {isGhanaSelected ? 'Ghana' : 'International'}
                   </p>
                   <p className="font-display text-lg font-bold text-[#141413]">
-                    {isGhanaSelected ? 'GH₵20 / month' : '$2 USD / month'}
+                    {isGhanaSelected ? 'GH₵20 / mo' : '$2 USD / mo'}
                   </p>
                 </div>
                 <div className="text-right">
                   <p className="text-[11px] text-[#5E5D59]">
-                    {isGhanaSelected
-                      ? 'Fixed Ghana rate'
-                      : ratesLoading
-                        ? 'Converting...'
-                        : `You pay (${countryMeta.currency})`}
+                    {ratesLoading && !isGhanaSelected ? 'Converting...' : countryMeta.currency}
                   </p>
                   <p className="font-display text-lg font-bold text-[#0E7C5B] tabular-nums">
                     {formattedLocalPrice}
                   </p>
                 </div>
               </div>
-
-              <ul className="space-y-2 pt-2 border-t border-[#E7E5E0] text-xs text-[#353431]">
-                <li className="flex items-center gap-2">
-                  <Trophy className="w-4 h-4 text-[#0E7C5B] shrink-0" />
-                  <span>Unlimited story uploads after your 2 free posts &amp; monthly reward entry</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <BadgeCheck className="w-4 h-4 text-[#0E7C5B] shrink-0" />
-                  <span>Verified Creator badge, profile story pinning &amp; Creator Insights CSV</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Eye className="w-4 h-4 text-[#0E7C5B] shrink-0" />
-                  <span>See everyone who viewed your profile</span>
-                </li>
-              </ul>
             </div>
 
             {/* Country & Auto Currency Selector */}
             <div className="space-y-1.5">
               <label htmlFor="paystack-country" className="block text-xs font-semibold text-[#141413]">
-                Country &amp; Local Currency
+                Country
               </label>
               <div className="relative">
                 <Globe2 className="w-4 h-4 text-[#0E7C5B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -414,14 +386,11 @@ export function PaystackCheckoutModal({
                   ))}
                 </select>
               </div>
-              <p className="text-[11px] text-[#5E5D59]">
-                GH₵20/month for Ghana · $2 USD/month outside Ghana (auto-converts to NGN, KES, ZAR, or USD).
-              </p>
             </div>
 
             <div className="space-y-1.5">
               <label htmlFor="paystack-email" className="block text-xs font-semibold text-[#141413]">
-                Paystack Receipt Email
+                Email
               </label>
               <input
                 id="paystack-email"
@@ -440,12 +409,12 @@ export function PaystackCheckoutModal({
               </p>
             )}
 
-            <div className="flex items-start gap-2 text-[11px] text-[#5E5D59]">
-              <ShieldCheck className="w-4 h-4 text-[#0E7C5B] shrink-0 mt-0.5" />
+            <div className="flex items-center gap-2 text-[11px] text-[#5E5D59]">
+              <ShieldCheck className="w-4 h-4 text-[#0E7C5B] shrink-0" />
               <span>
                 {rates.liveConfigured
-                  ? 'Secured by Paystack. Supports Card, Mobile Money, Bank Transfer & USSD.'
-                  : 'Preview mode — add PAYSTACK_SECRET_KEY in AI Studio Settings → Secrets to enable live Paystack payments.'}
+                  ? 'Secured by Paystack'
+                  : 'Preview mode — add PAYSTACK_SECRET_KEY in Secrets'}
               </span>
             </div>
 

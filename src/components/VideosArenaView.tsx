@@ -403,8 +403,8 @@ export function VideosArenaView({
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search by creator name or description keyword..."
-                  aria-label="Search stories by creator name or description keyword"
+                  placeholder="Search creators or stories..."
+                  aria-label="Search stories"
                   className="w-full min-h-[44px] pl-10 pr-9 py-2 bg-white border border-[#E7E5E0] rounded-xl text-sm text-[#141413] placeholder-[#9E9A93] shadow-2xs focus:outline-none focus:border-[#0E7C5B]"
                 />
                 {searchQuery && (
@@ -430,14 +430,9 @@ export function VideosArenaView({
               /* Friendly Following / Friends Header + Discover Creators */
               <div className="max-w-[440px] mx-auto space-y-4">
                 <div className="flex items-center justify-between gap-3">
-                  <div>
-                    <h1 className="font-display text-xl sm:text-2xl font-bold text-[#141413]">
-                      Following &amp; Friends
-                    </h1>
-                    <p className="text-xs text-[#5E5D59]">
-                      Stories from people you follow across Africa
-                    </p>
-                  </div>
+                  <h1 className="font-display text-xl sm:text-2xl font-bold text-[#141413]">
+                    Following
+                  </h1>
                   <button
                     type="button"
                     onClick={toggleDataSaver}
@@ -690,24 +685,15 @@ export function VideosArenaView({
                 <div className="w-12 h-12 rounded-2xl bg-[#ECFDF5] text-[#0E7C5B] flex items-center justify-center mx-auto">
                   <Video className="w-6 h-6" />
                 </div>
-                <div className="space-y-1.5">
-                  <h2 className="font-display text-lg font-bold text-[#141413]">
-                    {effectiveScope === 'saved'
-                      ? 'No saved stories yet'
-                      : effectiveScope === 'following'
-                        ? 'No stories from friends you follow yet'
-                        : searchQuery || selectedRegion !== 'All Africa'
-                          ? 'No matching stories found'
-                          : 'No stories uploaded yet in this round'}
-                  </h2>
-                  <p className="text-sm text-[#5E5D59]">
-                    {effectiveScope === 'saved'
-                      ? 'Tap the bookmark icon on any story video to save it here.'
-                      : effectiveScope === 'following'
-                        ? 'Follow storytellers above or switch to For You to watch African stories.'
-                        : 'Share a 30s–90s video under 15 MB telling an African story.'}
-                  </p>
-                </div>
+                <h2 className="font-display text-lg font-bold text-[#141413]">
+                  {effectiveScope === 'saved'
+                    ? 'No saved stories'
+                    : effectiveScope === 'following'
+                      ? 'No following stories'
+                      : searchQuery || selectedRegion !== 'All Africa'
+                        ? 'No matches'
+                        : 'No stories yet'}
+                </h2>
                 <div className="flex items-center justify-center gap-2.5 flex-wrap">
                   {effectiveScope !== 'for_you' || selectedRegion !== 'All Africa' || searchQuery ? (
                     <button
@@ -719,7 +705,7 @@ export function VideosArenaView({
                       }}
                       className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0E7C5B] text-white text-sm font-semibold cursor-pointer"
                     >
-                      Explore For You
+                      Explore Feed
                     </button>
                   ) : (
                     <button
@@ -728,7 +714,7 @@ export function VideosArenaView({
                       className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0E7C5B] text-white text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
                     >
                       <Upload className="w-4 h-4" />
-                      <span>Upload First Story</span>
+                      <span>Upload Story</span>
                     </button>
                   )}
                 </div>
@@ -762,14 +748,9 @@ export function VideosArenaView({
             >
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-xs font-medium text-[#5E5D59]">
-                    {round.label} Monthly Reward
-                  </p>
+                  <p className="text-xs font-medium text-[#5E5D59]">{round.label}</p>
                   <p className="font-display text-xl font-bold text-[#141413]">
                     Surprise Monthly Reward
-                  </p>
-                  <p className="text-[11px] text-[#5E5D59] mt-0.5">
-                    Anonymous reward amount — revealed as a surprise to the monthly winner.
                   </p>
                 </div>
                 <div className="w-10 h-10 rounded-xl bg-[#FEF3C7] text-[#D97706] flex items-center justify-center shrink-0">
@@ -780,19 +761,15 @@ export function VideosArenaView({
               <div className="pt-2 border-t border-[#E7E5E0] space-y-2 text-xs text-[#5E5D59]">
                 <div className="flex items-center gap-2">
                   <ThumbsUp className="w-3.5 h-3.5 text-[#0E7C5B] shrink-0" />
-                  <span>
-                    {dailyVote
-                      ? 'Today’s 1 free daily vote is used.'
-                      : 'You have 1 free vote today to support a story.'}
-                  </span>
+                  <span>{dailyVote ? 'Daily vote used' : '1 free vote today'}</span>
                 </div>
                 <div className="flex items-center justify-between gap-2 bg-[#FAF9F7] border border-[#E7E5E0] rounded-xl px-3 py-2">
                   <span className="inline-flex items-center gap-1.5 font-semibold text-[#141413]">
                     <Flame className="w-3.5 h-3.5 text-[#D97706]" />
-                    {streak.count > 0 ? `${streak.count}-day supporter streak` : 'Daily supporter streak'}
+                    {streak.count > 0 ? `${streak.count}-day streak` : 'Supporter streak'}
                   </span>
                   <span className="text-[11px] font-semibold text-[#0E7C5B]">
-                    {dailyVote ? 'Active today' : 'Vote to build'}
+                    {dailyVote ? 'Active' : 'Vote'}
                   </span>
                 </div>
               </div>
@@ -804,17 +781,17 @@ export function VideosArenaView({
                   className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl border border-[#E7E5E0] bg-[#FAF9F7] text-xs font-semibold text-[#141413] hover:border-[#0E7C5B] inline-flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <Award className="w-3.5 h-3.5 text-[#0E7C5B]" />
-                  <span>Top 10 Leaderboard</span>
+                  <span>Leaderboard</span>
                 </button>
                 {hasCreatorPass ? (
                   <span className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] text-xs font-semibold text-[#0E7C5B] inline-flex items-center justify-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5" />
-                    <span>Creator Pass Active</span>
+                    <span>Subscribed</span>
                   </span>
                 ) : isAdmin ? (
                   <span className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] text-xs font-semibold text-[#0E7C5B] inline-flex items-center justify-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5" />
-                    <span>Admin Access</span>
+                    <span>Admin</span>
                   </span>
                 ) : (
                   <button
@@ -822,7 +799,7 @@ export function VideosArenaView({
                     onClick={onOpenSubscribe}
                     className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-[#0E7C5B] text-white text-xs font-semibold hover:bg-[#095E44] cursor-pointer"
                   >
-                    Subscribe (GH₵20 / $2 mo)
+                    Subscribe
                   </button>
                 )}
               </div>

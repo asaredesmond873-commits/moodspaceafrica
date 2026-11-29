@@ -1,13 +1,8 @@
 import { useEffect, useState } from 'react';
 import {
   AlertCircle,
-  BadgeCheck,
-  Eye,
   Film,
   Lock,
-  ShieldCheck,
-  Sparkles,
-  Trophy,
   Upload,
   Video,
   X,
@@ -55,7 +50,6 @@ export function VideoUploadModal({
 
   const hasPremiumAccess = hasCreatorPass || isAdmin;
   const hitFreeLimit = !hasPremiumAccess && userTotalPostsCount >= SUBSCRIPTION_PLANS.FREE_POST_LIMIT;
-  const remainingFreePosts = Math.max(0, SUBSCRIPTION_PLANS.FREE_POST_LIMIT - userTotalPostsCount);
 
   useEffect(() => {
     return () => {
@@ -99,9 +93,7 @@ export function VideoUploadModal({
     setError(null);
 
     if (hitFreeLimit) {
-      setError(
-        'Your first 2 posts are free. Subscribe to the Creator Pass (GH₵20/month in Ghana or $2/month outside Ghana) to publish your 3rd story and keep posting.'
-      );
+      setError('2 free posts used. Subscribe to continue posting.');
       return;
     }
 
@@ -169,12 +161,9 @@ export function VideoUploadModal({
             <div className="w-9 h-9 rounded-lg bg-[#ECFDF5] border border-[#A7F3D0] flex items-center justify-center text-[#0E7C5B]">
               <Video className="w-4 h-4" />
             </div>
-            <div>
-              <h2 id="video-upload-title" className="font-display text-base font-bold text-[#141413]">
-                Upload African Story ({round.label})
-              </h2>
-              <p className="text-xs text-[#5E5D59]">Videos only · Share your voice across Africa</p>
-            </div>
+            <h2 id="video-upload-title" className="font-display text-base font-bold text-[#141413]">
+              Upload Story ({round.label})
+            </h2>
           </div>
           <button
             type="button"
@@ -191,45 +180,24 @@ export function VideoUploadModal({
           <div className="flex items-center justify-between text-xs text-[#5E5D59] bg-[#FAF9F7] border border-[#E7E5E0] rounded-xl px-3.5 py-2.5">
             <span className="font-semibold text-[#0E7C5B]">{accessBadgeText}</span>
             <span aria-hidden="true">·</span>
-            <span>30s to 90s</span>
+            <span>30s–90s</span>
             <span aria-hidden="true">·</span>
-            <span>Under 15 MB</span>
+            <span>&lt;15 MB</span>
           </div>
 
           {hitFreeLimit ? (
-            <div className="bg-[#FAF9F7] border border-[#E7E5E0] rounded-2xl p-5 space-y-4">
-              <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#ECFDF5] text-[#0E7C5B] flex items-center justify-center shrink-0">
-                  <Lock className="w-5 h-5" />
-                </div>
-                <div className="space-y-1">
-                  <h3 className="font-display text-base font-bold text-[#141413]">
-                    2 Free Posts Used — Subscribe for Your 3rd Post
-                  </h3>
-                  <p className="text-xs text-[#5E5D59] leading-relaxed">
-                    Your first 2 video posts are free. Subscribe to the monthly Creator Pass (GH₵20/month in Ghana or $2/month outside Ghana via Paystack) to publish your 3rd story and keep posting every month.
-                  </p>
-                </div>
+            <div className="bg-[#FAF9F7] border border-[#E7E5E0] rounded-2xl p-5 space-y-4 text-center">
+              <div className="w-11 h-11 rounded-xl bg-[#ECFDF5] text-[#0E7C5B] flex items-center justify-center mx-auto">
+                <Lock className="w-5 h-5" />
               </div>
-
-              <ul className="space-y-2 text-xs text-[#353431] bg-white border border-[#E7E5E0] rounded-xl p-3.5">
-                <li className="flex items-center gap-2">
-                  <Trophy className="w-4 h-4 text-[#0E7C5B] shrink-0" />
-                  <span>Unlimited story uploads &amp; eligibility for the monthly surprise reward</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <BadgeCheck className="w-4 h-4 text-[#0E7C5B] shrink-0" />
-                  <span>Verified Creator badge on your profile &amp; videos</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Eye className="w-4 h-4 text-[#0E7C5B] shrink-0" />
-                  <span>See who viewed your profile</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-[#0E7C5B] shrink-0" />
-                  <span>Pin featured stories, edit search keywords &amp; export analytics CSV</span>
-                </li>
-              </ul>
+              <div className="space-y-1">
+                <h3 className="font-display text-base font-bold text-[#141413]">
+                  Creator Pass Required
+                </h3>
+                <p className="text-xs text-[#5E5D59]">
+                  GH₵20/mo (Ghana) · $2/mo (Outside Ghana)
+                </p>
+              </div>
 
               <div className="flex items-center gap-2.5">
                 <button
@@ -237,7 +205,7 @@ export function VideoUploadModal({
                   onClick={onClose}
                   className="flex-1 min-h-[44px] px-4 py-2.5 text-sm font-semibold text-[#5E5D59] bg-white border border-[#E7E5E0] rounded-xl cursor-pointer"
                 >
-                  Keep Browsing
+                  Cancel
                 </button>
                 <button
                   type="button"
@@ -247,24 +215,12 @@ export function VideoUploadModal({
                   }}
                   className="flex-[1.5] min-h-[44px] px-4 py-2.5 text-sm font-semibold text-white bg-[#0E7C5B] rounded-xl hover:bg-[#095E44] cursor-pointer"
                 >
-                  Subscribe · GH₵20 / $2 mo
+                  Subscribe
                 </button>
               </div>
             </div>
           ) : (
             <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
-              {isAdmin ? (
-                <div className="flex items-center gap-2 text-xs font-medium text-[#0E7C5B] bg-[#ECFDF5] border border-[#A7F3D0] rounded-xl px-3.5 py-2">
-                  <ShieldCheck className="w-4 h-4 shrink-0" />
-                  <span>Admin access enabled — post stories directly without paying.</span>
-                </div>
-              ) : !hasCreatorPass ? (
-                <div className="text-xs text-[#5E5D59] bg-[#FAF9F7] border border-[#E7E5E0] rounded-xl px-3.5 py-2.5">
-                  {remainingFreePosts === 2
-                    ? 'Welcome! Your first 2 story posts are free. From your 3rd post onward, a monthly Creator Pass is required.'
-                    : 'This is your 2nd and final free post. From your 3rd post onward, a monthly Creator Pass (GH₵20 in Ghana or $2 outside Ghana) is required.'}
-                </div>
-              ) : null}
 
               <label
                 htmlFor="challenge-video-file"
@@ -303,10 +259,10 @@ export function VideoUploadModal({
                   <div className="py-5 space-y-2">
                     <Upload className="w-8 h-8 text-[#0E7C5B] mx-auto" />
                     <p className="text-sm font-semibold text-[#141413]">
-                      {validating ? 'Checking duration & file size...' : 'Tap to choose your African story video'}
+                      {validating ? 'Checking video...' : 'Choose Video'}
                     </p>
                     <p className="text-xs text-[#5E5D59]">
-                      MP4 or WebM · 30s to 90s · Strictly less than 15 MB
+                      MP4 / WebM · 30s–90s · &lt;15 MB
                     </p>
                   </div>
                 )}
@@ -314,13 +270,13 @@ export function VideoUploadModal({
 
               <div className="space-y-1.5">
                 <label htmlFor="video-title" className="block text-xs font-semibold text-[#141413]">
-                  Story Title
+                  Title
                 </label>
                 <input
                   id="video-title"
                   type="text"
                   maxLength={CHALLENGE_LIMITS.TITLE_MAX}
-                  placeholder="e.g. Morning Markets of Makola / Nairobi Matatu Stories"
+                  placeholder="Story title"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   disabled={uploading}

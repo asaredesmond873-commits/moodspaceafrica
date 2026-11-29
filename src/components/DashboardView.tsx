@@ -558,11 +558,8 @@ export function DashboardView({
             <Video className="w-6 h-6" />
           </div>
           <h1 className="font-display text-2xl font-bold text-[#141413]">
-            Sign in to your Creator Studio
+            Creator Studio
           </h1>
-          <p className="text-sm text-[#5E5D59]">
-            Watch African video stories, track votes and leaderboard standings, manage your monthly Creator Pass (GH₵20 in Ghana or $2 outside Ghana), and see who viewed your profile.
-          </p>
           <button
             type="button"
             disabled={authBusy}
@@ -710,7 +707,7 @@ export function DashboardView({
                 {formatCompactCount(myStats.views)}
               </p>
               <p className="text-[11px] text-[#5E5D59]">
-                Across {myStories.length} uploaded {myStories.length === 1 ? 'story' : 'stories'}
+                {myStories.length} {myStories.length === 1 ? 'story' : 'stories'}
               </p>
             </div>
 
@@ -721,9 +718,6 @@ export function DashboardView({
               </div>
               <p className="font-display text-2xl font-bold text-[#141413] tabular-nums">
                 {formatCompactCount(myStats.votes)}
-              </p>
-              <p className="text-[11px] text-[#5E5D59]">
-                Daily supporter votes received
               </p>
             </div>
 
@@ -736,11 +730,11 @@ export function DashboardView({
                 {formatCompactCount(myStats.likes + myStats.comments + myStats.shares)}
               </p>
               <p className="text-[11px] text-[#5E5D59]">
-                {myStats.likes} likes · {myStats.comments} comments · {myStats.shares} shares
+                {myStats.likes} likes · {myStats.comments} cmts · {myStats.shares} shares
               </p>
             </div>
 
-            <div className="bg-white border border-[#E7E5E0] rounded-2xl p-4 space-y-1">
+            <div className="bg-white border border-[#E7E5E0] rounded-2xl p-4 space-y-1.5">
               <div className="flex items-center justify-between text-xs text-[#5E5D59]">
                 <span>Profile Views</span>
                 <UserCheck className="w-4 h-4 text-[#0E7C5B]" />
@@ -750,34 +744,28 @@ export function DashboardView({
                   <p className="font-display text-2xl font-bold text-[#0E7C5B] tabular-nums">
                     {profileViewers.length}
                   </p>
-                  <p className="text-[11px] text-[#5E5D59]">
-                    {followingCount} following ·{' '}
-                    <button
-                      type="button"
-                      onClick={() => setActiveTab('membership')}
-                      className="text-[#0E7C5B] font-semibold hover:underline cursor-pointer"
-                    >
-                      See viewers
-                    </button>
-                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('membership')}
+                    className="text-[11px] text-[#0E7C5B] font-semibold hover:underline cursor-pointer"
+                  >
+                    See viewers
+                  </button>
                 </>
               ) : (
-                <>
-                  <p className="font-display text-lg font-bold text-[#141413] flex items-center gap-1.5">
-                    <Lock className="w-4 h-4 text-[#5E5D59]" />
-                    <span>Creator Pass</span>
+                <div className="pt-0.5 space-y-1.5">
+                  <p className="text-xs font-semibold text-[#5E5D59] flex items-center gap-1">
+                    <Lock className="w-3.5 h-3.5" />
+                    <span>Locked</span>
                   </p>
-                  <p className="text-[11px] text-[#5E5D59]">
-                    <button
-                      type="button"
-                      onClick={onOpenSubscribe}
-                      className="text-[#0E7C5B] font-semibold hover:underline cursor-pointer"
-                    >
-                      Subscribe
-                    </button>{' '}
-                    to see who viewed
-                  </p>
-                </>
+                  <button
+                    type="button"
+                    onClick={onOpenSubscribe}
+                    className="text-xs text-[#0E7C5B] font-semibold hover:underline cursor-pointer"
+                  >
+                    Subscribe
+                  </button>
+                </div>
               )}
             </div>
           </div>
@@ -787,14 +775,9 @@ export function DashboardView({
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <BarChart3 className="w-5 h-5 text-[#0E7C5B]" />
-                <div>
-                  <h2 className="font-display text-base font-bold text-[#141413]">
-                    Creator Insights &amp; Story Tools
-                  </h2>
-                  <p className="text-xs text-[#5E5D59]">
-                    Engagement rate, top story highlight, profile pinning, and CSV analytics export
-                  </p>
-                </div>
+                <h2 className="font-display text-base font-bold text-[#141413]">
+                  Creator Insights
+                </h2>
               </div>
 
               {hasPremiumAccess ? (
@@ -805,7 +788,7 @@ export function DashboardView({
                   className="min-h-[38px] px-3.5 py-1.5 rounded-xl border border-[#E7E5E0] bg-[#FAF9F7] text-xs font-semibold text-[#141413] hover:border-[#0E7C5B] hover:text-[#0E7C5B] inline-flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
-                  <span>Export CSV Report</span>
+                  <span>Export CSV</span>
                 </button>
               ) : (
                 <button
@@ -819,15 +802,12 @@ export function DashboardView({
               )}
             </div>
 
-            {hasPremiumAccess ? (
+            {hasPremiumAccess && (
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="rounded-xl bg-[#FAF9F7] border border-[#E7E5E0] p-3.5 space-y-1">
                   <p className="text-[11px] font-semibold text-[#5E5D59]">Engagement Rate</p>
                   <p className="font-display text-2xl font-bold text-[#0E7C5B] tabular-nums">
                     {engagementRatePct}
-                  </p>
-                  <p className="text-[11px] text-[#5E5D59]">
-                    Likes, comments, shares &amp; votes per view
                   </p>
                 </div>
 
@@ -838,16 +818,13 @@ export function DashboardView({
                       ? formatCompactCount(Math.round(myStats.views / myStories.length))
                       : '0'}
                   </p>
-                  <p className="text-[11px] text-[#5E5D59]">
-                    Across {myStories.length} published {myStories.length === 1 ? 'story' : 'stories'}
-                  </p>
                 </div>
 
                 <div className="rounded-xl bg-[#FAF9F7] border border-[#E7E5E0] p-3.5 flex flex-col justify-between gap-2">
                   <div>
-                    <p className="text-[11px] font-semibold text-[#5E5D59]">Top Performing Story</p>
+                    <p className="text-[11px] font-semibold text-[#5E5D59]">Top Story</p>
                     <p className="text-xs font-bold text-[#141413] truncate mt-0.5">
-                      {topPerformingStory ? topPerformingStory.title : 'No stories uploaded yet'}
+                      {topPerformingStory ? topPerformingStory.title : 'None yet'}
                     </p>
                   </div>
                   {topPerformingStory && (
@@ -856,16 +833,10 @@ export function DashboardView({
                       onClick={() => onJumpToStory(topPerformingStory.id)}
                       className="self-start text-[11px] font-semibold text-[#0E7C5B] hover:underline cursor-pointer"
                     >
-                      Open Story ({computeCreatorSupportScore(topPerformingStory)} pts)
+                      Open ({computeCreatorSupportScore(topPerformingStory)} pts)
                     </button>
                   )}
                 </div>
-              </div>
-            ) : (
-              <div className="rounded-xl bg-[#FAF9F7] border border-[#E7E5E0] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#5E5D59]">
-                <span>
-                  Subscribe to the Creator Pass (GH₵20/month in Ghana or $2/month outside Ghana) to unlock detailed engagement insights, pin a featured story to your profile, edit search keywords, and export CSV reports.
-                </span>
               </div>
             )}
           </section>
@@ -916,9 +887,6 @@ export function DashboardView({
                 <p className="font-display text-3xl font-bold text-[#141413] tabular-nums">
                   {supporterStreak.count} {supporterStreak.count === 1 ? 'day' : 'days'}
                 </p>
-                <p className="text-xs text-[#5E5D59] leading-relaxed">
-                  Use your free daily vote on Stories each day to build your supporter streak and help pick each round’s champion.
-                </p>
               </div>
               <div className="flex items-center gap-2">
                 <button
@@ -942,14 +910,9 @@ export function DashboardView({
           {/* Story Performance Table */}
           <section className="bg-white border border-[#E7E5E0] rounded-2xl overflow-hidden">
             <div className="px-5 py-4 border-b border-[#E7E5E0] flex items-center justify-between gap-3">
-              <div>
-                <h2 className="font-display text-base font-bold text-[#141413]">
-                  Your Story Performance
-                </h2>
-                <p className="text-xs text-[#5E5D59]">
-                  Votes, views, likes, comments, and shares count toward round winner selection.
-                </p>
-              </div>
+              <h2 className="font-display text-base font-bold text-[#141413]">
+                Story Performance
+              </h2>
               <button
                 type="button"
                 onClick={onUploadStory}
@@ -962,14 +925,7 @@ export function DashboardView({
             {myStories.length === 0 ? (
               <div className="p-8 text-center space-y-2">
                 <Video className="w-8 h-8 text-[#0E7C5B] mx-auto" />
-                <p className="text-sm font-semibold text-[#141413]">No video stories uploaded yet</p>
-                <p className="text-xs text-[#5E5D59]">
-                  {isAdmin
-                    ? 'Admin access active — upload a 30s–90s video under 15 MB anytime.'
-                    : hasCreatorPass
-                      ? 'Upload a 30s–90s video under 15 MB to compete for the monthly surprise reward.'
-                      : 'Your first 2 story posts are free! Upload a 30s–90s video under 15 MB to start.'}
-                </p>
+                <p className="text-sm font-semibold text-[#141413]">No stories yet</p>
               </div>
             ) : (
               <div className="overflow-x-auto">
@@ -1252,10 +1208,7 @@ export function DashboardView({
           {savedStories.length === 0 ? (
             <div className="bg-white border border-[#E7E5E0] rounded-2xl p-8 text-center space-y-2">
               <Bookmark className="w-7 h-7 text-[#0E7C5B] mx-auto" />
-              <p className="text-sm font-semibold text-[#141413]">No saved stories yet</p>
-              <p className="text-xs text-[#5E5D59]">
-                Tap the bookmark icon on any story video in the feed to save it here.
-              </p>
+              <p className="text-sm font-semibold text-[#141413]">No saved stories</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -1316,13 +1269,13 @@ export function DashboardView({
               <div className="flex items-center gap-2">
                 <BadgeCheck className="w-5 h-5 text-[#0E7C5B]" />
                 <h2 className="font-display text-base font-bold text-[#141413]">
-                  MoodSpace Creator Pass · GH₵20 / mo (Ghana) · $2 / mo (Outside Ghana)
+                  Creator Pass · GH₵20/mo (Ghana) · $2/mo (Outside Ghana)
                 </h2>
               </div>
               {hasCreatorPass && activePass ? (
                 <div className="space-y-1 text-xs text-[#5E5D59]">
                   <p className="text-[#0E7C5B] font-semibold">
-                    Active via Paystack ·{' '}
+                    Active ·{' '}
                     {formatLocalCurrencyPrice(
                       activePass.localAmount,
                       CURRENCY_SYMBOLS[activePass.currency],
@@ -1331,17 +1284,15 @@ export function DashboardView({
                     ({activePass.currency}) · {activePass.country}
                   </p>
                   <p>
-                    Valid until {new Date(activePass.expiresAt).toLocaleDateString()} · Ref:{' '}
+                    Until {new Date(activePass.expiresAt).toLocaleDateString()} · Ref:{' '}
                     <span className="font-mono">{activePass.paystackReference}</span>
                   </p>
                 </div>
               ) : isAdmin ? (
-                <p className="text-xs text-[#0E7C5B] font-semibold">
-                  Admin Access Active — post unlimited stories and access all creator tools without paying.
-                </p>
+                <p className="text-xs text-[#0E7C5B] font-semibold">Admin Access</p>
               ) : (
                 <p className="text-xs text-[#5E5D59]">
-                  Your first 2 posts are free ({freePostsRemaining} of 2 free posts remaining). Subscribe (GH₵20/month in Ghana or $2/month outside Ghana via Paystack) to keep posting from your 3rd story onward, unlock Creator Insights &amp; story pinning, earn a Verified Creator badge, and see who viewed your profile.
+                  {freePostsRemaining} of 2 free posts left
                 </p>
               )}
             </div>
@@ -1362,7 +1313,7 @@ export function DashboardView({
               ) : isAdmin ? (
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] text-xs font-semibold text-[#0E7C5B]">
                   <ShieldCheck className="w-4 h-4" />
-                  <span>Admin Exempt</span>
+                  <span>Admin</span>
                 </span>
               ) : (
                 <button
@@ -1378,23 +1329,15 @@ export function DashboardView({
 
           <section className="bg-white border border-[#E7E5E0] rounded-2xl p-5 space-y-4">
             <div className="flex items-center justify-between border-b border-[#E7E5E0] pb-3">
-              <div>
-                <h3 className="font-display text-base font-bold text-[#141413]">
-                  Who Viewed Your Profile{hasPremiumAccess ? ` (${profileViewers.length})` : ''}
-                </h3>
-                <p className="text-xs text-[#5E5D59]">
-                  See storytellers and viewers across Africa who visited your profile
-                </p>
-              </div>
+              <h3 className="font-display text-base font-bold text-[#141413]">
+                Profile Views{hasPremiumAccess ? ` (${profileViewers.length})` : ''}
+              </h3>
               <Eye className="w-5 h-5 text-[#0E7C5B]" />
             </div>
 
             {!hasPremiumAccess ? (
               <div className="py-8 text-center space-y-3">
                 <Lock className="w-7 h-7 text-[#5E5D59] mx-auto" />
-                <p className="text-xs text-[#5E5D59] max-w-sm mx-auto">
-                  Subscribe to the monthly Creator Pass (GH₵20/mo in Ghana, $2/mo outside Ghana) to see everyone who viewed your profile, post unlimited stories for the monthly surprise reward, and carry a Verified Creator badge.
-                </p>
                 <button
                   type="button"
                   onClick={onOpenSubscribe}
@@ -1404,9 +1347,7 @@ export function DashboardView({
                 </button>
               </div>
             ) : profileViewers.length === 0 ? (
-              <p className="text-xs text-[#5E5D59] py-6 text-center">
-                No profile visits recorded yet. Post a story video so viewers across Africa discover you!
-              </p>
+              <p className="text-xs text-[#5E5D59] py-6 text-center">No profile views yet</p>
             ) : (
               <ul className="divide-y divide-[#F0EEE9]">
                 {profileViewers.map((viewer) => (
@@ -1459,15 +1400,10 @@ export function DashboardView({
       {/* TAB: VERIFICATION */}
       {activeTab === 'verification' && (
         <section className="bg-white border border-[#E7E5E0] rounded-2xl p-5 sm:p-6 space-y-5 max-w-2xl">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <h2 className="font-display text-lg font-bold text-[#141413]">
-                Creator Verification Across Africa
-              </h2>
-              <p className="text-xs text-[#5E5D59]">
-                Earn a verified badge on your African stories and public storyteller profile.
-              </p>
-            </div>
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="font-display text-lg font-bold text-[#141413]">
+              Creator Verification
+            </h2>
             <ShieldCheck className="w-6 h-6 text-[#0E7C5B] shrink-0" />
           </div>
 
@@ -1897,14 +1833,9 @@ export function DashboardView({
       {/* TAB: PROFILE & REGION */}
       {activeTab === 'profile' && (
         <section className="bg-white border border-[#E7E5E0] rounded-2xl p-5 sm:p-6 max-w-2xl space-y-5">
-          <div>
-            <h2 className="font-display text-lg font-bold text-[#141413]">
-              Profile &amp; African Region
-            </h2>
-            <p className="text-xs text-[#5E5D59]">
-              Set your African city/country so viewers can discover your stories by region.
-            </p>
-          </div>
+          <h2 className="font-display text-lg font-bold text-[#141413]">
+            Profile &amp; Region
+          </h2>
 
           <form onSubmit={(e) => void handleSaveProfile(e)} className="space-y-4">
             <div className="flex items-center gap-4">

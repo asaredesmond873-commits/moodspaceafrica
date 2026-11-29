@@ -375,13 +375,7 @@ export function UserProfileModal({
               <div className="h-4 w-2/3 bg-[#F0EEE9] rounded animate-pulse" />
             ) : bio ? (
               <p className="text-sm text-[#353431] leading-relaxed whitespace-pre-line">{bio}</p>
-            ) : (
-              <p className="text-xs text-[#5E5D59]">
-                {isSelf
-                  ? 'Add a bio in Profile & Region settings so viewers across Africa know what stories you tell.'
-                  : 'African video storyteller on MoodSpace Africa.'}
-              </p>
-            )}
+            ) : null}
 
             <div className="pt-4 border-t border-[#F0EEE9] flex items-center gap-2 overflow-x-auto">
               {tabs.map((tab) => {
@@ -414,9 +408,7 @@ export function UserProfileModal({
               {authorStories.length === 0 ? (
                 <div className="bg-white border border-[#E7E5E0] rounded-2xl p-8 text-center space-y-2">
                   <Video className="w-7 h-7 text-[#0E7C5B] mx-auto" />
-                  <p className="text-sm text-[#5E5D59]">
-                    {displayName} has not uploaded any video stories yet.
-                  </p>
+                  <p className="text-sm text-[#5E5D59]">No stories yet</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -503,9 +495,7 @@ export function UserProfileModal({
                 <div className="p-8 text-center space-y-2">
                   <Users className="w-6 h-6 text-[#5E5D59] mx-auto opacity-70" />
                   <p className="text-sm text-[#5E5D59]">
-                    {activeTab === 'followers'
-                      ? `${displayName} has no followers yet.`
-                      : `${displayName} is not following anyone yet.`}
+                    {activeTab === 'followers' ? 'No followers yet' : 'Not following anyone'}
                   </p>
                 </div>
               ) : (
@@ -606,11 +596,8 @@ export function UserProfileModal({
                     <Lock className="w-5 h-5" />
                   </div>
                   <h3 className="font-display text-base font-bold text-[#141413]">
-                    See Who Viewed Your Profile
+                    Profile Views
                   </h3>
-                  <p className="text-xs text-[#5E5D59] max-w-sm mx-auto">
-                    Subscribe to the monthly Creator Pass (GH₵20/mo in Ghana or $2/mo outside Ghana via Paystack) to unlock who visited your profile, post stories for the monthly surprise reward, and get a Verified badge.
-                  </p>
                   <button
                     type="button"
                     onClick={() => {
@@ -625,9 +612,7 @@ export function UserProfileModal({
               ) : profileViewers.length === 0 ? (
                 <div className="p-8 text-center space-y-2">
                   <Eye className="w-6 h-6 text-[#0E7C5B] mx-auto" />
-                  <p className="text-sm text-[#5E5D59]">
-                    No one has visited your profile yet. Share a video story to get discovered!
-                  </p>
+                  <p className="text-sm text-[#5E5D59]">No profile views yet</p>
                 </div>
               ) : (
                 <div className="divide-y divide-[#F0EEE9]">

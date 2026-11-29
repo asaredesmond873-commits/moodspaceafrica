@@ -224,9 +224,7 @@ export async function uploadChallengeVideo(
     : Math.max(0, options?.priorTotalPosts ?? 0);
 
   if (!options?.isPremiumOrAdmin && existingQuotaCount >= SUBSCRIPTION_PLANS.FREE_POST_LIMIT) {
-    throw new Error(
-      'Your first 2 posts are free. Subscribe to the Creator Pass (GH₵20/month in Ghana or $2/month outside Ghana) to publish your 3rd story and keep posting.'
-    );
+    throw new Error('2 free posts used. Subscribe to continue posting.');
   }
 
   onProgress?.(20, 'Preparing video segments...');

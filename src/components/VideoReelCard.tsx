@@ -839,7 +839,7 @@ export function VideoReelCard({
                 <p className="text-xs text-[#5E5D59] text-center py-4">Loading comments...</p>
               ) : comments.length === 0 ? (
                 <p className="text-xs text-[#5E5D59] text-center py-4">
-                  No comments yet. Be the first to comment on {video.authorName}&apos;s story.
+                  No comments yet.
                 </p>
               ) : (
                 comments.map((c) => {
