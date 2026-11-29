@@ -1,40 +1,15 @@
 import { initializeApp, type FirebaseApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider, type Auth } from 'firebase/auth';
 import { doc, getDocFromServer, getFirestore, type Firestore } from 'firebase/firestore';
-import firebaseMetadata from '../firebase-applet-config.json';
-
-const firebaseApiKey = String(import.meta.env.VITE_FIREBASE_API_KEY ?? '').trim();
-const firebaseDatabaseId = String(
-  import.meta.env.VITE_FIREBASE_DATABASE_ID || firebaseMetadata.firestoreDatabaseId || ''
-).trim();
-
-const firebaseConfig = {
-  apiKey: firebaseApiKey,
-  authDomain: String(
-    import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || firebaseMetadata.authDomain || ''
-  ).trim(),
-  projectId: String(
-    import.meta.env.VITE_FIREBASE_PROJECT_ID || firebaseMetadata.projectId || ''
-  ).trim(),
-  storageBucket: String(
-    import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || firebaseMetadata.storageBucket || ''
-  ).trim(),
-  messagingSenderId: String(
-    import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || firebaseMetadata.messagingSenderId || ''
-  ).trim(),
-  appId: String(import.meta.env.VITE_FIREBASE_APP_ID || firebaseMetadata.appId || '').trim(),
-  measurementId: String(
-    import.meta.env.VITE_FIREBASE_MEASUREMENT_ID || firebaseMetadata.measurementId || ''
-  ).trim(),
-};
+import firebaseConfig from '../firebase-applet-config.json';
 
 export const isFirebaseConfigured = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
 
 const app: FirebaseApp | null = isFirebaseConfigured ? initializeApp(firebaseConfig) : null;
 
 export const db: Firestore = app
-  ? firebaseDatabaseId
-    ? getFirestore(app, firebaseDatabaseId)
+  ? firebaseConfig.firestoreDatabaseId
+    ? getFirestore(app, firebaseConfig.firestoreDatabaseId)
     : getFirestore(app)
   : (null as unknown as Firestore);
 export const auth: Auth = app ? getAuth(app) : (null as unknown as Auth);

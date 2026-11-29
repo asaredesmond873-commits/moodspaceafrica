@@ -456,16 +456,12 @@ function MoodSpaceShell() {
       <div className="flex-1">
         {!isFirebaseConfigured ? (
           <div className="max-w-lg mx-auto px-4 sm:px-6 py-16">
-            <div className="bg-white border border-[#E7E5E0] rounded-2xl p-6 sm:p-8 space-y-4 text-center shadow-xs">
+            <div className="bg-white border border-[#E7E5E0] rounded-2xl p-6 sm:p-8 space-y-4 text-center">
               <h1 className="font-display text-xl font-bold text-[#141413]">
-                Firebase API Key Required
+                Firebase Setup Required
               </h1>
               <p className="text-sm text-[#5E5D59]">
-                Add{' '}
-                <code className="px-1.5 py-0.5 bg-[#FAF9F7] border border-[#E7E5E0] rounded text-xs font-mono text-[#141413]">
-                  VITE_FIREBASE_API_KEY
-                </code>{' '}
-                in AI Studio Secrets to connect.
+                Connect Firebase to load MoodSpace Africa.
               </p>
             </div>
           </div>
@@ -474,21 +470,21 @@ function MoodSpaceShell() {
             Connecting...
           </div>
         ) : !user ? (
-          <div className="max-w-sm mx-auto px-4 sm:px-6 py-20">
-            <div className="bg-white border border-[#E7E5E0] rounded-2xl p-6 sm:p-8 space-y-5 text-center shadow-xs">
-              <div className="space-y-1.5">
-                <h1 className="font-display text-2xl font-bold text-[#141413]">
-                  MoodSpace Africa
+          <div className="max-w-lg mx-auto px-4 sm:px-6 py-20 sm:py-24">
+            <div className="bg-white border border-[#E7E5E0] rounded-2xl p-8 sm:p-10 space-y-6 text-center">
+              <div className="space-y-3">
+                <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#141413] text-balance">
+                  Welcome to MoodSpace
                 </h1>
-                <p className="text-sm text-[#5E5D59]">
-                  Watch and share Pan-African video stories.
+                <p className="text-base text-[#5E5D59] leading-relaxed">
+                  Share your African video stories, connect with fans, and earn monthly creator rewards.
                 </p>
               </div>
               <button
                 type="button"
                 disabled={authBusy}
                 onClick={() => void signInWithGoogle()}
-                className="w-full min-h-[46px] px-5 py-2.5 rounded-xl bg-[#0E7C5B] hover:bg-[#095E44] text-white text-sm font-semibold disabled:opacity-60 cursor-pointer transition-colors"
+                className="w-full min-h-[46px] px-5 py-2.5 rounded-xl bg-[#0E7C5B] hover:bg-[#095E44] text-white text-sm font-semibold disabled:opacity-60 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0E7C5B]"
               >
                 {authBusy ? 'Signing in...' : 'Sign in with Google'}
               </button>

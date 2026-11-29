@@ -28,7 +28,6 @@ import type { PublicProfile } from '../types';
 const SILENT_AUTH_CODES = new Set([
   'auth/popup-closed-by-user',
   'auth/cancelled-popup-request',
-  'auth/popup-blocked',
   'auth/user-cancelled',
   'auth/redirect-cancelled-by-user',
   'auth/redirect-operation-pending',
@@ -42,7 +41,6 @@ function isSilentAuthError(err: unknown): boolean {
   return (
     msg.includes('popup-closed-by-user') ||
     msg.includes('cancelled-popup-request') ||
-    msg.includes('popup-blocked') ||
     msg.includes('user-cancelled') ||
     msg.includes('redirect-cancelled-by-user')
   );
@@ -53,6 +51,10 @@ function formatFriendlyAuthError(err: unknown): string {
     err && typeof err === 'object' && 'code' in err && typeof err.code === 'string'
       ? err.code
       : '';
+  const host = typeof window !== 'undefined' ? window.location.hostname : '';
+  if (code === 'auth/popup-blocked') {
+    return 'Sign-in popup was blocked by your browser. Allow popups for this site and try again.';
+  }
   if (code === 'auth/network-request-failed') {
     return 'Network connection interrupted. Please check your internet and try again.';
   }
@@ -60,11 +62,22 @@ function formatFriendlyAuthError(err: unknown): string {
     return 'Too many sign-in attempts. Please wait a moment and try again.';
   }
   if (code === 'auth/unauthorized-domain') {
-    return 'This domain is not authorized for Google Sign-In.';
+    return host
+      ? `Add "${host}" to Firebase Console → Authentication → Settings → Authorized domains.`
+      : 'This domain is not authorized for Google Sign-In in Firebase Console.';
+  }
+  if (code === 'auth/operation-not-allowed') {
+    return 'Enable Google Sign-In in Firebase Console → Authentication → Sign-in method.';
+  }
+  if (code === 'auth/api-key-not-valid' || code === 'auth/invalid-api-key') {
+    return 'The Firebase API key is invalid for this Firebase project.';
   }
   const raw = err instanceof Error ? err.message : 'Unable to sign in right now.';
+  if (raw.includes('permission-denied') || raw.includes('PERMISSION_DENIED')) {
+    return 'Firestore permissions denied. Publish firestore.rules to your Firebase project in Firebase Console.';
+  }
   if (raw.startsWith('{')) {
-    return 'Unable to sync your profile right now. Please try signing in again.';
+    return 'Unable to sync your profile with Firestore. Check that Firestore is enabled and firestore.rules are published.';
   }
   return raw;
 }
@@ -225,9 +238,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signInWithGoogle = useCallback(async () => {
     if (!isFirebaseConfigured || !auth) {
-      setAuthError(
-        'Firebase API key is not configured yet. Add VITE_FIREBASE_API_KEY in Secrets after rotating your key.'
-      );
+      setAuthError('Firebase is not configured yet.');
       return null;
     }
     setAuthBusy(true);
