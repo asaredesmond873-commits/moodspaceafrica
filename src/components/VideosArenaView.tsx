@@ -146,15 +146,16 @@ export function VideosArenaView({
   }, [uploadRequestedNonce]);
 
   useEffect(() => {
+    if (!user) return;
     const unsubConfig = subscribeChallengeConfig(setConfig);
     return () => unsubConfig();
-  }, []);
+  }, [user]);
 
   useEffect(() => {
-    if (mode !== 'following') return;
+    if (!user || mode !== 'following') return;
     const unsubProfiles = subscribePublicProfilesList(setPublicProfiles, () => {});
     return () => unsubProfiles();
-  }, [mode]);
+  }, [user, mode]);
 
   useEffect(() => {
     if (!user) {

@@ -3,6 +3,7 @@ import type { DashboardTab } from './components/DashboardView';
 import { PaystackCheckoutModal } from './components/PaystackCheckoutModal';
 import { TopBar, type NavSection } from './components/TopBar';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { isFirebaseConfigured } from './firebase';
 import {
   activateCreatorPassSubscription,
   cancelCreatorSubscription,
@@ -99,7 +100,7 @@ function readInitialDeepLinkStoryId(): string | null {
 }
 
 function MoodSpaceShell() {
-  const { user, profile, signInWithGoogle, authError, setLocalProfile } = useAuth();
+  const { user, profile, authReady, authBusy, signInWithGoogle, authError, setLocalProfile } = useAuth();
   const [activeSection, setActiveSection] = useState<NavSection>('home');
   const [deepLinkVideoId, setDeepLinkVideoId] = useState<string | null>(() =>
     readInitialDeepLinkStoryId()
@@ -126,6 +127,14 @@ function MoodSpaceShell() {
   const [dashboardTabNonce, setDashboardTabNonce] = useState(0);
 
   useEffect(() => {
+    if (!isFirebaseConfigured || !authReady || !user) {
+      setRoundVideos([]);
+      setAllVideos([]);
+      setVerifiedBadges({});
+      setVideosLoading(false);
+      return;
+    }
+    setVideosLoading(true);
     const unsubRound = subscribeChallengeVideos(
       round.roundId,
       (list) => {
@@ -143,7 +152,7 @@ function MoodSpaceShell() {
       unsubAll();
       unsubBadges();
     };
-  }, [round.roundId]);
+  }, [round.roundId, authReady, user]);
 
   useEffect(() => {
     if (!user) {
@@ -445,7 +454,47 @@ function MoodSpaceShell() {
       )}
 
       <div className="flex-1">
-        {activeSection === 'notifications' ? (
+        {!isFirebaseConfigured ? (
+          <div className="max-w-lg mx-auto px-4 sm:px-6 py-16">
+            <div className="bg-white border border-[#E7E5E0] rounded-2xl p-6 sm:p-8 space-y-4 text-center shadow-xs">
+              <h1 className="font-display text-xl font-bold text-[#141413]">
+                Firebase API Key Required
+              </h1>
+              <p className="text-sm text-[#5E5D59] leading-relaxed">
+                The hardcoded Firebase key was removed for security. Rotate your Web API key in Google Cloud / Firebase Console and set{' '}
+                <code className="px-1.5 py-0.5 bg-[#FAF9F7] border border-[#E7E5E0] rounded text-xs font-mono text-[#141413]">
+                  VITE_FIREBASE_API_KEY
+                </code>{' '}
+                in Secrets (or <code className="px-1.5 py-0.5 bg-[#FAF9F7] border border-[#E7E5E0] rounded text-xs font-mono text-[#141413]">.env</code>) to reconnect.
+              </p>
+            </div>
+          </div>
+        ) : !authReady ? (
+          <div className="max-w-lg mx-auto px-4 sm:px-6 py-16 text-center text-sm text-[#5E5D59]">
+            Connecting to MoodSpace Africa...
+          </div>
+        ) : !user ? (
+          <div className="max-w-lg mx-auto px-4 sm:px-6 py-16">
+            <div className="bg-white border border-[#E7E5E0] rounded-2xl p-6 sm:p-8 space-y-5 text-center shadow-xs">
+              <div className="space-y-2">
+                <h1 className="font-display text-2xl font-bold text-[#141413]">
+                  Welcome to MoodSpace Africa
+                </h1>
+                <p className="text-sm text-[#5E5D59] leading-relaxed">
+                  Sign in with Google to watch and share Pan-African video stories, vote daily, comment, and manage your Creator Pass.
+                </p>
+              </div>
+              <button
+                type="button"
+                disabled={authBusy}
+                onClick={() => void signInWithGoogle()}
+                className="w-full min-h-[46px] px-5 py-2.5 rounded-xl bg-[#0E7C5B] hover:bg-[#095E44] text-white text-sm font-semibold disabled:opacity-60 cursor-pointer transition-colors"
+              >
+                {authBusy ? 'Signing in...' : 'Sign in with Google'}
+              </button>
+            </div>
+          </div>
+        ) : activeSection === 'notifications' ? (
           <Suspense
             fallback={
               <div className="max-w-2xl mx-auto px-4 sm:px-6 py-12 text-sm text-[#5E5D59]">

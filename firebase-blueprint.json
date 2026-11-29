@@ -830,7 +830,7 @@
     },
     "/challengeConfig/{configId}": {
       "schema": { "$ref": "#/entities/ChallengeConfig" },
-      "description": "Publicly readable round reward and previous winner metadata managed by admin."
+      "description": "Round reward and previous winner metadata readable by signed-in users and managed by admin."
     },
     "/creatorSubscriptions/{subId}": {
       "schema": { "$ref": "#/entities/CreatorSubscription" },

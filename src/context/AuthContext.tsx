@@ -14,7 +14,14 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { auth, db, googleProvider, handleFirestoreError, OperationType } from '../firebase';
+import {
+  auth,
+  db,
+  googleProvider,
+  handleFirestoreError,
+  isFirebaseConfigured,
+  OperationType,
+} from '../firebase';
 import { cleanupAccidentalAutoSeededPosts, ensureUserProfile } from '../services/firestoreService';
 import type { PublicProfile } from '../types';
 
@@ -119,6 +126,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [authError, setAuthError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!isFirebaseConfigured || !auth) {
+      setAuthReady(true);
+      setUser(null);
+      setProfile(null);
+      return;
+    }
+
     let mounted = true;
     let unsubProfile: (() => void) | null = null;
 
@@ -210,6 +224,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signInWithGoogle = useCallback(async () => {
+    if (!isFirebaseConfigured || !auth) {
+      setAuthError(
+        'Firebase API key is not configured yet. Add VITE_FIREBASE_API_KEY in Secrets after rotating your key.'
+      );
+      return null;
+    }
     setAuthBusy(true);
     setAuthError(null);
     try {
@@ -233,6 +253,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const logout = useCallback(async () => {
+    if (!isFirebaseConfigured || !auth) return;
     setAuthBusy(true);
     try {
       await signOut(auth);
@@ -244,7 +265,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const refreshProfile = useCallback(async () => {
-    if (!auth.currentUser) return;
+    if (!isFirebaseConfigured || !auth?.currentUser) return;
     const loaded = await ensureUserProfile(auth.currentUser);
     setProfile(loaded);
     writeCachedProfile(loaded);

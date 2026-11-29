@@ -453,8 +453,8 @@ service cloud.firestore {
     // --- Collection Rules ---
 
     match /publicProfiles/{userId} {
-      allow get: if isValidId(userId) && (existing().isPublic == true || isOwner(userId) || isAdmin());
-      allow list: if existing().isPublic == true || (isSignedIn() && existing().uid == request.auth.uid) || isAdmin();
+      allow get: if isSignedIn() && isValidId(userId) && (existing().isPublic == true || isOwner(userId) || isAdmin());
+      allow list: if isSignedIn() && (existing().isPublic == true || existing().uid == request.auth.uid || isAdmin());
       allow create: if isVerified()
         && isValidId(userId)
         && isOwner(userId)
@@ -522,8 +522,8 @@ service cloud.firestore {
       allow delete: if false;
 
       match /followers/{followerId} {
-        allow get: if isValidId(userId) && isValidId(followerId);
-        allow list: if isValidId(userId) && existing().followingId == userId;
+        allow get: if isSignedIn() && isValidId(userId) && isValidId(followerId);
+        allow list: if isSignedIn() && isValidId(userId) && existing().followingId == userId;
         allow create: if isVerified()
           && isValidId(userId)
           && isValidId(followerId)
@@ -545,8 +545,8 @@ service cloud.firestore {
       }
 
       match /following/{followingId} {
-        allow get: if isValidId(userId) && isValidId(followingId);
-        allow list: if isValidId(userId) && existing().followerId == userId;
+        allow get: if isSignedIn() && isValidId(userId) && isValidId(followingId);
+        allow list: if isSignedIn() && isValidId(userId) && existing().followerId == userId;
         allow create: if isVerified()
           && isValidId(userId)
           && isValidId(followingId)
@@ -602,7 +602,7 @@ service cloud.firestore {
     }
 
     match /userPrivate/{userId} {
-      allow get: if isValidId(userId) && isOwner(userId);
+      allow get: if isSignedIn() && isValidId(userId) && isOwner(userId);
       allow list: if isSignedIn() && existing().uid == request.auth.uid;
       allow create: if isVerified()
         && isValidId(userId)
@@ -699,8 +699,8 @@ service cloud.firestore {
     }
 
     match /posts/{postId} {
-      allow get: if isValidId(postId) && (existing().visibility == 'public' || (isSignedIn() && existing().authorId == request.auth.uid));
-      allow list: if existing().visibility == 'public' || (isSignedIn() && existing().authorId == request.auth.uid);
+      allow get: if isSignedIn() && isValidId(postId) && (existing().visibility == 'public' || existing().authorId == request.auth.uid);
+      allow list: if isSignedIn() && (existing().visibility == 'public' || existing().authorId == request.auth.uid);
 
       allow create: if isVerified()
         && isValidId(postId)
@@ -762,7 +762,7 @@ service cloud.firestore {
         && existing().authorId == request.auth.uid;
 
       match /likes/{userId} {
-        allow get: if isValidId(postId) && isValidId(userId) && isOwner(userId);
+        allow get: if isSignedIn() && isValidId(postId) && isValidId(userId) && isOwner(userId);
         allow list: if isSignedIn() && existing().userId == request.auth.uid;
         allow create: if isVerified()
           && isValidId(postId)
@@ -784,15 +784,22 @@ service cloud.firestore {
       }
 
       match /comments/{commentId} {
-        allow get: if isValidId(postId)
+        allow get: if isSignedIn()
+          && isValidId(postId)
           && isValidId(commentId)
           && exists(/databases/$(database)/documents/posts/$(postId))
           && (
             get(/databases/$(database)/documents/posts/$(postId)).data.visibility == 'public'
-            || (isSignedIn() && get(/databases/$(database)/documents/posts/$(postId)).data.authorId == request.auth.uid)
+            || get(/databases/$(database)/documents/posts/$(postId)).data.authorId == request.auth.uid
           );
-        allow list: if isValidId(postId)
-          && existing().postId == postId;
+        allow list: if isSignedIn()
+          && isValidId(postId)
+          && existing().postId == postId
+          && exists(/databases/$(database)/documents/posts/$(postId))
+          && (
+            get(/databases/$(database)/documents/posts/$(postId)).data.visibility == 'public'
+            || get(/databases/$(database)/documents/posts/$(postId)).data.authorId == request.auth.uid
+          );
         allow create: if isVerified()
           && isValidId(postId)
           && isValidId(commentId)
@@ -848,8 +855,8 @@ service cloud.firestore {
     // --- Video Arena Collections ---
 
     match /challengeConfig/{configId} {
-      allow get: if isValidId(configId);
-      allow list: if existing().isPublic == true;
+      allow get: if isSignedIn() && isValidId(configId) && (existing().isPublic == true || isAdmin());
+      allow list: if isSignedIn() && (existing().isPublic == true || isAdmin());
       allow create, update: if isAdmin()
         && isValidId(configId)
         && isValidChallengeConfig(incoming())
@@ -873,8 +880,8 @@ service cloud.firestore {
     }
 
     match /challengeVideos/{videoId} {
-      allow get: if isValidId(videoId);
-      allow list: if existing().isActive == true;
+      allow get: if isSignedIn() && isValidId(videoId) && (existing().isActive == true || existing().authorId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (existing().isActive == true || existing().authorId == request.auth.uid || isAdmin());
 
       allow create: if isVerified()
         && isValidId(videoId)
@@ -955,8 +962,8 @@ service cloud.firestore {
         && (isOwner(existing().authorId) || isAdmin());
 
       match /chunks/{chunkId} {
-        allow get: if isValidId(videoId) && isValidId(chunkId) && exists(/databases/$(database)/documents/challengeVideos/$(videoId));
-        allow list: if isValidId(videoId) && existing().videoId == videoId;
+        allow get: if isSignedIn() && isValidId(videoId) && isValidId(chunkId) && exists(/databases/$(database)/documents/challengeVideos/$(videoId));
+        allow list: if isSignedIn() && isValidId(videoId) && existing().videoId == videoId;
         allow create: if isVerified()
           && isValidId(videoId)
           && isValidId(chunkId)
@@ -973,7 +980,7 @@ service cloud.firestore {
       }
 
       match /likes/{userId} {
-        allow get: if isValidId(videoId) && isValidId(userId) && isOwner(userId);
+        allow get: if isSignedIn() && isValidId(videoId) && isValidId(userId) && isOwner(userId);
         allow list: if isSignedIn() && existing().userId == request.auth.uid;
         allow create: if isVerified()
           && isValidId(videoId)
@@ -995,10 +1002,11 @@ service cloud.firestore {
       }
 
       match /comments/{commentId} {
-        allow get: if isValidId(videoId)
+        allow get: if isSignedIn()
+          && isValidId(videoId)
           && isValidId(commentId)
           && exists(/databases/$(database)/documents/challengeVideos/$(videoId));
-        allow list: if isValidId(videoId) && existing().videoId == videoId;
+        allow list: if isSignedIn() && isValidId(videoId) && existing().videoId == videoId;
         allow create: if isVerified()
           && isValidId(videoId)
           && isValidId(commentId)
@@ -1022,8 +1030,8 @@ service cloud.firestore {
       }
 
       match /gifts/{giftId} {
-        allow get: if isValidId(videoId) && isValidId(giftId) && exists(/databases/$(database)/documents/challengeVideos/$(videoId));
-        allow list: if isValidId(videoId) && existing().videoId == videoId;
+        allow get: if isSignedIn() && isValidId(videoId) && isValidId(giftId) && exists(/databases/$(database)/documents/challengeVideos/$(videoId));
+        allow list: if isSignedIn() && isValidId(videoId) && existing().videoId == videoId;
         allow create: if isVerified()
           && isValidId(videoId)
           && isValidId(giftId)

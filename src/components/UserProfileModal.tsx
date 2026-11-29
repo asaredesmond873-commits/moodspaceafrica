@@ -102,6 +102,10 @@ export function UserProfileModal({
   useEffect(() => {
     setActiveTab('stories');
     setAvatarError(false);
+    if (!user) {
+      setProfileLoading(false);
+      return;
+    }
     setProfileLoading(true);
 
     const unsubProfile = subscribePublicProfile(
@@ -123,7 +127,7 @@ export function UserProfileModal({
       unsubFollowers();
       unsubFollowing();
     };
-  }, [profileUid]);
+  }, [user, profileUid]);
 
   // Record a profile view when a signed-in viewer opens someone else's profile
   useEffect(() => {

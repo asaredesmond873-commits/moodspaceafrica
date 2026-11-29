@@ -232,7 +232,7 @@ export function VideoReelCard({
   }, [user, video.id]);
 
   useEffect(() => {
-    if (!commentsOpen) return;
+    if (!commentsOpen || !user) return;
     setCommentsLoaded(false);
     const unsub = subscribeChallengeVideoComments(
       video.id,
@@ -245,7 +245,7 @@ export function VideoReelCard({
       }
     );
     return () => unsub();
-  }, [commentsOpen, video.id]);
+  }, [commentsOpen, user, video.id]);
 
   const handleOpenAndFocusComments = () => {
     setCommentsOpen(true);
