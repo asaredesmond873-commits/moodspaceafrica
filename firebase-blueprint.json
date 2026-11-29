@@ -50,6 +50,11 @@
           "maxLength": 60,
           "description": "Admin-assigned verification label such as Verified Creator or Verified Business."
         },
+        "pinnedVideoId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Optional featured story video ID pinned to the top of the creator profile."
+        },
         "createdAt": {
           "type": "string",
           "format": "date-time",
@@ -541,7 +546,7 @@
     },
     "ChallengeVideo": {
       "title": "ChallengeVideo",
-      "description": "Vertical video entry for the monthly MoodSpace Video Arena reward round (30-90s, <15MB, max 1 per user per month).",
+      "description": "Vertical video entry for the monthly MoodSpace Video Arena reward round (30-90s, <15MB, first 2 posts free then Creator Pass required).",
       "type": "object",
       "properties": {
         "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
@@ -733,6 +738,17 @@
         "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["userId", "videoId", "createdAt"]
+    },
+    "CreatorQuota": {
+      "title": "CreatorQuota",
+      "description": "Tracks lifetime video post count per user to enforce 2 free posts before the Creator Pass paywall.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "postsCount": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "postsCount", "updatedAt"]
     }
   },
   "firestore": {
@@ -786,7 +802,7 @@
     },
     "/challengeVideos/{videoId}": {
       "schema": { "$ref": "#/entities/ChallengeVideo" },
-      "description": "Monthly African video story entries competing for an anonymous surprise monthly reward (paid Creator Pass required to enter, 1 per user per month, 30-90s, <15MB)."
+      "description": "Monthly African video story entries competing for an anonymous surprise monthly reward (first 2 posts free, Creator Pass required from 3rd post onward, 30-90s, <15MB)."
     },
     "/challengeVideos/{videoId}/chunks/{chunkId}": {
       "schema": { "$ref": "#/entities/ChallengeVideoChunk" },
@@ -819,6 +835,10 @@
     "/creatorSubscriptions/{subId}": {
       "schema": { "$ref": "#/entities/CreatorSubscription" },
       "description": "Monthly Paystack Creator Pass subscriptions (GH₵20/month in Ghana, $2 USD/month outside Ghana)."
+    },
+    "/creatorQuotas/{userId}": {
+      "schema": { "$ref": "#/entities/CreatorQuota" },
+      "description": "Owner and admin readable upload quota tracking first 2 free video posts."
     }
   }
 }

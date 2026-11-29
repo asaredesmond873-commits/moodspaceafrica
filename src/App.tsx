@@ -8,6 +8,7 @@ import {
   cancelCreatorSubscription,
   subscribeAllChallengeVideos,
   subscribeChallengeVideos,
+  subscribeMyCreatorQuota,
   subscribeMySubscriptions,
   subscribeSavedVideoIds,
   toggleSavedVideo,
@@ -21,8 +22,10 @@ import {
   type FollowTargetSummary,
 } from './services/firestoreService';
 import {
+  ADMIN_EMAIL,
   SUBSCRIPTION_PLANS,
   type ChallengeVideo,
+  type CreatorQuota,
   type CreatorSubscription,
   type FollowRecord,
   type PaystackCurrency,
@@ -111,6 +114,7 @@ function MoodSpaceShell() {
   const [myFollowers, setMyFollowers] = useState<FollowRecord[]>([]);
   const [savedVideoIds, setSavedVideoIds] = useState<Set<string>>(() => new Set());
   const [mySubscriptions, setMySubscriptions] = useState<CreatorSubscription[]>([]);
+  const [creatorQuota, setCreatorQuota] = useState<CreatorQuota | null>(null);
   const [profileViewers, setProfileViewers] = useState<ProfileViewRecord[]>([]);
   const [notifLastReadMs, setNotifLastReadMs] = useState<number>(() => getNotifLastReadMs());
 
@@ -147,17 +151,20 @@ function MoodSpaceShell() {
       setMyFollowers([]);
       setSavedVideoIds(new Set());
       setMySubscriptions([]);
+      setCreatorQuota(null);
       return;
     }
     const unsubFollowing = subscribeMyFollowingIds(user.uid, setFollowingIds, () => {});
     const unsubFollowers = subscribeProfileFollowers(user.uid, setMyFollowers, () => {});
     const unsubSaved = subscribeSavedVideoIds(user.uid, setSavedVideoIds, () => {});
     const unsubSubs = subscribeMySubscriptions(user.uid, setMySubscriptions, () => {});
+    const unsubQuota = subscribeMyCreatorQuota(user.uid, setCreatorQuota, () => {});
     return () => {
       unsubFollowing();
       unsubFollowers();
       unsubSaved();
       unsubSubs();
+      unsubQuota();
     };
   }, [user]);
 
@@ -174,10 +181,18 @@ function MoodSpaceShell() {
     [mySubscriptions, now]
   );
 
+  const isAdmin = Boolean(user?.email === ADMIN_EMAIL);
   const hasCreatorPass = Boolean(activeCreatorPass);
+  const hasPremiumAccess = hasCreatorPass || isAdmin;
+
+  const userTotalPostsCount = useMemo(() => {
+    if (!user) return 0;
+    const uploadedCount = allVideos.filter((v) => v.authorId === user.uid).length;
+    return Math.max(creatorQuota?.postsCount ?? 0, uploadedCount);
+  }, [user, allVideos, creatorQuota]);
 
   useEffect(() => {
-    if (!user || !hasCreatorPass) {
+    if (!user || !hasPremiumAccess) {
       setProfileViewers([]);
       return;
     }
@@ -187,7 +202,7 @@ function MoodSpaceShell() {
       () => setProfileViewers([])
     );
     return () => unsubViews();
-  }, [user, hasCreatorPass]);
+  }, [user, hasPremiumAccess]);
 
   const latestNotificationMs = useMemo(() => {
     let maxMs = 0;
@@ -195,7 +210,7 @@ function MoodSpaceShell() {
       const ms = f.createdAt?.toMillis() ?? 0;
       if (ms > maxMs) maxMs = ms;
     });
-    if (hasCreatorPass) {
+    if (hasPremiumAccess) {
       profileViewers.forEach((pv) => {
         const ms = pv.viewedAt?.toMillis() ?? 0;
         if (ms > maxMs) maxMs = ms;
@@ -208,7 +223,7 @@ function MoodSpaceShell() {
       }
     });
     return maxMs;
-  }, [myFollowers, hasCreatorPass, profileViewers, allVideos, followingIds]);
+  }, [myFollowers, hasPremiumAccess, profileViewers, allVideos, followingIds]);
 
   useEffect(() => {
     if (activeSection !== 'notifications') return;
@@ -222,7 +237,7 @@ function MoodSpaceShell() {
     myFollowers.forEach((f) => {
       if ((f.createdAt?.toMillis() ?? 0) > notifLastReadMs) count += 1;
     });
-    if (hasCreatorPass) {
+    if (hasPremiumAccess) {
       profileViewers.forEach((pv) => {
         if ((pv.viewedAt?.toMillis() ?? 0) > notifLastReadMs) count += 1;
       });
@@ -237,7 +252,7 @@ function MoodSpaceShell() {
     user,
     activeSection,
     myFollowers,
-    hasCreatorPass,
+    hasPremiumAccess,
     profileViewers,
     allVideos,
     followingIds,
@@ -441,7 +456,7 @@ function MoodSpaceShell() {
             <NotificationsView
               allVideos={allVideos}
               followingIds={followingIds}
-              hasCreatorPass={hasCreatorPass}
+              hasCreatorPass={hasPremiumAccess}
               onJumpToStory={handleJumpToStory}
               onViewProfile={(uid) => setViewingProfileUid(uid)}
               onMarkRead={() => {
@@ -464,6 +479,8 @@ function MoodSpaceShell() {
               savedVideoIds={savedVideoIds}
               activePass={activeCreatorPass}
               hasCreatorPass={hasCreatorPass}
+              isAdmin={isAdmin}
+              userTotalPostsCount={userTotalPostsCount}
               profileViewers={profileViewers}
               followingCount={followingIds.size}
               initialTab={dashboardInitialTab}
@@ -493,6 +510,8 @@ function MoodSpaceShell() {
               verifiedBadges={verifiedBadges}
               followingIds={followingIds}
               hasCreatorPass={hasCreatorPass}
+              isAdmin={isAdmin}
+              userTotalPostsCount={userTotalPostsCount}
               savedVideoIds={savedVideoIds}
               onToggleFollow={(target) => void handleToggleFollow(target)}
               onToggleSaved={(videoId) => void handleToggleSavedVideo(videoId)}
@@ -533,6 +552,7 @@ function MoodSpaceShell() {
             verifiedBadges={verifiedBadges}
             followingIds={followingIds}
             hasCreatorPass={hasCreatorPass}
+            isAdmin={isAdmin}
             onClose={() => setViewingProfileUid(null)}
             onSelectProfile={(uid) => setViewingProfileUid(uid)}
             onToggleFollow={(target) => void handleToggleFollow(target)}

@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react';
 import {
   AlertCircle,
   BadgeCheck,
-  CheckCircle2,
   Eye,
   Film,
   Lock,
+  ShieldCheck,
+  Sparkles,
   Trophy,
   Upload,
   Video,
@@ -13,7 +14,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { uploadChallengeVideo } from '../services/challengeService';
-import { CHALLENGE_LIMITS, type ChallengeVideo } from '../types';
+import { CHALLENGE_LIMITS, SUBSCRIPTION_PLANS, type ChallengeVideo } from '../types';
 import {
   formatDurationSeconds,
   formatFileSizeMb,
@@ -24,8 +25,9 @@ import {
 
 interface VideoUploadModalProps {
   round: ChallengeRoundInfo;
-  existingEntry: ChallengeVideo | null;
+  userTotalPostsCount: number;
   hasCreatorPass: boolean;
+  isAdmin: boolean;
   onOpenSubscribe: () => void;
   onClose: () => void;
   onUploaded: (video: ChallengeVideo) => void;
@@ -33,8 +35,9 @@ interface VideoUploadModalProps {
 
 export function VideoUploadModal({
   round,
-  existingEntry,
+  userTotalPostsCount,
   hasCreatorPass,
+  isAdmin,
   onOpenSubscribe,
   onClose,
   onUploaded,
@@ -49,6 +52,10 @@ export function VideoUploadModal({
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [progressStage, setProgressStage] = useState('');
+
+  const hasPremiumAccess = hasCreatorPass || isAdmin;
+  const hitFreeLimit = !hasPremiumAccess && userTotalPostsCount >= SUBSCRIPTION_PLANS.FREE_POST_LIMIT;
+  const remainingFreePosts = Math.max(0, SUBSCRIPTION_PLANS.FREE_POST_LIMIT - userTotalPostsCount);
 
   useEffect(() => {
     return () => {
@@ -91,13 +98,10 @@ export function VideoUploadModal({
     e.preventDefault();
     setError(null);
 
-    if (!hasCreatorPass) {
-      setError('An active monthly Creator Pass (GH₵20 in Ghana or $2 outside Ghana) is required to upload a story and compete for the surprise reward.');
-      return;
-    }
-
-    if (existingEntry) {
-      setError('You have already uploaded your 1 story video for this month.');
+    if (hitFreeLimit) {
+      setError(
+        'Your first 2 posts are free. Subscribe to the Creator Pass (GH₵20/month in Ghana or $2/month outside Ghana) to publish your 3rd story and keep posting.'
+      );
       return;
     }
 
@@ -131,6 +135,10 @@ export function VideoUploadModal({
         (pct, stage) => {
           setProgress(pct);
           setProgressStage(stage);
+        },
+        {
+          priorTotalPosts: userTotalPostsCount,
+          isPremiumOrAdmin: hasPremiumAccess,
         }
       );
       onUploaded(created);
@@ -139,6 +147,14 @@ export function VideoUploadModal({
       setUploading(false);
     }
   };
+
+  const accessBadgeText = isAdmin
+    ? 'Admin · Unlimited Posting'
+    : hasCreatorPass
+      ? 'Creator Pass · Unlimited'
+      : hitFreeLimit
+        ? '2 of 2 Free Posts Used'
+        : `Free Post ${Math.min(2, userTotalPostsCount + 1)} of 2`;
 
   return (
     <div
@@ -157,7 +173,7 @@ export function VideoUploadModal({
               <h2 id="video-upload-title" className="font-display text-base font-bold text-[#141413]">
                 Upload African Story ({round.label})
               </h2>
-              <p className="text-xs text-[#5E5D59]">Videos only · No descriptions · Just upload</p>
+              <p className="text-xs text-[#5E5D59]">Videos only · Share your voice across Africa</p>
             </div>
           </div>
           <button
@@ -173,14 +189,14 @@ export function VideoUploadModal({
 
         <div className="p-5 space-y-4">
           <div className="flex items-center justify-between text-xs text-[#5E5D59] bg-[#FAF9F7] border border-[#E7E5E0] rounded-xl px-3.5 py-2.5">
-            <span>1 story per month</span>
+            <span className="font-semibold text-[#0E7C5B]">{accessBadgeText}</span>
             <span aria-hidden="true">·</span>
             <span>30s to 90s</span>
             <span aria-hidden="true">·</span>
             <span>Under 15 MB</span>
           </div>
 
-          {!hasCreatorPass ? (
+          {hitFreeLimit ? (
             <div className="bg-[#FAF9F7] border border-[#E7E5E0] rounded-2xl p-5 space-y-4">
               <div className="flex items-start gap-3">
                 <div className="w-10 h-10 rounded-xl bg-[#ECFDF5] text-[#0E7C5B] flex items-center justify-center shrink-0">
@@ -188,10 +204,10 @@ export function VideoUploadModal({
                 </div>
                 <div className="space-y-1">
                   <h3 className="font-display text-base font-bold text-[#141413]">
-                    Subscribe to Post &amp; Enter to Win
+                    2 Free Posts Used — Subscribe for Your 3rd Post
                   </h3>
                   <p className="text-xs text-[#5E5D59] leading-relaxed">
-                    Free members can watch, like, comment, share, follow, and vote. Only subscribed Creator Pass members (GH₵20/month in Ghana or $2/month outside Ghana via Paystack) can post a story to compete for the monthly surprise reward.
+                    Your first 2 video posts are free. Subscribe to the monthly Creator Pass (GH₵20/month in Ghana or $2/month outside Ghana via Paystack) to publish your 3rd story and keep posting every month.
                   </p>
                 </div>
               </div>
@@ -199,15 +215,19 @@ export function VideoUploadModal({
               <ul className="space-y-2 text-xs text-[#353431] bg-white border border-[#E7E5E0] rounded-xl p-3.5">
                 <li className="flex items-center gap-2">
                   <Trophy className="w-4 h-4 text-[#0E7C5B] shrink-0" />
-                  <span>Post your African story video &amp; compete for a surprise monthly reward</span>
+                  <span>Unlimited story uploads &amp; eligibility for the monthly surprise reward</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <BadgeCheck className="w-4 h-4 text-[#0E7C5B] shrink-0" />
-                  <span>Receive a Verified Creator badge on your profile</span>
+                  <span>Verified Creator badge on your profile &amp; videos</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <Eye className="w-4 h-4 text-[#0E7C5B] shrink-0" />
                   <span>See who viewed your profile</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-[#0E7C5B] shrink-0" />
+                  <span>Pin featured stories, edit search keywords &amp; export analytics CSV</span>
                 </li>
               </ul>
 
@@ -231,35 +251,21 @@ export function VideoUploadModal({
                 </button>
               </div>
             </div>
-          ) : existingEntry ? (
-            <div className="bg-[#FAF9F7] border border-[#A7F3D0] rounded-xl p-4 space-y-2.5">
-              <div className="flex items-start gap-2.5">
-                <CheckCircle2 className="w-5 h-5 text-[#0E7C5B] shrink-0 mt-0.5" />
-                <div className="space-y-1">
-                  <p className="text-sm font-bold text-[#141413]">
-                    Your {round.label} story is already live
-                  </p>
-                  <p className="text-xs text-[#5E5D59]">
-                    Each storyteller can upload 1 video per month. Share it so viewers can watch, like, comment, and vote for your story!
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-center justify-between pt-2 border-t border-[#E7E5E0] text-xs">
-                <span className="font-semibold text-[#141413] truncate pr-3">{existingEntry.title}</span>
-                <span className="text-[#0E7C5B] font-semibold tabular-nums shrink-0">
-                  {existingEntry.votesCount} votes · {existingEntry.viewsCount} views
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={onClose}
-                className="w-full min-h-[44px] mt-2 py-2.5 text-sm font-semibold text-white bg-[#0E7C5B] rounded-xl cursor-pointer"
-              >
-                Back to Stories
-              </button>
-            </div>
           ) : (
             <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
+              {isAdmin ? (
+                <div className="flex items-center gap-2 text-xs font-medium text-[#0E7C5B] bg-[#ECFDF5] border border-[#A7F3D0] rounded-xl px-3.5 py-2">
+                  <ShieldCheck className="w-4 h-4 shrink-0" />
+                  <span>Admin access enabled — post stories directly without paying.</span>
+                </div>
+              ) : !hasCreatorPass ? (
+                <div className="text-xs text-[#5E5D59] bg-[#FAF9F7] border border-[#E7E5E0] rounded-xl px-3.5 py-2.5">
+                  {remainingFreePosts === 2
+                    ? 'Welcome! Your first 2 story posts are free. From your 3rd post onward, a monthly Creator Pass is required.'
+                    : 'This is your 2nd and final free post. From your 3rd post onward, a monthly Creator Pass (GH₵20 in Ghana or $2 outside Ghana) is required.'}
+                </div>
+              ) : null}
+
               <label
                 htmlFor="challenge-video-file"
                 className={`block border-2 border-dashed rounded-xl p-4 text-center cursor-pointer transition-colors ${

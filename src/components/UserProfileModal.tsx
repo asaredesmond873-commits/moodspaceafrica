@@ -7,6 +7,7 @@ import {
   Lock,
   MapPin,
   Pencil,
+  Pin,
   ThumbsUp,
   UserCheck,
   UserPlus,
@@ -42,6 +43,7 @@ interface UserProfileModalProps {
   verifiedBadges: Record<string, VerifiedBadgeInfo>;
   followingIds: Set<string>;
   hasCreatorPass: boolean;
+  isAdmin?: boolean;
   onClose: () => void;
   onSelectProfile: (uid: string) => void;
   onToggleFollow: (target: FollowTargetSummary) => void;
@@ -62,6 +64,7 @@ export function UserProfileModal({
   verifiedBadges,
   followingIds,
   hasCreatorPass,
+  isAdmin = false,
   onClose,
   onSelectProfile,
   onToggleFollow,
@@ -79,21 +82,22 @@ export function UserProfileModal({
   const [avatarError, setAvatarError] = useState(false);
 
   const isSelf = Boolean(user && user.uid === profileUid);
+  const hasPremiumAccess = hasCreatorPass || isAdmin;
 
-  const authorStories = useMemo(
+  const baseAuthorStories = useMemo(
     () => allVideos.filter((v) => v.authorId === profileUid),
     [allVideos, profileUid]
   );
 
   const fallbackFromStories = useMemo(() => {
-    const sample = authorStories[0];
+    const sample = baseAuthorStories[0];
     if (!sample) return null;
     return {
       displayName: sample.authorName,
       avatarUrl: sample.authorAvatar,
       location: sample.authorLocation,
     };
-  }, [authorStories]);
+  }, [baseAuthorStories]);
 
   useEffect(() => {
     setActiveTab('stories');
@@ -127,9 +131,9 @@ export function UserProfileModal({
     void recordProfileView(profileUid, myProfile);
   }, [user, myProfile, profileUid]);
 
-  // Paid Creator Pass holders see live profile viewers on their own profile
+  // Paid Creator Pass holders & Admin see live profile viewers on their own profile
   useEffect(() => {
-    if (!isSelf || !hasCreatorPass) {
+    if (!isSelf || !hasPremiumAccess) {
       setProfileViewers([]);
       return;
     }
@@ -139,7 +143,7 @@ export function UserProfileModal({
       () => setProfileViewers([])
     );
     return () => unsubViews();
-  }, [isSelf, hasCreatorPass, profileUid]);
+  }, [isSelf, hasPremiumAccess, profileUid]);
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -155,6 +159,14 @@ export function UserProfileModal({
   }, [onClose]);
 
   const resolvedProfile = isSelf && myProfile ? myProfile : liveProfile;
+  const pinnedVideoId = resolvedProfile?.pinnedVideoId || '';
+  const authorStories = useMemo(() => {
+    if (!pinnedVideoId) return baseAuthorStories;
+    const pinned = baseAuthorStories.find((v) => v.id === pinnedVideoId);
+    if (!pinned) return baseAuthorStories;
+    return [pinned, ...baseAuthorStories.filter((v) => v.id !== pinnedVideoId)];
+  }, [baseAuthorStories, pinnedVideoId]);
+
   const displayName =
     resolvedProfile?.displayName || fallbackFromStories?.displayName || 'MoodSpace Storyteller';
   const avatarUrl = resolvedProfile?.avatarUrl || fallbackFromStories?.avatarUrl || '';
@@ -191,7 +203,7 @@ export function UserProfileModal({
           {
             id: 'views' as const,
             label: 'Profile Views',
-            count: hasCreatorPass ? profileViewers.length : undefined,
+            count: hasPremiumAccess ? profileViewers.length : undefined,
           },
         ]
       : []),
@@ -297,6 +309,11 @@ export function UserProfileModal({
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>Subscribed</span>
                       </span>
+                    ) : isAdmin ? (
+                      <span className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#ECFDF5] text-[#0E7C5B] border border-[#A7F3D0] whitespace-nowrap">
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        <span>Admin Access</span>
+                      </span>
                     ) : (
                       <button
                         type="button"
@@ -379,7 +396,7 @@ export function UserProfileModal({
                     <span>{tab.label}</span>
                     {typeof tab.count === 'number' ? (
                       <span className="font-mono tabular-nums opacity-80">{tab.count}</span>
-                    ) : tab.id === 'views' && !hasCreatorPass ? (
+                    ) : tab.id === 'views' && !hasPremiumAccess ? (
                       <Lock className="w-3 h-3 opacity-75" />
                     ) : null}
                   </button>
@@ -399,10 +416,14 @@ export function UserProfileModal({
                 </div>
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {authorStories.map((story) => (
+                  {authorStories.map((story) => {
+                    const isPinned = pinnedVideoId === story.id;
+                    return (
                     <article
                       key={story.id}
-                      className="bg-white border border-[#E7E5E0] rounded-2xl overflow-hidden flex flex-col"
+                      className={`bg-white border rounded-2xl overflow-hidden flex flex-col ${
+                        isPinned ? 'border-[#0E7C5B] ring-1 ring-[#0E7C5B]/20' : 'border-[#E7E5E0]'
+                      }`}
                     >
                       <div className="relative aspect-[16/10] bg-[#111827] flex items-center justify-center">
                         {story.thumbnailUrl ? (
@@ -413,6 +434,12 @@ export function UserProfileModal({
                           />
                         ) : (
                           <Film className="w-8 h-8 text-white/60" />
+                        )}
+                        {isPinned && (
+                          <span className="absolute top-2 left-2 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#0E7C5B] text-white text-[11px] font-semibold">
+                            <Pin className="w-3 h-3" />
+                            <span>Pinned</span>
+                          </span>
                         )}
                         <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/70 text-white text-[11px] font-medium tabular-nums">
                           {formatDurationSeconds(story.durationSeconds)}
@@ -459,7 +486,8 @@ export function UserProfileModal({
                         </div>
                       </div>
                     </article>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
             </div>
@@ -568,7 +596,7 @@ export function UserProfileModal({
 
           {activeTab === 'views' && isSelf && (
             <section className="bg-white border border-[#E7E5E0] rounded-2xl overflow-hidden">
-              {!hasCreatorPass ? (
+              {!hasPremiumAccess ? (
                 <div className="p-8 text-center space-y-3">
                   <div className="w-11 h-11 rounded-2xl bg-[#ECFDF5] text-[#0E7C5B] flex items-center justify-center mx-auto">
                     <Lock className="w-5 h-5" />

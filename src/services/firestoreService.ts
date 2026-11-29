@@ -172,6 +172,18 @@ export async function updateUserProfile(
   }
 }
 
+export async function setPinnedStoryId(uid: string, videoId: string): Promise<void> {
+  const path = `publicProfiles/${uid}`;
+  try {
+    await updateDoc(doc(db, 'publicProfiles', uid), {
+      pinnedVideoId: clampString(videoId, 128),
+      updatedAt: serverTimestamp(),
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, path);
+  }
+}
+
 export function subscribeVerifiedProfiles(
   onData: (badgesByUid: Record<string, VerifiedBadgeInfo>) => void,
   onError?: (err: Error) => void

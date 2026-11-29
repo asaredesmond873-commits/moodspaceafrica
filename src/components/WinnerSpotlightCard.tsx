@@ -2,7 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { Award, MapPin, PartyPopper, Pause, Play, Trophy } from 'lucide-react';
 import { loadChallengeVideoChunks } from '../services/challengeService';
 import type { ChallengeConfig, ChallengeVideo } from '../types';
-import { computeCreatorSupportScore, loadCachedOrRemoteVideoUrl } from '../utils/challengeMedia';
+import {
+  computeCreatorSupportScore,
+  getMonthlyPostCountByAuthor,
+  loadCachedOrRemoteVideoUrl,
+  MONTHLY_WIN_MIN_VIDEOS,
+} from '../utils/challengeMedia';
 
 interface WinnerSpotlightCardProps {
   config: ChallengeConfig;
@@ -134,9 +139,13 @@ export function WinnerSpotlightCard({
     }
   };
 
-  const sortedBySupport = [...roundVideos].sort(
-    (a, b) => computeCreatorSupportScore(b) - computeCreatorSupportScore(a)
-  );
+  const monthlyCounts = getMonthlyPostCountByAuthor(roundVideos);
+  const sortedBySupport = [...roundVideos].sort((a, b) => {
+    const aEligible = (monthlyCounts[a.authorId] ?? 0) >= MONTHLY_WIN_MIN_VIDEOS ? 1 : 0;
+    const bEligible = (monthlyCounts[b.authorId] ?? 0) >= MONTHLY_WIN_MIN_VIDEOS ? 1 : 0;
+    if (aEligible !== bEligible) return bEligible - aEligible;
+    return computeCreatorSupportScore(b) - computeCreatorSupportScore(a);
+  });
 
   return (
     <section
@@ -264,26 +273,47 @@ export function WinnerSpotlightCard({
           {isAdmin && pickingWinner && sortedBySupport.length > 0 && (
             <div className="bg-[#FAF9F7] border border-[#E7E5E0] rounded-xl p-2.5 space-y-1.5 max-h-44 overflow-y-auto">
               <p className="text-[11px] font-semibold text-[#5E5D59]">
-                Ranked by votes &amp; engagement:
+                Ranked by eligibility, votes &amp; engagement:
               </p>
-              {sortedBySupport.slice(0, 10).map((v) => (
-                <button
-                  key={v.id}
-                  type="button"
-                  onClick={() => {
-                    setPickingWinner(false);
-                    void onSelectWinner(v);
-                  }}
-                  className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-white border border-transparent hover:border-[#E7E5E0] text-xs flex items-center justify-between gap-2 cursor-pointer"
-                >
-                  <span className="truncate text-[#141413] font-medium">
-                    {v.authorName} — {v.title}
-                  </span>
-                  <span className="text-[#0E7C5B] font-semibold tabular-nums shrink-0">
-                    {v.votesCount}v · {v.viewsCount} views
-                  </span>
-                </button>
-              ))}
+              {sortedBySupport.slice(0, 12).map((v) => {
+                const count = monthlyCounts[v.authorId] ?? 0;
+                const eligible = count >= MONTHLY_WIN_MIN_VIDEOS;
+                return (
+                  <button
+                    key={v.id}
+                    type="button"
+                    disabled={!eligible}
+                    onClick={() => {
+                      if (!eligible) return;
+                      setPickingWinner(false);
+                      void onSelectWinner(v);
+                    }}
+                    className={`w-full text-left px-2.5 py-2 rounded-lg border text-xs flex items-center justify-between gap-2 ${
+                      eligible
+                        ? 'hover:bg-white border-transparent hover:border-[#E7E5E0] cursor-pointer'
+                        : 'opacity-55 border-transparent cursor-not-allowed'
+                    }`}
+                  >
+                    <span className="truncate text-[#141413] font-medium">
+                      {v.authorName} — {v.title}
+                    </span>
+                    <span className="inline-flex items-center gap-2 shrink-0 tabular-nums">
+                      <span
+                        className={`text-[10px] font-semibold px-1.5 py-0.5 rounded ${
+                          eligible
+                            ? 'bg-[#ECFDF5] text-[#0E7C5B]'
+                            : 'bg-[#F0EEE9] text-[#5E5D59]'
+                        }`}
+                      >
+                        {eligible ? 'Eligible' : 'Not Eligible'}
+                      </span>
+                      <span className="text-[#0E7C5B] font-semibold">
+                        {v.votesCount}v
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           )}
         </div>

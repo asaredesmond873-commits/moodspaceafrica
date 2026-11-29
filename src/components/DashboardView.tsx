@@ -2,8 +2,11 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   Award,
   BadgeCheck,
+  BarChart3,
   Bookmark,
+  Check,
   CheckCircle2,
+  Download,
   Eye,
   Film,
   Flame,
@@ -13,6 +16,9 @@ import {
   LogOut,
   MapPin,
   Medal,
+  Pencil,
+  Pin,
+  PinOff,
   ShieldCheck,
   ThumbsUp,
   Trash2,
@@ -20,6 +26,7 @@ import {
   Upload,
   UserCheck,
   Video,
+  X,
   XCircle,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -27,9 +34,11 @@ import {
   deleteChallengeVideo,
   saveChallengeConfig,
   subscribeChallengeConfig,
+  updateChallengeVideoDetails,
 } from '../services/challengeService';
 import {
   reviewVerificationRequest,
+  setPinnedStoryId,
   submitVerificationRequest,
   subscribeAllVerificationRequests,
   subscribeMyVerificationRequest,
@@ -41,6 +50,7 @@ import {
   AFRICAN_REGIONS,
   CHALLENGE_LIMITS,
   CURRENCY_SYMBOLS,
+  SUBSCRIPTION_PLANS,
   type AccountType,
   type ChallengeConfig,
   type ChallengeVideo,
@@ -57,6 +67,8 @@ import {
   formatLocalCurrencyPrice,
   getAfricanRegionFromLocation,
   getCurrentChallengeRound,
+  getMonthlyPostCountByAuthor,
+  MONTHLY_WIN_MIN_VIDEOS,
 } from '../utils/challengeMedia';
 import { compressImageFile, formatFullDate, formatTimestamp } from '../utils/media';
 import { readSupporterStreak } from '../utils/streak';
@@ -78,6 +90,8 @@ interface DashboardViewProps {
   savedVideoIds: Set<string>;
   activePass: CreatorSubscription | null;
   hasCreatorPass: boolean;
+  isAdmin?: boolean;
+  userTotalPostsCount?: number;
   profileViewers: ProfileViewRecord[];
   followingCount: number;
   initialTab?: DashboardTab;
@@ -111,6 +125,8 @@ export function DashboardView({
   savedVideoIds,
   activePass,
   hasCreatorPass,
+  isAdmin: isAdminProp = false,
+  userTotalPostsCount = 0,
   profileViewers,
   followingCount,
   initialTab = 'overview',
@@ -129,6 +145,13 @@ export function DashboardView({
   const [deletingVideoId, setDeletingVideoId] = useState<string | null>(null);
   const [crowningVideoId, setCrowningVideoId] = useState<string | null>(null);
   const [cancellingPass, setCancellingPass] = useState(false);
+
+  // Premium story editing & pinning state
+  const [editingStoryId, setEditingStoryId] = useState<string | null>(null);
+  const [editTitle, setEditTitle] = useState('');
+  const [editCaption, setEditCaption] = useState('');
+  const [savingStoryId, setSavingStoryId] = useState<string | null>(null);
+  const [pinningStoryId, setPinningStoryId] = useState<string | null>(null);
 
   // Profile & Region state
   const [displayName, setDisplayName] = useState('');
@@ -154,7 +177,9 @@ export function DashboardView({
   const [adminNotes, setAdminNotes] = useState<Record<string, string>>({});
   const [adminLabels, setAdminLabels] = useState<Record<string, string>>({});
 
-  const isAdmin = Boolean(user?.email === ADMIN_EMAIL);
+  const isAdmin = Boolean(isAdminProp || user?.email === ADMIN_EMAIL);
+  const hasPremiumAccess = hasCreatorPass || isAdmin;
+  const freePostsRemaining = Math.max(0, SUBSCRIPTION_PLANS.FREE_POST_LIMIT - userTotalPostsCount);
   const round = useMemo(() => getCurrentChallengeRound(), []);
 
   useEffect(() => {
@@ -252,21 +277,49 @@ export function DashboardView({
     });
   }, [allVideos]);
 
+  const monthlyPostCounts = useMemo(
+    () => getMonthlyPostCountByAuthor(roundVideos),
+    [roundVideos]
+  );
+
   const adminSortedRoundStories = useMemo(() => {
-    return [...roundVideos].sort(
-      (a, b) => computeCreatorSupportScore(b) - computeCreatorSupportScore(a)
-    );
-  }, [roundVideos]);
+    return [...roundVideos].sort((a, b) => {
+      const aEligible = (monthlyPostCounts[a.authorId] ?? 0) >= MONTHLY_WIN_MIN_VIDEOS ? 1 : 0;
+      const bEligible = (monthlyPostCounts[b.authorId] ?? 0) >= MONTHLY_WIN_MIN_VIDEOS ? 1 : 0;
+      if (aEligible !== bEligible) return bEligible - aEligible;
+      return computeCreatorSupportScore(b) - computeCreatorSupportScore(a);
+    });
+  }, [roundVideos, monthlyPostCounts]);
 
   const top10Leaderboard = useMemo(
-    () => adminSortedRoundStories.slice(0, 10),
-    [adminSortedRoundStories]
+    () =>
+      [...roundVideos]
+        .sort((a, b) => computeCreatorSupportScore(b) - computeCreatorSupportScore(a))
+        .slice(0, 10),
+    [roundVideos]
   );
+
+  const topPerformingStory = useMemo(() => {
+    if (myStories.length === 0) return null;
+    return [...myStories].sort(
+      (a, b) => computeCreatorSupportScore(b) - computeCreatorSupportScore(a)
+    )[0];
+  }, [myStories]);
+
+  const engagementRatePct = useMemo(() => {
+    if (myStats.views <= 0) return '0.0%';
+    const interactions = myStats.likes + myStats.comments + myStats.shares + myStats.votes;
+    return `${((interactions / myStats.views) * 100).toFixed(1)}%`;
+  }, [myStats]);
 
   const handleDeleteStory = async (videoId: string) => {
     setDeletingVideoId(videoId);
     try {
       await deleteChallengeVideo(videoId);
+      if (profile && profile.pinnedVideoId === videoId) {
+        await setPinnedStoryId(profile.uid, '').catch(() => {});
+        setLocalProfile({ ...profile, pinnedVideoId: '' });
+      }
       onNotify('Story deleted.');
     } catch {
       onNotify('Could not delete story.');
@@ -275,8 +328,101 @@ export function DashboardView({
     }
   };
 
+  const handleSaveStoryDetails = async (videoId: string) => {
+    if (!hasPremiumAccess) {
+      onOpenSubscribe();
+      return;
+    }
+    if (!editTitle.trim()) {
+      onNotify('Story title cannot be empty.');
+      return;
+    }
+    setSavingStoryId(videoId);
+    try {
+      await updateChallengeVideoDetails(videoId, {
+        title: editTitle,
+        caption: editCaption,
+      });
+      setEditingStoryId(null);
+      onNotify('Story title & search keywords updated.');
+    } catch {
+      onNotify('Could not update story details.');
+    } finally {
+      setSavingStoryId(null);
+    }
+  };
+
+  const handleTogglePinStory = async (videoId: string) => {
+    if (!profile || !user) return;
+    if (!hasPremiumAccess) {
+      onOpenSubscribe();
+      return;
+    }
+    const nextPinned = profile.pinnedVideoId === videoId ? '' : videoId;
+    setPinningStoryId(videoId);
+    try {
+      await setPinnedStoryId(user.uid, nextPinned);
+      setLocalProfile({ ...profile, pinnedVideoId: nextPinned });
+      onNotify(nextPinned ? 'Story pinned to top of your profile!' : 'Story unpinned from profile.');
+    } catch {
+      onNotify('Could not update pinned story.');
+    } finally {
+      setPinningStoryId(null);
+    }
+  };
+
+  const handleExportAnalyticsCsv = () => {
+    if (!hasPremiumAccess) {
+      onOpenSubscribe();
+      return;
+    }
+    const escapeCsv = (val: string | number) => `"${String(val).replace(/"/g, '""')}"`;
+    const headers = [
+      'Story ID',
+      'Title',
+      'Round',
+      'Duration (s)',
+      'Views',
+      'Likes',
+      'Comments',
+      'Shares',
+      'Votes',
+      'Support Score',
+    ];
+    const rows = myStories.map((s) =>
+      [
+        escapeCsv(s.id),
+        escapeCsv(s.title),
+        escapeCsv(s.roundId),
+        s.durationSeconds,
+        s.viewsCount,
+        s.likesCount,
+        s.commentsCount,
+        s.sharesCount,
+        s.votesCount,
+        computeCreatorSupportScore(s),
+      ].join(',')
+    );
+    const csvContent = [headers.join(','), ...rows].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `moodspace-story-analytics-${round.roundId}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    onNotify('Creator analytics CSV downloaded.');
+  };
+
   const handleCrownWinner = async (video: ChallengeVideo) => {
     if (!isAdmin) return;
+    const count = monthlyPostCounts[video.authorId] ?? 0;
+    if (count < MONTHLY_WIN_MIN_VIDEOS) {
+      onNotify(`${video.authorName} is not yet eligible for this month's reward.`);
+      return;
+    }
     setCrowningVideoId(video.id);
     try {
       await saveChallengeConfig({
@@ -438,7 +584,7 @@ export function DashboardView({
     {
       id: 'membership',
       label: 'Creator Pass & Views',
-      count: hasCreatorPass ? profileViewers.length : undefined,
+      count: hasPremiumAccess ? profileViewers.length : undefined,
     },
     { id: 'verification', label: 'Verification' },
     ...(isAdmin
@@ -474,9 +620,17 @@ export function DashboardView({
               {profile.badgeVerified && (
                 <BadgeCheck className="w-4 h-4 fill-[#0E7C5B] text-white shrink-0" />
               )}
-              {hasCreatorPass && (
+              {hasCreatorPass ? (
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#ECFDF5] text-[#0E7C5B] text-[11px] font-semibold">
                   Creator Pass Active
+                </span>
+              ) : isAdmin ? (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#ECFDF5] text-[#0E7C5B] text-[11px] font-semibold">
+                  Admin Access
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#FAF9F7] border border-[#E7E5E0] text-[#5E5D59] text-[11px] font-semibold">
+                  {freePostsRemaining} of 2 Free Posts Left
                 </span>
               )}
             </div>
@@ -591,7 +745,7 @@ export function DashboardView({
                 <span>Profile Views</span>
                 <UserCheck className="w-4 h-4 text-[#0E7C5B]" />
               </div>
-              {hasCreatorPass ? (
+              {hasPremiumAccess ? (
                 <>
                   <p className="font-display text-2xl font-bold text-[#0E7C5B] tabular-nums">
                     {profileViewers.length}
@@ -627,6 +781,94 @@ export function DashboardView({
               )}
             </div>
           </div>
+
+          {/* Premium Creator Insights & CSV Export */}
+          <section className="bg-white border border-[#E7E5E0] rounded-2xl p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <BarChart3 className="w-5 h-5 text-[#0E7C5B]" />
+                <div>
+                  <h2 className="font-display text-base font-bold text-[#141413]">
+                    Creator Insights &amp; Story Tools
+                  </h2>
+                  <p className="text-xs text-[#5E5D59]">
+                    Engagement rate, top story highlight, profile pinning, and CSV analytics export
+                  </p>
+                </div>
+              </div>
+
+              {hasPremiumAccess ? (
+                <button
+                  type="button"
+                  disabled={myStories.length === 0}
+                  onClick={handleExportAnalyticsCsv}
+                  className="min-h-[38px] px-3.5 py-1.5 rounded-xl border border-[#E7E5E0] bg-[#FAF9F7] text-xs font-semibold text-[#141413] hover:border-[#0E7C5B] hover:text-[#0E7C5B] inline-flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Export CSV Report</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={onOpenSubscribe}
+                  className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#0E7C5B] text-white text-xs font-semibold hover:bg-[#095E44] inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Lock className="w-3.5 h-3.5" />
+                  <span>Unlock Creator Pass</span>
+                </button>
+              )}
+            </div>
+
+            {hasPremiumAccess ? (
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="rounded-xl bg-[#FAF9F7] border border-[#E7E5E0] p-3.5 space-y-1">
+                  <p className="text-[11px] font-semibold text-[#5E5D59]">Engagement Rate</p>
+                  <p className="font-display text-2xl font-bold text-[#0E7C5B] tabular-nums">
+                    {engagementRatePct}
+                  </p>
+                  <p className="text-[11px] text-[#5E5D59]">
+                    Likes, comments, shares &amp; votes per view
+                  </p>
+                </div>
+
+                <div className="rounded-xl bg-[#FAF9F7] border border-[#E7E5E0] p-3.5 space-y-1">
+                  <p className="text-[11px] font-semibold text-[#5E5D59]">Avg Views / Story</p>
+                  <p className="font-display text-2xl font-bold text-[#141413] tabular-nums">
+                    {myStories.length > 0
+                      ? formatCompactCount(Math.round(myStats.views / myStories.length))
+                      : '0'}
+                  </p>
+                  <p className="text-[11px] text-[#5E5D59]">
+                    Across {myStories.length} published {myStories.length === 1 ? 'story' : 'stories'}
+                  </p>
+                </div>
+
+                <div className="rounded-xl bg-[#FAF9F7] border border-[#E7E5E0] p-3.5 flex flex-col justify-between gap-2">
+                  <div>
+                    <p className="text-[11px] font-semibold text-[#5E5D59]">Top Performing Story</p>
+                    <p className="text-xs font-bold text-[#141413] truncate mt-0.5">
+                      {topPerformingStory ? topPerformingStory.title : 'No stories uploaded yet'}
+                    </p>
+                  </div>
+                  {topPerformingStory && (
+                    <button
+                      type="button"
+                      onClick={() => onJumpToStory(topPerformingStory.id)}
+                      className="self-start text-[11px] font-semibold text-[#0E7C5B] hover:underline cursor-pointer"
+                    >
+                      Open Story ({computeCreatorSupportScore(topPerformingStory)} pts)
+                    </button>
+                  )}
+                </div>
+              </div>
+            ) : (
+              <div className="rounded-xl bg-[#FAF9F7] border border-[#E7E5E0] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#5E5D59]">
+                <span>
+                  Subscribe to the Creator Pass (GH₵20/month in Ghana or $2/month outside Ghana) to unlock detailed engagement insights, pin a featured story to your profile, edit search keywords, and export CSV reports.
+                </span>
+              </div>
+            )}
+          </section>
 
           {/* Pan-African Regional Reach & Supporter Streak */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -722,9 +964,11 @@ export function DashboardView({
                 <Video className="w-8 h-8 text-[#0E7C5B] mx-auto" />
                 <p className="text-sm font-semibold text-[#141413]">No video stories uploaded yet</p>
                 <p className="text-xs text-[#5E5D59]">
-                  {hasCreatorPass
-                    ? 'Upload a 30s–90s video under 15 MB to compete for the monthly surprise reward.'
-                    : 'Subscribe to the Creator Pass in your Profile to upload a video and compete for the monthly surprise reward.'}
+                  {isAdmin
+                    ? 'Admin access active — upload a 30s–90s video under 15 MB anytime.'
+                    : hasCreatorPass
+                      ? 'Upload a 30s–90s video under 15 MB to compete for the monthly surprise reward.'
+                      : 'Your first 2 story posts are free! Upload a 30s–90s video under 15 MB to start.'}
                 </p>
               </div>
             ) : (
@@ -831,62 +1075,169 @@ export function DashboardView({
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {myStories.map((story) => (
+              {myStories.map((story) => {
+                const isPinned = profile.pinnedVideoId === story.id;
+                const isEditing = editingStoryId === story.id;
+                return (
                 <article
                   key={story.id}
-                  className="bg-white border border-[#E7E5E0] rounded-2xl p-4 flex gap-4"
+                  className={`bg-white border rounded-2xl p-4 flex flex-col gap-3 ${
+                    isPinned ? 'border-[#0E7C5B] ring-1 ring-[#0E7C5B]/15' : 'border-[#E7E5E0]'
+                  }`}
                 >
-                  <div className="w-24 aspect-[9/14] rounded-xl overflow-hidden bg-[#111827] shrink-0 flex items-center justify-center">
-                    {story.thumbnailUrl ? (
-                      <img
-                        src={story.thumbnailUrl}
-                        alt={story.title}
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <Film className="w-6 h-6 text-white/60" />
-                    )}
-                  </div>
-                  <div className="flex-1 min-w-0 flex flex-col justify-between gap-3">
-                    <div className="space-y-1">
-                      <div className="flex items-start justify-between gap-2">
-                        <h3 className="font-display text-sm font-bold text-[#141413] line-clamp-2">
-                          {story.title}
-                        </h3>
+                  <div className="flex gap-4">
+                    <div className="relative w-24 aspect-[9/14] rounded-xl overflow-hidden bg-[#111827] shrink-0 flex items-center justify-center">
+                      {story.thumbnailUrl ? (
+                        <img
+                          src={story.thumbnailUrl}
+                          alt={story.title}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <Film className="w-6 h-6 text-white/60" />
+                      )}
+                      {isPinned && (
+                        <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-[#0E7C5B] text-white text-[10px] font-semibold inline-flex items-center gap-0.5">
+                          <Pin className="w-2.5 h-2.5" />
+                          <span>Pinned</span>
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex-1 min-w-0 flex flex-col justify-between gap-3">
+                      <div className="space-y-1">
+                        <div className="flex items-start justify-between gap-2">
+                          <h3 className="font-display text-sm font-bold text-[#141413] line-clamp-2">
+                            {story.title}
+                          </h3>
+                          <button
+                            type="button"
+                            disabled={deletingVideoId === story.id}
+                            onClick={() => void handleDeleteStory(story.id)}
+                            aria-label="Delete story"
+                            className="p-1.5 text-[#5E5D59] hover:text-[#B91C1C] cursor-pointer shrink-0"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                        <p className="text-[11px] text-[#5E5D59]">
+                          {story.roundId.replace('_', ' ')} · {formatTimestamp(story.createdAt)}
+                        </p>
+                        {story.caption && (
+                          <p className="text-[11px] text-[#5E5D59] line-clamp-1">
+                            Keywords: {story.caption}
+                          </p>
+                        )}
+                        <div className="flex flex-wrap gap-3 pt-1 text-xs text-[#3F3E3B] tabular-nums">
+                          <span>{formatCompactCount(story.viewsCount)} views</span>
+                          <span>{story.votesCount} votes</span>
+                          <span className="text-[#0E7C5B] font-semibold">
+                            {story.likesCount} likes
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2">
                         <button
                           type="button"
-                          disabled={deletingVideoId === story.id}
-                          onClick={() => void handleDeleteStory(story.id)}
-                          aria-label="Delete story"
-                          className="p-1.5 text-[#5E5D59] hover:text-[#B91C1C] cursor-pointer shrink-0"
+                          onClick={() => onJumpToStory(story.id)}
+                          className="flex-1 min-h-[36px] px-3 py-1.5 rounded-xl bg-[#0E7C5B] text-white text-xs font-semibold cursor-pointer"
                         >
-                          <Trash2 className="w-4 h-4" />
+                          View in Feed
+                        </button>
+                        <button
+                          type="button"
+                          disabled={pinningStoryId === story.id}
+                          onClick={() => void handleTogglePinStory(story.id)}
+                          title={hasPremiumAccess ? 'Pin to Profile' : 'Creator Pass feature'}
+                          className={`min-h-[36px] px-2.5 py-1.5 rounded-xl border text-xs font-semibold inline-flex items-center gap-1 cursor-pointer ${
+                            isPinned
+                              ? 'bg-[#ECFDF5] border-[#0E7C5B] text-[#0E7C5B]'
+                              : 'bg-[#FAF9F7] border-[#E7E5E0] text-[#5E5D59] hover:text-[#141413]'
+                          }`}
+                        >
+                          {isPinned ? <PinOff className="w-3.5 h-3.5" /> : <Pin className="w-3.5 h-3.5" />}
+                          <span>{isPinned ? 'Unpin' : 'Pin'}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (!hasPremiumAccess) {
+                              onOpenSubscribe();
+                              return;
+                            }
+                            if (isEditing) {
+                              setEditingStoryId(null);
+                            } else {
+                              setEditingStoryId(story.id);
+                              setEditTitle(story.title);
+                              setEditCaption(story.caption || '');
+                            }
+                          }}
+                          title={hasPremiumAccess ? 'Edit title & keywords' : 'Creator Pass feature'}
+                          className="min-h-[36px] px-2.5 py-1.5 rounded-xl border border-[#E7E5E0] bg-[#FAF9F7] text-xs font-semibold text-[#5E5D59] hover:text-[#141413] inline-flex items-center gap-1 cursor-pointer"
+                        >
+                          {hasPremiumAccess ? (
+                            <Pencil className="w-3.5 h-3.5" />
+                          ) : (
+                            <Lock className="w-3.5 h-3.5" />
+                          )}
+                          <span>Edit</span>
                         </button>
                       </div>
-                      <p className="text-[11px] text-[#5E5D59]">
-                        {story.roundId.replace('_', ' ')} · {formatTimestamp(story.createdAt)}
-                      </p>
-                      <div className="flex flex-wrap gap-3 pt-1 text-xs text-[#3F3E3B] tabular-nums">
-                        <span>{formatCompactCount(story.viewsCount)} views</span>
-                        <span>{story.votesCount} votes</span>
-                        <span className="text-[#0E7C5B] font-semibold">
-                          {story.likesCount} likes
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => onJumpToStory(story.id)}
-                        className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-[#0E7C5B] text-white text-xs font-semibold cursor-pointer"
-                      >
-                        View in Feed
-                      </button>
                     </div>
                   </div>
+
+                  {isEditing && hasPremiumAccess && (
+                    <div className="pt-3 border-t border-[#F0EEE9] space-y-2.5">
+                      <div className="space-y-1">
+                        <label className="block text-[11px] font-semibold text-[#141413]">
+                          Story Title
+                        </label>
+                        <input
+                          type="text"
+                          maxLength={CHALLENGE_LIMITS.TITLE_MAX}
+                          value={editTitle}
+                          onChange={(e) => setEditTitle(e.target.value)}
+                          className="w-full min-h-[38px] px-3 py-1.5 bg-[#FAF9F7] border border-[#E7E5E0] rounded-lg text-xs text-[#141413] focus:outline-none focus:border-[#0E7C5B]"
+                        />
+                      </div>
+                      <div className="space-y-1">
+                        <label className="block text-[11px] font-semibold text-[#141413]">
+                          Search Keywords / Tags
+                        </label>
+                        <input
+                          type="text"
+                          maxLength={CHALLENGE_LIMITS.CAPTION_MAX}
+                          value={editCaption}
+                          onChange={(e) => setEditCaption(e.target.value)}
+                          placeholder="e.g. makola market, street food, afrobeats, accra"
+                          className="w-full min-h-[38px] px-3 py-1.5 bg-[#FAF9F7] border border-[#E7E5E0] rounded-lg text-xs text-[#141413] focus:outline-none focus:border-[#0E7C5B]"
+                        />
+                      </div>
+                      <div className="flex items-center justify-end gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setEditingStoryId(null)}
+                          className="min-h-[34px] px-3 py-1 rounded-lg border border-[#E7E5E0] bg-white text-xs font-semibold text-[#5E5D59] inline-flex items-center gap-1 cursor-pointer"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                          <span>Cancel</span>
+                        </button>
+                        <button
+                          type="button"
+                          disabled={savingStoryId === story.id}
+                          onClick={() => void handleSaveStoryDetails(story.id)}
+                          className="min-h-[34px] px-3 py-1 rounded-lg bg-[#0E7C5B] text-white text-xs font-semibold inline-flex items-center gap-1 disabled:opacity-60 cursor-pointer"
+                        >
+                          <Check className="w-3.5 h-3.5" />
+                          <span>{savingStoryId === story.id ? 'Saving...' : 'Save'}</span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </article>
-              ))}
+                );
+              })}
             </div>
           )}
         </section>
@@ -984,9 +1335,13 @@ export function DashboardView({
                     <span className="font-mono">{activePass.paystackReference}</span>
                   </p>
                 </div>
+              ) : isAdmin ? (
+                <p className="text-xs text-[#0E7C5B] font-semibold">
+                  Admin Access Active — post unlimited stories and access all creator tools without paying.
+                </p>
               ) : (
                 <p className="text-xs text-[#5E5D59]">
-                  GH₵20/month in Ghana or $2/month outside Ghana via Paystack (auto-converts to NGN, KES, ZAR, or USD). Unlock posting videos for the monthly surprise reward, a Verified Creator badge, and seeing who viewed your profile.
+                  Your first 2 posts are free ({freePostsRemaining} of 2 free posts remaining). Subscribe (GH₵20/month in Ghana or $2/month outside Ghana via Paystack) to keep posting from your 3rd story onward, unlock Creator Insights &amp; story pinning, earn a Verified Creator badge, and see who viewed your profile.
                 </p>
               )}
             </div>
@@ -1004,6 +1359,11 @@ export function DashboardView({
                 >
                   {cancellingPass ? 'Cancelling...' : 'Cancel Membership'}
                 </button>
+              ) : isAdmin ? (
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] text-xs font-semibold text-[#0E7C5B]">
+                  <ShieldCheck className="w-4 h-4" />
+                  <span>Admin Exempt</span>
+                </span>
               ) : (
                 <button
                   type="button"
@@ -1020,7 +1380,7 @@ export function DashboardView({
             <div className="flex items-center justify-between border-b border-[#E7E5E0] pb-3">
               <div>
                 <h3 className="font-display text-base font-bold text-[#141413]">
-                  Who Viewed Your Profile{hasCreatorPass ? ` (${profileViewers.length})` : ''}
+                  Who Viewed Your Profile{hasPremiumAccess ? ` (${profileViewers.length})` : ''}
                 </h3>
                 <p className="text-xs text-[#5E5D59]">
                   See storytellers and viewers across Africa who visited your profile
@@ -1029,11 +1389,11 @@ export function DashboardView({
               <Eye className="w-5 h-5 text-[#0E7C5B]" />
             </div>
 
-            {!hasCreatorPass ? (
+            {!hasPremiumAccess ? (
               <div className="py-8 text-center space-y-3">
                 <Lock className="w-7 h-7 text-[#5E5D59] mx-auto" />
                 <p className="text-xs text-[#5E5D59] max-w-sm mx-auto">
-                  Subscribe to the monthly Creator Pass (GH₵20/mo in Ghana, $2/mo outside Ghana) to see everyone who viewed your profile, compete for the monthly surprise reward, and carry a Verified Creator badge.
+                  Subscribe to the monthly Creator Pass (GH₵20/mo in Ghana, $2/mo outside Ghana) to see everyone who viewed your profile, post unlimited stories for the monthly surprise reward, and carry a Verified Creator badge.
                 </p>
                 <button
                   type="button"
@@ -1369,6 +1729,7 @@ export function DashboardView({
                   <thead className="bg-[#FAF9F7] border-b border-[#E7E5E0] text-[#5E5D59]">
                     <tr>
                       <th className="py-3 px-4 font-semibold">Rank &amp; Storyteller</th>
+                      <th className="py-3 px-3 font-semibold">Monthly Posts</th>
                       <th className="py-3 px-3 font-semibold">Votes</th>
                       <th className="py-3 px-3 font-semibold">Views / Likes / Cmts / Shares</th>
                       <th className="py-3 px-3 font-semibold">Score</th>
@@ -1379,6 +1740,8 @@ export function DashboardView({
                     {adminSortedRoundStories.map((v, idx) => {
                       const isWinner = challengeConfig.winnerVideoId === v.id;
                       const score = computeCreatorSupportScore(v);
+                      const monthlyCount = monthlyPostCounts[v.authorId] ?? 0;
+                      const isEligible = monthlyCount >= MONTHLY_WIN_MIN_VIDEOS;
                       return (
                         <tr key={v.id} className="hover:bg-[#FAF9F7]">
                           <td className="py-3 px-4">
@@ -1396,6 +1759,17 @@ export function DashboardView({
                               </div>
                             </div>
                           </td>
+                          <td className="py-3 px-3 tabular-nums">
+                            <span
+                              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold ${
+                                isEligible
+                                  ? 'bg-[#ECFDF5] text-[#0E7C5B]'
+                                  : 'bg-[#F0EEE9] text-[#5E5D59]'
+                              }`}
+                            >
+                              {monthlyCount} {isEligible ? '· Eligible' : '· Not Eligible'}
+                            </span>
+                          </td>
                           <td className="py-3 px-3 font-semibold tabular-nums text-[#0E7C5B]">
                             {v.votesCount} votes
                           </td>
@@ -1408,19 +1782,23 @@ export function DashboardView({
                           <td className="py-3 px-4 text-right">
                             <button
                               type="button"
-                              disabled={crowningVideoId === v.id || isWinner}
+                              disabled={crowningVideoId === v.id || isWinner || !isEligible}
                               onClick={() => void handleCrownWinner(v)}
-                              className={`min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap ${
+                              className={`min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap ${
                                 isWinner
                                   ? 'bg-[#FEF3C7] text-[#92400E] border border-[#FCD34D] cursor-default'
-                                  : 'bg-[#0E7C5B] text-white hover:bg-[#095E44]'
+                                  : !isEligible
+                                    ? 'bg-[#F0EEE9] text-[#9E9A93] cursor-not-allowed'
+                                    : 'bg-[#0E7C5B] text-white hover:bg-[#095E44] cursor-pointer'
                               }`}
                             >
                               {isWinner
                                 ? 'Crowned Winner'
-                                : crowningVideoId === v.id
-                                  ? 'Saving...'
-                                  : 'Crown Winner'}
+                                : !isEligible
+                                  ? 'Not Eligible'
+                                  : crowningVideoId === v.id
+                                    ? 'Saving...'
+                                    : 'Crown Winner'}
                             </button>
                           </td>
                         </tr>

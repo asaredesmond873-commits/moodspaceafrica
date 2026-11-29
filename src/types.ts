@@ -41,6 +41,7 @@ export interface PublicProfile {
   isPublic: boolean;
   badgeVerified?: boolean;
   verifiedLabel?: string;
+  pinnedVideoId?: string;
   createdAt: Timestamp | null;
   updatedAt: Timestamp | null;
 }
@@ -264,11 +265,18 @@ export interface ProfileViewRecord {
   viewedAt: Timestamp | null;
 }
 
+export interface CreatorQuota {
+  uid: string;
+  postsCount: number;
+  updatedAt: Timestamp | null;
+}
+
 export const SUBSCRIPTION_PLANS = {
   PLAN_ID: 'moodspace_pass',
   PLAN_NAME: 'MoodSpace Creator Pass',
   GHS_MONTHLY: 20,
   USD_MONTHLY: 2,
+  FREE_POST_LIMIT: 2,
   DURATION_DAYS: 30,
   DURATION_MS: 30 * 24 * 60 * 60 * 1000,
 } as const;

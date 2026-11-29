@@ -20,6 +20,7 @@ import {
   type ChallengeDailyVote,
   type ChallengeVideo,
   type ChallengeVideoComment,
+  type CreatorQuota,
   type CreatorSubscription,
   type PaystackCurrency,
   type PublicProfile,
@@ -167,6 +168,40 @@ export async function fetchUserRoundVideo(
   }
 }
 
+export function subscribeMyCreatorQuota(
+  uid: string,
+  onUpdate: (quota: CreatorQuota | null) => void,
+  onError?: (err: unknown) => void
+): () => void {
+  const path = `creatorQuotas/${uid}`;
+  return onSnapshot(
+    doc(db, 'creatorQuotas', uid),
+    (snap) => {
+      onUpdate(snap.exists() ? (snap.data() as CreatorQuota) : null);
+    },
+    (err) => {
+      if (onError) onError(err);
+      else handleFirestoreError(err, OperationType.GET, path);
+    }
+  );
+}
+
+export async function updateChallengeVideoDetails(
+  videoId: string,
+  updates: { title: string; caption: string }
+): Promise<void> {
+  const path = `challengeVideos/${videoId}`;
+  try {
+    await updateDoc(doc(db, 'challengeVideos', videoId), {
+      title: clamp(updates.title, CHALLENGE_LIMITS.TITLE_MAX) || 'African Story',
+      caption: clamp(updates.caption, CHALLENGE_LIMITS.CAPTION_MAX),
+      updatedAt: serverTimestamp(),
+    });
+  } catch (err) {
+    handleFirestoreError(err, OperationType.UPDATE, path);
+  }
+}
+
 export async function uploadChallengeVideo(
   roundId: string,
   author: PublicProfile,
@@ -174,20 +209,24 @@ export async function uploadChallengeVideo(
   meta: ValidatedVideoMeta,
   title: string,
   caption = '',
-  onProgress?: (percent: number, stage: string) => void
+  onProgress?: (percent: number, stage: string) => void,
+  options?: { priorTotalPosts?: number; isPremiumOrAdmin?: boolean }
 ): Promise<ChallengeVideo> {
-  const videoId = `${roundId}__${author.uid}`;
+  const videoId = `${roundId}__${author.uid}__${generateSafeId('v')}`;
   const videoPath = `challengeVideos/${videoId}`;
-
-  onProgress?.(10, 'Checking round entry...');
   const videoRef = doc(db, 'challengeVideos', videoId);
-  const existingSnap = await getDoc(videoRef);
-  if (existingSnap.exists()) {
-    const existingData = existingSnap.data() as ChallengeVideo;
-    if (existingData.videoReady) {
-      throw new Error('You already uploaded your 1 video for this monthly reward round.');
-    }
-    await deleteChallengeVideo(videoId);
+  const quotaRef = doc(db, 'creatorQuotas', author.uid);
+
+  onProgress?.(10, 'Checking creator upload access...');
+  const quotaSnap = await getDoc(quotaRef);
+  const existingQuotaCount = quotaSnap.exists()
+    ? ((quotaSnap.data() as CreatorQuota).postsCount ?? 0)
+    : Math.max(0, options?.priorTotalPosts ?? 0);
+
+  if (!options?.isPremiumOrAdmin && existingQuotaCount >= SUBSCRIPTION_PLANS.FREE_POST_LIMIT) {
+    throw new Error(
+      'Your first 2 posts are free. Subscribe to the Creator Pass (GH₵20/month in Ghana or $2/month outside Ghana) to publish your 3rd story and keep posting.'
+    );
   }
 
   onProgress?.(20, 'Preparing video segments...');
@@ -223,7 +262,21 @@ export async function uploadChallengeVideo(
 
   try {
     onProgress?.(30, 'Registering story...');
-    await setDoc(videoRef, payload);
+    const initBatch = writeBatch(db);
+    initBatch.set(videoRef, payload);
+    if (quotaSnap.exists()) {
+      initBatch.update(quotaRef, {
+        postsCount: increment(1),
+        updatedAt: serverTimestamp(),
+      });
+    } else {
+      initBatch.set(quotaRef, {
+        uid: author.uid,
+        postsCount: existingQuotaCount + 1,
+        updatedAt: serverTimestamp(),
+      });
+    }
+    await initBatch.commit();
 
     const BATCH_SIZE = 3;
     for (let i = 0; i < chunks.length; i += BATCH_SIZE) {

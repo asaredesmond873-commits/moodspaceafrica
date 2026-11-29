@@ -163,6 +163,16 @@ export function formatLocalCurrencyPrice(amount: number, symbol: string, currenc
   return `${symbol}${amount.toFixed(2)}`;
 }
 
+export const MONTHLY_WIN_MIN_VIDEOS = 4;
+
+export function getMonthlyPostCountByAuthor(roundVideos: ChallengeVideo[]): Record<string, number> {
+  const counts: Record<string, number> = {};
+  for (const v of roundVideos) {
+    counts[v.authorId] = (counts[v.authorId] ?? 0) + 1;
+  }
+  return counts;
+}
+
 export function computeCreatorSupportScore(video: ChallengeVideo): number {
   return (
     video.votesCount * 10 +

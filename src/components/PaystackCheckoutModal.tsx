@@ -381,11 +381,11 @@ export function PaystackCheckoutModal({
               <ul className="space-y-2 pt-2 border-t border-[#E7E5E0] text-xs text-[#353431]">
                 <li className="flex items-center gap-2">
                   <Trophy className="w-4 h-4 text-[#0E7C5B] shrink-0" />
-                  <span>Post story videos to compete for a surprise monthly reward</span>
+                  <span>Unlimited story uploads after your 2 free posts &amp; monthly reward entry</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <BadgeCheck className="w-4 h-4 text-[#0E7C5B] shrink-0" />
-                  <span>Verified Creator badge on your profile &amp; videos</span>
+                  <span>Verified Creator badge, profile story pinning &amp; Creator Insights CSV</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <Eye className="w-4 h-4 text-[#0E7C5B] shrink-0" />

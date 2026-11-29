@@ -60,6 +60,8 @@ interface VideosArenaViewProps {
   verifiedBadges: Record<string, VerifiedBadgeInfo>;
   followingIds: Set<string>;
   hasCreatorPass: boolean;
+  isAdmin?: boolean;
+  userTotalPostsCount?: number;
   savedVideoIds: Set<string>;
   onToggleFollow: (target: FollowTargetSummary) => void;
   onToggleSaved: (videoId: string) => void;
@@ -96,6 +98,8 @@ export function VideosArenaView({
   verifiedBadges,
   followingIds,
   hasCreatorPass,
+  isAdmin: isAdminProp = false,
+  userTotalPostsCount = 0,
   savedVideoIds,
   onToggleFollow,
   onToggleSaved,
@@ -129,7 +133,7 @@ export function VideosArenaView({
   const [streak, setStreak] = useState<SupporterStreakState>(() => readSupporterStreak());
   const [uploadModalOpen, setUploadModalOpen] = useState(false);
 
-  const isAdmin = Boolean(user?.email === ADMIN_EMAIL);
+  const isAdmin = Boolean(isAdminProp || user?.email === ADMIN_EMAIL);
 
   useEffect(() => {
     setFeedScope(mode === 'following' ? 'following' : 'for_you');
@@ -183,11 +187,6 @@ export function VideosArenaView({
       el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   }, [videosLoading, roundVideos.length, allVideos.length, deepLinkVideoId]);
-
-  const myRoundEntry = useMemo(
-    () => (user ? roundVideos.find((v) => v.authorId === user.uid) ?? null : null),
-    [roundVideos, user]
-  );
 
   // Following & Saved scopes pull across all months; For You showcases current month or all stories if new month just started
   const effectiveScope = mode === 'following' ? 'following' : feedScope;
@@ -811,6 +810,11 @@ export function VideosArenaView({
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Creator Pass Active</span>
                   </span>
+                ) : isAdmin ? (
+                  <span className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] text-xs font-semibold text-[#0E7C5B] inline-flex items-center justify-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    <span>Admin Access</span>
+                  </span>
                 ) : (
                   <button
                     type="button"
@@ -837,8 +841,9 @@ export function VideosArenaView({
       {uploadModalOpen && (
         <VideoUploadModal
           round={round}
-          existingEntry={myRoundEntry}
+          userTotalPostsCount={userTotalPostsCount}
           hasCreatorPass={hasCreatorPass}
+          isAdmin={isAdmin}
           onOpenSubscribe={onOpenSubscribe}
           onClose={() => setUploadModalOpen(false)}
           onUploaded={(created) => {
