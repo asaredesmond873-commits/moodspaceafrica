@@ -265,18 +265,18 @@ export function PaystackCheckoutModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
+      className="fixed inset-0 z-50 bg-[#0C2340]/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="paystack-modal-title"
     >
-      <div className="w-full sm:max-w-md bg-white border border-[#E7E5E0] rounded-t-2xl sm:rounded-2xl text-[#141413] overflow-hidden shadow-2xl max-h-[92dvh] overflow-y-auto">
-        <div className="px-5 py-4 border-b border-[#E7E5E0] flex items-center justify-between">
+      <div className="w-full sm:max-w-md bg-white border border-[#CFE4F7] rounded-t-2xl sm:rounded-2xl text-[#0C2340] overflow-hidden shadow-2xl max-h-[92dvh] overflow-y-auto">
+        <div className="px-5 py-4 border-b border-[#CFE4F7] flex items-center justify-between">
           <div className="min-w-0">
-            <h2 id="paystack-modal-title" className="font-display text-base font-bold text-[#141413]">
+            <h2 id="paystack-modal-title" className="font-display text-base font-bold text-[#0C2340]">
               Creator Pass
             </h2>
-            <p className="text-xs text-[#5E5D59]">
+            <p className="text-xs text-[#4A6684]">
               Unlimited posts, verified badge &amp; profile views
             </p>
           </div>
@@ -284,7 +284,7 @@ export function PaystackCheckoutModal({
             type="button"
             onClick={onClose}
             aria-label="Close subscription checkout"
-            className="w-10 h-10 flex items-center justify-center rounded-lg text-[#5E5D59] hover:text-[#141413] hover:bg-[#FAF9F7] cursor-pointer shrink-0"
+            className="w-10 h-10 flex items-center justify-center rounded-lg text-[#4A6684] hover:text-[#0C2340] hover:bg-[#F4F9FF] cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -292,18 +292,18 @@ export function PaystackCheckoutModal({
 
         {success ? (
           <div className="p-8 text-center space-y-3">
-            <CheckCircle2 className="w-12 h-12 text-[#0E7C5B] mx-auto" />
-            <h3 className="font-display text-lg font-bold text-[#141413]">
+            <CheckCircle2 className="w-12 h-12 text-[#0284C7] mx-auto" />
+            <h3 className="font-display text-lg font-bold text-[#0C2340]">
               Creator Pass Active
             </h3>
           </div>
         ) : pendingAuthUrl ? (
           <div className="p-5 space-y-4">
-            <div className="bg-[#FAF9F7] border border-[#E7E5E0] rounded-xl p-4 space-y-2 text-xs text-[#5E5D59]">
-              <p className="font-bold text-[#141413]">Complete Payment</p>
+            <div className="bg-[#F4F9FF] border border-[#CFE4F7] rounded-xl p-4 space-y-2 text-xs text-[#4A6684]">
+              <p className="font-bold text-[#0C2340]">Complete Payment</p>
               <p>
                 Pay{' '}
-                <span className="font-semibold text-[#141413]">
+                <span className="font-semibold text-[#0C2340]">
                   {formattedLocalPrice} ({countryMeta.currency})
                 </span>{' '}
                 on Paystack, then verify below.
@@ -312,7 +312,7 @@ export function PaystackCheckoutModal({
                 href={pendingAuthUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center w-full min-h-[42px] px-4 py-2 rounded-xl bg-[#141413] text-white text-xs font-semibold hover:bg-[#272725]"
+                className="inline-flex items-center justify-center w-full min-h-[42px] px-4 py-2 rounded-xl bg-[#0C2340] text-white text-xs font-semibold hover:bg-[#16365E]"
               >
                 Continue to Paystack Checkout
               </a>
@@ -331,7 +331,7 @@ export function PaystackCheckoutModal({
                   setPendingAuthUrl(null);
                   setPendingRef(null);
                 }}
-                className="flex-1 min-h-[44px] px-4 py-2.5 text-sm font-semibold text-[#5E5D59] bg-[#FAF9F7] border border-[#E7E5E0] rounded-xl cursor-pointer"
+                className="flex-1 min-h-[44px] px-4 py-2.5 text-sm font-semibold text-[#4A6684] bg-[#F4F9FF] border border-[#CFE4F7] rounded-xl cursor-pointer"
               >
                 Back
               </button>
@@ -339,7 +339,7 @@ export function PaystackCheckoutModal({
                 type="button"
                 disabled={submitting}
                 onClick={() => void handleVerifyPending()}
-                className="flex-[1.5] min-h-[44px] px-4 py-2.5 text-sm font-semibold text-white bg-[#0E7C5B] rounded-xl hover:bg-[#095E44] disabled:opacity-60 cursor-pointer"
+                className="flex-[1.5] min-h-[44px] px-4 py-2.5 text-sm font-semibold text-white bg-[#0284C7] rounded-xl hover:bg-[#0369A1] disabled:opacity-60 cursor-pointer"
               >
                 {submitting ? 'Verifying...' : 'Verify Payment'}
               </button>
@@ -348,21 +348,21 @@ export function PaystackCheckoutModal({
         ) : (
           <form onSubmit={(e) => void handleStartPaystack(e)} className="p-5 space-y-4">
             {/* Single Plan Summary Box */}
-            <div className="bg-[#FAF9F7] border border-[#E7E5E0] rounded-xl p-4">
+            <div className="bg-[#F4F9FF] border border-[#CFE4F7] rounded-xl p-4">
               <div className="flex items-baseline justify-between gap-3">
                 <div>
-                  <p className="text-xs font-semibold text-[#0E7C5B]">
+                  <p className="text-xs font-semibold text-[#0369A1]">
                     {isGhanaSelected ? 'Ghana' : 'International'}
                   </p>
-                  <p className="font-display text-lg font-bold text-[#141413]">
+                  <p className="font-display text-lg font-bold text-[#0C2340]">
                     {isGhanaSelected ? 'GH₵20 / mo' : '$2 USD / mo'}
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="text-[11px] text-[#5E5D59]">
+                  <p className="text-[11px] text-[#4A6684]">
                     {ratesLoading && !isGhanaSelected ? 'Converting...' : countryMeta.currency}
                   </p>
-                  <p className="font-display text-lg font-bold text-[#0E7C5B] tabular-nums">
+                  <p className="font-display text-lg font-bold text-[#0284C7] tabular-nums">
                     {formattedLocalPrice}
                   </p>
                 </div>
@@ -371,16 +371,16 @@ export function PaystackCheckoutModal({
 
             {/* Country & Auto Currency Selector */}
             <div className="space-y-1.5">
-              <label htmlFor="paystack-country" className="block text-xs font-semibold text-[#141413]">
+              <label htmlFor="paystack-country" className="block text-xs font-semibold text-[#0C2340]">
                 Country
               </label>
               <div className="relative">
-                <Globe2 className="w-4 h-4 text-[#0E7C5B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Globe2 className="w-4 h-4 text-[#0284C7] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <select
                   id="paystack-country"
                   value={selectedCountry}
                   onChange={(e) => setSelectedCountry(e.target.value)}
-                  className="w-full min-h-[44px] pl-10 pr-3.5 py-2.5 bg-white border border-[#E7E5E0] rounded-xl text-sm text-[#141413] focus:outline-none focus:border-[#0E7C5B]"
+                  className="w-full min-h-[44px] pl-10 pr-3.5 py-2.5 bg-white border border-[#CFE4F7] rounded-xl text-sm text-[#0C2340] focus:outline-none focus:border-[#0284C7]"
                 >
                   {AFRICAN_PAYSTACK_COUNTRIES.map((item) => (
                     <option key={item.country} value={item.country}>
@@ -392,7 +392,7 @@ export function PaystackCheckoutModal({
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="paystack-email" className="block text-xs font-semibold text-[#141413]">
+              <label htmlFor="paystack-email" className="block text-xs font-semibold text-[#0C2340]">
                 Email
               </label>
               <input
@@ -402,7 +402,7 @@ export function PaystackCheckoutModal({
                 value={emailInput}
                 onChange={(e) => setEmailInput(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-[#E7E5E0] rounded-xl text-sm text-[#141413] placeholder-[#9E9A93] focus:outline-none focus:border-[#0E7C5B]"
+                className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-[#CFE4F7] rounded-xl text-sm text-[#0C2340] placeholder-[#7D99B5] focus:outline-none focus:border-[#0284C7]"
               />
             </div>
 
@@ -412,8 +412,8 @@ export function PaystackCheckoutModal({
               </p>
             )}
 
-            <div className="flex items-center gap-2 text-[11px] text-[#5E5D59]">
-              <ShieldCheck className="w-4 h-4 text-[#0E7C5B] shrink-0" />
+            <div className="flex items-center gap-2 text-[11px] text-[#4A6684]">
+              <ShieldCheck className="w-4 h-4 text-[#0284C7] shrink-0" />
               <span>
                 {rates.liveConfigured
                   ? 'Secured by Paystack'
@@ -426,14 +426,14 @@ export function PaystackCheckoutModal({
                 type="button"
                 onClick={onClose}
                 disabled={submitting}
-                className="flex-1 min-h-[44px] px-4 py-2.5 text-sm font-semibold text-[#5E5D59] bg-[#FAF9F7] border border-[#E7E5E0] rounded-xl hover:text-[#141413] cursor-pointer"
+                className="flex-1 min-h-[44px] px-4 py-2.5 text-sm font-semibold text-[#4A6684] bg-[#F4F9FF] border border-[#CFE4F7] rounded-xl hover:text-[#0C2340] cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex-[1.6] min-h-[44px] px-4 py-2.5 text-sm font-semibold text-white bg-[#0E7C5B] rounded-xl hover:bg-[#095E44] disabled:opacity-60 inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                className="flex-[1.6] min-h-[44px] px-4 py-2.5 text-sm font-semibold text-white bg-[#0284C7] rounded-xl hover:bg-[#0369A1] disabled:opacity-60 inline-flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Lock className="w-3.5 h-3.5" />
                 <span>

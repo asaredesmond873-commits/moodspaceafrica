@@ -390,7 +390,7 @@ export function VideosArenaView({
   const hasActiveFilter = selectedRegion !== 'All Africa' || feedSort !== 'trending';
 
   return (
-    <div className="min-h-screen bg-[#FAF9F7] text-[#141413]">
+    <div className="min-h-screen bg-[#F4F9FF] text-[#0C2340]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24 md:pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Primary Column: Clean TikTok-Style Feed */}
@@ -398,28 +398,28 @@ export function VideosArenaView({
             {/* Top Search Bar: Search by creator name or description keyword */}
             <div className="max-w-[440px] mx-auto">
               <div className="relative">
-                <Search className="w-4 h-4 text-[#5E5D59] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-[#4A6684] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search creators or stories..."
                   aria-label="Search stories"
-                  className="w-full min-h-[44px] pl-10 pr-9 py-2 bg-white border border-[#E7E5E0] rounded-xl text-sm text-[#141413] placeholder-[#9E9A93] shadow-2xs focus:outline-none focus:border-[#0E7C5B]"
+                  className="w-full min-h-[44px] pl-10 pr-9 py-2 bg-white border border-[#CFE4F7] rounded-xl text-sm text-[#0C2340] placeholder-[#7D99B5] shadow-2xs focus:outline-none focus:border-[#0284C7]"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
                     aria-label="Clear search"
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center rounded-lg text-[#5E5D59] hover:text-[#141413] hover:bg-[#FAF9F7] cursor-pointer"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center rounded-lg text-[#4A6684] hover:text-[#0C2340] hover:bg-[#F4F9FF] cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 )}
               </div>
               {searchQuery.trim() && !videosLoading && (
-                <p className="mt-1.5 px-1 text-[11px] text-[#5E5D59]">
+                <p className="mt-1.5 px-1 text-[11px] text-[#4A6684]">
                   {filteredVideos.length}{' '}
                   {filteredVideos.length === 1 ? 'story matches' : 'stories match'} &ldquo;{searchQuery.trim()}&rdquo;
                 </p>
@@ -431,10 +431,10 @@ export function VideosArenaView({
               <div className="max-w-[440px] mx-auto space-y-4">
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <h1 className="font-display text-xl sm:text-2xl font-bold text-[#141413]">
+                    <h1 className="font-display text-xl sm:text-2xl font-bold text-[#0C2340]">
                       Following
                     </h1>
-                    <p className="text-xs text-[#5E5D59]">Stories from creators you follow</p>
+                    <p className="text-xs text-[#4A6684]">Stories from creators you follow</p>
                   </div>
                   <button
                     type="button"
@@ -443,8 +443,8 @@ export function VideosArenaView({
                     title="Toggle Data Saver"
                     className={`min-h-[38px] px-3 py-1.5 rounded-xl border text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer shrink-0 ${
                       dataSaver
-                        ? 'bg-[#ECFDF5] border-[#0E7C5B] text-[#0E7C5B]'
-                        : 'bg-white border-[#E7E5E0] text-[#5E5D59] hover:text-[#141413]'
+                        ? 'bg-[#E0F2FE] border-[#0284C7] text-[#0369A1]'
+                        : 'bg-white border-[#CFE4F7] text-[#4A6684] hover:text-[#0C2340]'
                     }`}
                   >
                     <Wifi className="w-3.5 h-3.5" />
@@ -455,14 +455,14 @@ export function VideosArenaView({
                 {suggestedFriends.length > 0 && (
                   <section
                     aria-label="Friends and Creators to Follow"
-                    className="bg-white border border-[#E7E5E0] rounded-2xl p-3.5 space-y-2.5"
+                    className="bg-white border border-[#CFE4F7] rounded-2xl p-3.5 space-y-2.5"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-[#141413] inline-flex items-center gap-1.5">
-                        <Users className="w-3.5 h-3.5 text-[#0E7C5B]" />
+                      <span className="text-xs font-bold text-[#0C2340] inline-flex items-center gap-1.5">
+                        <Users className="w-3.5 h-3.5 text-[#0284C7]" />
                         Find Friends &amp; Storytellers
                       </span>
-                      <span className="text-[11px] text-[#5E5D59] tabular-nums">
+                      <span className="text-[11px] text-[#4A6684] tabular-nums">
                         {followingIds.size} following
                       </span>
                     </div>
@@ -474,7 +474,7 @@ export function VideosArenaView({
                         return (
                           <div
                             key={creator.uid}
-                            className="w-36 shrink-0 rounded-xl bg-[#FAF9F7] border border-[#E7E5E0] p-2.5 flex flex-col justify-between gap-2"
+                            className="w-36 shrink-0 rounded-xl bg-[#F4F9FF] border border-[#CFE4F7] p-2.5 flex flex-col justify-between gap-2"
                           >
                             <button
                               type="button"
@@ -486,23 +486,23 @@ export function VideosArenaView({
                                   src={creator.avatarUrl}
                                   alt={creator.displayName}
                                   referrerPolicy="no-referrer"
-                                  className="w-9 h-9 rounded-full object-cover border border-[#E7E5E0]"
+                                  className="w-9 h-9 rounded-full object-cover border border-[#CFE4F7]"
                                 />
                               ) : (
-                                <div className="w-9 h-9 rounded-full bg-[#141413] text-white text-xs font-bold flex items-center justify-center">
+                                <div className="w-9 h-9 rounded-full bg-[#0C2340] text-white text-xs font-bold flex items-center justify-center">
                                   {creator.displayName.charAt(0).toUpperCase()}
                                 </div>
                               )}
                               <div className="w-full min-w-0">
                                 <div className="flex items-center gap-1">
-                                  <span className="text-xs font-bold text-[#141413] truncate group-hover:underline">
+                                  <span className="text-xs font-bold text-[#0C2340] truncate group-hover:underline">
                                     {creator.displayName}
                                   </span>
                                   {verified && (
-                                    <BadgeCheck className="w-3.5 h-3.5 fill-[#0E7C5B] text-white shrink-0" />
+                                    <BadgeCheck className="w-3.5 h-3.5 fill-[#0284C7] text-white shrink-0" />
                                   )}
                                 </div>
-                                <p className="text-[11px] text-[#5E5D59] truncate">
+                                <p className="text-[11px] text-[#4A6684] truncate">
                                   {creator.location}
                                 </p>
                               </div>
@@ -520,8 +520,8 @@ export function VideosArenaView({
                               }
                               className={`w-full min-h-[32px] px-2 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
                                 isFollowingCreator
-                                  ? 'bg-white border border-[#E7E5E0] text-[#5E5D59] hover:text-[#141413]'
-                                  : 'bg-[#0E7C5B] text-white hover:bg-[#095E44]'
+                                  ? 'bg-white border border-[#CFE4F7] text-[#4A6684] hover:text-[#0C2340]'
+                                  : 'bg-[#0284C7] text-white hover:bg-[#0369A1]'
                               }`}
                             >
                               {isFollowingCreator ? 'Following' : 'Follow'}
@@ -543,8 +543,8 @@ export function VideosArenaView({
                       onClick={() => setFeedScope('for_you')}
                       className={`py-1.5 text-sm font-semibold border-b-2 transition-colors cursor-pointer ${
                         feedScope === 'for_you'
-                          ? 'border-[#141413] text-[#141413]'
-                          : 'border-transparent text-[#5E5D59] hover:text-[#141413]'
+                          ? 'border-[#0284C7] text-[#0C2340]'
+                          : 'border-transparent text-[#4A6684] hover:text-[#0C2340]'
                       }`}
                     >
                       For You
@@ -554,8 +554,8 @@ export function VideosArenaView({
                       onClick={() => void handleSelectProtectedScope('following')}
                       className={`py-1.5 text-sm font-semibold border-b-2 transition-colors cursor-pointer ${
                         feedScope === 'following'
-                          ? 'border-[#141413] text-[#141413]'
-                          : 'border-transparent text-[#5E5D59] hover:text-[#141413]'
+                          ? 'border-[#0284C7] text-[#0C2340]'
+                          : 'border-transparent text-[#4A6684] hover:text-[#0C2340]'
                       }`}
                     >
                       Following
@@ -570,8 +570,8 @@ export function VideosArenaView({
                       title={dataSaver ? 'Data Saver ON' : 'Data Saver OFF'}
                       className={`min-h-[38px] px-2.5 py-1.5 rounded-lg border text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                         dataSaver
-                          ? 'bg-[#ECFDF5] border-[#0E7C5B] text-[#0E7C5B]'
-                          : 'bg-white border-[#E7E5E0] text-[#5E5D59] hover:text-[#141413]'
+                          ? 'bg-[#E0F2FE] border-[#0284C7] text-[#0369A1]'
+                          : 'bg-white border-[#CFE4F7] text-[#4A6684] hover:text-[#0C2340]'
                       }`}
                     >
                       <Wifi className="w-3.5 h-3.5" />
@@ -585,8 +585,8 @@ export function VideosArenaView({
                       aria-label="Search and filter stories"
                       className={`min-h-[38px] px-2.5 py-1.5 rounded-lg border text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                         showFilters || hasActiveFilter
-                          ? 'bg-[#141413] border-[#141413] text-white'
-                          : 'bg-white border-[#E7E5E0] text-[#5E5D59] hover:text-[#141413]'
+                          ? 'bg-[#0284C7] border-[#0284C7] text-white'
+                          : 'bg-white border-[#CFE4F7] text-[#4A6684] hover:text-[#0C2340]'
                       }`}
                     >
                       <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -597,7 +597,7 @@ export function VideosArenaView({
 
                 {/* Expandable Compact Filter Drawer (Hidden by Default) */}
                 {showFilters && (
-                  <div className="bg-white border border-[#E7E5E0] rounded-2xl p-3.5 space-y-3">
+                  <div className="bg-white border border-[#CFE4F7] rounded-2xl p-3.5 space-y-3">
 
                     <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
                       {AFRICAN_REGIONS.map((region) => {
@@ -609,8 +609,8 @@ export function VideosArenaView({
                             onClick={() => setSelectedRegion(region)}
                             className={`min-h-[32px] px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                               active
-                                ? 'bg-[#0E7C5B] text-white'
-                                : 'bg-[#FAF9F7] border border-[#E7E5E0] text-[#5E5D59] hover:text-[#141413]'
+                                ? 'bg-[#0284C7] text-white'
+                                : 'bg-[#F4F9FF] border border-[#CFE4F7] text-[#4A6684] hover:text-[#0C2340]'
                             }`}
                           >
                             {region}
@@ -619,7 +619,7 @@ export function VideosArenaView({
                       })}
                     </div>
 
-                    <div className="flex items-center justify-between gap-2 pt-1 border-t border-[#F0EEE9]">
+                    <div className="flex items-center justify-between gap-2 pt-1 border-t border-[#E6F2FC]">
                       <div className="inline-flex items-center gap-1">
                         {[
                           { id: 'trending' as const, label: 'Trending', Icon: TrendingUp },
@@ -633,8 +633,8 @@ export function VideosArenaView({
                               onClick={() => setFeedSort(id)}
                               className={`min-h-[30px] px-2.5 py-1 rounded-lg text-xs font-semibold inline-flex items-center gap-1 cursor-pointer ${
                                 active
-                                  ? 'bg-[#ECFDF5] text-[#0E7C5B]'
-                                  : 'text-[#5E5D59] hover:text-[#141413]'
+                                  ? 'bg-[#E0F2FE] text-[#0369A1]'
+                                  : 'text-[#4A6684] hover:text-[#0C2340]'
                               }`}
                             >
                               <Icon className="w-3.5 h-3.5" />
@@ -649,8 +649,8 @@ export function VideosArenaView({
                         onClick={() => void handleSelectProtectedScope('saved')}
                         className={`text-xs font-semibold px-2 py-1 rounded-lg cursor-pointer ${
                           feedScope === 'saved'
-                            ? 'bg-[#141413] text-white'
-                            : 'text-[#0E7C5B] hover:underline'
+                            ? 'bg-[#0284C7] text-white'
+                            : 'text-[#0284C7] hover:underline'
                         }`}
                       >
                         Saved ({savedVideoIds.size})
@@ -663,13 +663,13 @@ export function VideosArenaView({
 
             {/* Deep Link Shared Story Notice */}
             {deepLinkVideoId && allVideos.some((v) => v.id === deepLinkVideoId) && (
-              <div className="max-w-[440px] mx-auto flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] text-xs text-[#0E7C5B]">
+              <div className="max-w-[440px] mx-auto flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-[#E0F2FE] border border-[#7DD3FC] text-xs text-[#0369A1]">
                 <span className="font-semibold">Viewing shared story link</span>
                 {onClearDeepLink && (
                   <button
                     type="button"
                     onClick={onClearDeepLink}
-                    className="font-semibold underline hover:text-[#095E44] cursor-pointer"
+                    className="font-semibold underline hover:text-[#0C2340] cursor-pointer"
                   >
                     Show regular feed
                   </button>
@@ -679,17 +679,17 @@ export function VideosArenaView({
 
             {/* Vertical Video Reel Feed */}
             {videosLoading ? (
-              <div className="max-w-[440px] mx-auto aspect-[9/16] max-h-[65dvh] rounded-2xl bg-white border border-[#E7E5E0] flex flex-col items-center justify-center gap-3 p-6 text-center">
-                <Film className="w-8 h-8 text-[#0E7C5B] animate-pulse" />
-                <p className="text-sm font-medium text-[#5E5D59]">Loading African stories...</p>
+              <div className="max-w-[440px] mx-auto aspect-[9/16] max-h-[65dvh] rounded-2xl bg-white border border-[#CFE4F7] flex flex-col items-center justify-center gap-3 p-6 text-center">
+                <Film className="w-8 h-8 text-[#0284C7] animate-pulse" />
+                <p className="text-sm font-medium text-[#4A6684]">Loading African stories...</p>
               </div>
             ) : filteredVideos.length === 0 ? (
-              <div className="max-w-[440px] mx-auto rounded-2xl bg-white border border-[#E7E5E0] p-8 text-center space-y-4">
-                <div className="w-12 h-12 rounded-2xl bg-[#ECFDF5] text-[#0E7C5B] flex items-center justify-center mx-auto">
+              <div className="max-w-[440px] mx-auto rounded-2xl bg-white border border-[#CFE4F7] p-8 text-center space-y-4">
+                <div className="w-12 h-12 rounded-2xl bg-[#E0F2FE] text-[#0284C7] flex items-center justify-center mx-auto">
                   <Video className="w-6 h-6" />
                 </div>
                 <div className="space-y-1">
-                  <h2 className="font-display text-lg font-bold text-[#141413]">
+                  <h2 className="font-display text-lg font-bold text-[#0C2340]">
                     {effectiveScope === 'saved'
                       ? 'No saved stories'
                       : effectiveScope === 'following'
@@ -698,7 +698,7 @@ export function VideosArenaView({
                           ? 'No matches'
                           : 'No stories yet'}
                   </h2>
-                  <p className="text-xs text-[#5E5D59]">
+                  <p className="text-xs text-[#4A6684]">
                     {effectiveScope === 'saved'
                       ? 'Bookmark stories to find them here.'
                       : effectiveScope === 'following'
@@ -717,7 +717,7 @@ export function VideosArenaView({
                         setSelectedRegion('All Africa');
                         setSearchQuery('');
                       }}
-                      className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0E7C5B] text-white text-sm font-semibold cursor-pointer"
+                      className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-sm font-semibold cursor-pointer"
                     >
                       Explore Feed
                     </button>
@@ -725,7 +725,7 @@ export function VideosArenaView({
                     <button
                       type="button"
                       onClick={() => void handleOpenUpload()}
-                      className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0E7C5B] text-white text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
+                      className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-sm font-semibold inline-flex items-center gap-2 cursor-pointer"
                     >
                       <Upload className="w-4 h-4" />
                       <span>Upload Story</span>
@@ -758,34 +758,34 @@ export function VideosArenaView({
           <aside className="hidden lg:block lg:col-span-5 space-y-5 lg:sticky lg:top-20">
             <section
               aria-label="Monthly Surprise Reward and Daily Vote"
-              className="bg-white border border-[#E7E5E0] rounded-2xl p-5 space-y-4"
+              className="bg-white border border-[#CFE4F7] rounded-2xl p-5 space-y-4"
             >
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-xs font-medium text-[#5E5D59]">{round.label}</p>
-                  <p className="font-display text-xl font-bold text-[#141413]">
+                  <p className="text-xs font-medium text-[#4A6684]">{round.label}</p>
+                  <p className="font-display text-xl font-bold text-[#0C2340]">
                     Surprise Monthly Reward
                   </p>
-                  <p className="text-[11px] text-[#5E5D59] mt-0.5">
+                  <p className="text-[11px] text-[#4A6684] mt-0.5">
                     Surprise prize for the monthly winner.
                   </p>
                 </div>
-                <div className="w-10 h-10 rounded-xl bg-[#FEF3C7] text-[#D97706] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#E0F2FE] text-[#0284C7] flex items-center justify-center shrink-0">
                   <Trophy className="w-5 h-5" />
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-[#E7E5E0] space-y-2 text-xs text-[#5E5D59]">
+              <div className="pt-2 border-t border-[#CFE4F7] space-y-2 text-xs text-[#4A6684]">
                 <div className="flex items-center gap-2">
-                  <ThumbsUp className="w-3.5 h-3.5 text-[#0E7C5B] shrink-0" />
+                  <ThumbsUp className="w-3.5 h-3.5 text-[#0284C7] shrink-0" />
                   <span>{dailyVote ? 'Daily vote used' : '1 free vote today'}</span>
                 </div>
-                <div className="flex items-center justify-between gap-2 bg-[#FAF9F7] border border-[#E7E5E0] rounded-xl px-3 py-2">
-                  <span className="inline-flex items-center gap-1.5 font-semibold text-[#141413]">
-                    <Flame className="w-3.5 h-3.5 text-[#D97706]" />
+                <div className="flex items-center justify-between gap-2 bg-[#F4F9FF] border border-[#CFE4F7] rounded-xl px-3 py-2">
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-[#0C2340]">
+                    <Flame className="w-3.5 h-3.5 text-[#0284C7]" />
                     {streak.count > 0 ? `${streak.count}-day streak` : 'Supporter streak'}
                   </span>
-                  <span className="text-[11px] font-semibold text-[#0E7C5B]">
+                  <span className="text-[11px] font-semibold text-[#0369A1]">
                     {dailyVote ? 'Active' : 'Vote'}
                   </span>
                 </div>
@@ -795,18 +795,18 @@ export function VideosArenaView({
                 <button
                   type="button"
                   onClick={onOpenDashboardLeaderboard}
-                  className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl border border-[#E7E5E0] bg-[#FAF9F7] text-xs font-semibold text-[#141413] hover:border-[#0E7C5B] inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl border border-[#CFE4F7] bg-[#F4F9FF] text-xs font-semibold text-[#0C2340] hover:border-[#0284C7] inline-flex items-center justify-center gap-1.5 cursor-pointer"
                 >
-                  <Award className="w-3.5 h-3.5 text-[#0E7C5B]" />
+                  <Award className="w-3.5 h-3.5 text-[#0284C7]" />
                   <span>Leaderboard</span>
                 </button>
                 {hasCreatorPass ? (
-                  <span className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] text-xs font-semibold text-[#0E7C5B] inline-flex items-center justify-center gap-1.5">
+                  <span className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-[#E0F2FE] border border-[#7DD3FC] text-xs font-semibold text-[#0369A1] inline-flex items-center justify-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Subscribed</span>
                   </span>
                 ) : isAdmin ? (
-                  <span className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] text-xs font-semibold text-[#0E7C5B] inline-flex items-center justify-center gap-1.5">
+                  <span className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-[#E0F2FE] border border-[#7DD3FC] text-xs font-semibold text-[#0369A1] inline-flex items-center justify-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Admin</span>
                   </span>
@@ -814,7 +814,7 @@ export function VideosArenaView({
                   <button
                     type="button"
                     onClick={onOpenSubscribe}
-                    className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-[#0E7C5B] text-white text-xs font-semibold hover:bg-[#095E44] cursor-pointer"
+                    className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-[#0284C7] text-white text-xs font-semibold hover:bg-[#0369A1] cursor-pointer"
                   >
                     Subscribe
                   </button>

@@ -65,18 +65,18 @@ class AppErrorBoundary extends Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#FAF9F7] flex items-center justify-center p-6">
-          <div className="max-w-md w-full bg-white border border-[#E7E5E0] rounded-2xl p-6 space-y-3 text-center">
-            <h1 className="font-display text-xl font-bold text-[#141413]">
+        <div className="min-h-screen bg-[#F4F9FF] flex items-center justify-center p-6">
+          <div className="max-w-md w-full bg-white border border-[#CFE4F7] rounded-2xl p-6 space-y-3 text-center">
+            <h1 className="font-display text-xl font-bold text-[#0C2340]">
               Something went wrong
             </h1>
-            <p className="text-sm text-[#5E5D59] break-words">
+            <p className="text-sm text-[#4A6684] break-words">
               {this.state.message || 'Please refresh the page to reconnect.'}
             </p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-4 py-2 text-sm font-semibold text-white bg-[#0E7C5B] rounded-lg hover:bg-[#095E44] cursor-pointer"
+              className="px-4 py-2 text-sm font-semibold text-white bg-[#0284C7] rounded-lg hover:bg-[#0369A1] cursor-pointer"
             >
               Reload App
             </button>
@@ -426,7 +426,7 @@ function MoodSpaceShell() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF9F7] text-[#141413]">
+    <div className="min-h-screen flex flex-col bg-[#F4F9FF] text-[#0C2340]">
       <TopBar
         activeSection={activeSection}
         unreadNotificationsCount={unreadNotificationsCount}
@@ -456,27 +456,27 @@ function MoodSpaceShell() {
       <div className="flex-1">
         {!isFirebaseConfigured ? (
           <div className="max-w-lg mx-auto px-4 sm:px-6 py-16">
-            <div className="bg-white border border-[#E7E5E0] rounded-2xl p-6 sm:p-8 space-y-4 text-center">
-              <h1 className="font-display text-xl font-bold text-[#141413]">
+            <div className="bg-white border border-[#CFE4F7] rounded-2xl p-6 sm:p-8 space-y-4 text-center">
+              <h1 className="font-display text-xl font-bold text-[#0C2340]">
                 Firebase Setup Required
               </h1>
-              <p className="text-sm text-[#5E5D59]">
+              <p className="text-sm text-[#4A6684]">
                 Connect Firebase to load MoodSpace Africa.
               </p>
             </div>
           </div>
         ) : !authReady ? (
-          <div className="max-w-lg mx-auto px-4 sm:px-6 py-16 text-center text-sm text-[#5E5D59]">
+          <div className="max-w-lg mx-auto px-4 sm:px-6 py-16 text-center text-sm text-[#4A6684]">
             Connecting...
           </div>
         ) : !user ? (
           <div className="max-w-lg mx-auto px-4 sm:px-6 py-20 sm:py-24">
-            <div className="bg-white border border-[#E7E5E0] rounded-2xl p-8 sm:p-10 space-y-6 text-center">
+            <div className="bg-white border border-[#CFE4F7] rounded-2xl p-8 sm:p-10 space-y-6 text-center">
               <div className="space-y-3">
-                <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#141413] text-balance">
+                <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#0C2340] text-balance">
                   Welcome to MoodSpace
                 </h1>
-                <p className="text-base text-[#5E5D59] leading-relaxed">
+                <p className="text-base text-[#4A6684] leading-relaxed">
                   Share your African video stories, connect with fans, and earn monthly creator rewards.
                 </p>
               </div>
@@ -484,7 +484,7 @@ function MoodSpaceShell() {
                 type="button"
                 disabled={authBusy}
                 onClick={() => void signInWithGoogle()}
-                className="w-full min-h-[46px] px-5 py-2.5 rounded-xl bg-[#0E7C5B] hover:bg-[#095E44] text-white text-sm font-semibold disabled:opacity-60 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0E7C5B]"
+                className="w-full min-h-[46px] px-5 py-2.5 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-sm font-semibold disabled:opacity-60 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0284C7]"
               >
                 {authBusy ? 'Signing in...' : 'Sign in with Google'}
               </button>
@@ -493,7 +493,7 @@ function MoodSpaceShell() {
         ) : activeSection === 'notifications' ? (
           <Suspense
             fallback={
-              <div className="max-w-2xl mx-auto px-4 sm:px-6 py-12 text-sm text-[#5E5D59]">
+              <div className="max-w-2xl mx-auto px-4 sm:px-6 py-12 text-sm text-[#4A6684]">
                 Loading Notifications...
               </div>
             }
@@ -513,7 +513,7 @@ function MoodSpaceShell() {
         ) : activeSection === 'dashboard' ? (
           <Suspense
             fallback={
-              <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 text-sm text-[#5E5D59]">
+              <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 text-sm text-[#4A6684]">
                 Loading Studio...
               </div>
             }
@@ -542,7 +542,7 @@ function MoodSpaceShell() {
         ) : (
           <Suspense
             fallback={
-              <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 text-sm text-[#5E5D59]">
+              <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 text-sm text-[#4A6684]">
                 Loading African Stories...
               </div>
             }
@@ -580,9 +580,9 @@ function MoodSpaceShell() {
         )}
       </div>
 
-      <footer className="hidden md:block border-t border-[#E7E5E0] bg-[#FAF9F7] mt-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex items-center justify-between text-xs text-[#5E5D59]">
-          <p className="font-medium text-[#141413]">MoodSpace Africa</p>
+      <footer className="hidden md:block border-t border-[#CFE4F7] bg-[#F4F9FF] mt-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex items-center justify-between text-xs text-[#4A6684]">
+          <p className="font-medium text-[#0C2340]">MoodSpace Africa</p>
           <p>Pan-African video stories</p>
         </div>
       </footer>
@@ -621,7 +621,7 @@ function MoodSpaceShell() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-50 px-4 py-2.5 text-xs font-semibold text-white bg-[#141413] rounded-lg shadow-lg"
+          className="fixed bottom-5 right-5 z-50 px-4 py-2.5 text-xs font-semibold text-white bg-[#0C2340] rounded-lg shadow-lg"
         >
           {toast}
         </div>

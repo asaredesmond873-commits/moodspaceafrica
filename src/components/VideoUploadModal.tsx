@@ -151,22 +151,22 @@ export function VideoUploadModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
+      className="fixed inset-0 z-50 bg-[#0C2340]/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="video-upload-title"
     >
-      <div className="w-full sm:max-w-lg bg-white border border-[#E7E5E0] rounded-t-2xl sm:rounded-2xl text-[#141413] max-h-[92dvh] overflow-y-auto shadow-2xl">
-        <div className="sticky top-0 z-10 bg-white px-5 py-4 border-b border-[#E7E5E0] flex items-center justify-between">
+      <div className="w-full sm:max-w-lg bg-white border border-[#CFE4F7] rounded-t-2xl sm:rounded-2xl text-[#0C2340] max-h-[92dvh] overflow-y-auto shadow-2xl">
+        <div className="sticky top-0 z-10 bg-white px-5 py-4 border-b border-[#CFE4F7] flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-lg bg-[#ECFDF5] border border-[#A7F3D0] flex items-center justify-center text-[#0E7C5B]">
+            <div className="w-9 h-9 rounded-lg bg-[#E0F2FE] border border-[#BAE6FD] flex items-center justify-center text-[#0284C7]">
               <Video className="w-4 h-4" />
             </div>
             <div>
-              <h2 id="video-upload-title" className="font-display text-base font-bold text-[#141413]">
+              <h2 id="video-upload-title" className="font-display text-base font-bold text-[#0C2340]">
                 Upload Story ({round.label})
               </h2>
-              <p className="text-xs text-[#5E5D59]">Share a 30s–90s African video story</p>
+              <p className="text-xs text-[#4A6684]">Share a 30s–90s African video story</p>
             </div>
           </div>
           <button
@@ -174,15 +174,15 @@ export function VideoUploadModal({
             onClick={onClose}
             disabled={uploading}
             aria-label="Close upload modal"
-            className="w-11 h-11 flex items-center justify-center rounded-lg text-[#5E5D59] hover:text-[#141413] hover:bg-[#FAF9F7] cursor-pointer"
+            className="w-11 h-11 flex items-center justify-center rounded-lg text-[#4A6684] hover:text-[#0C2340] hover:bg-[#F4F9FF] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         <div className="p-5 space-y-4">
-          <div className="flex items-center justify-between text-xs text-[#5E5D59] bg-[#FAF9F7] border border-[#E7E5E0] rounded-xl px-3.5 py-2.5">
-            <span className="font-semibold text-[#0E7C5B]">{accessBadgeText}</span>
+          <div className="flex items-center justify-between text-xs text-[#4A6684] bg-[#F4F9FF] border border-[#CFE4F7] rounded-xl px-3.5 py-2.5">
+            <span className="font-semibold text-[#0369A1]">{accessBadgeText}</span>
             <span aria-hidden="true">·</span>
             <span>30s–90s</span>
             <span aria-hidden="true">·</span>
@@ -190,15 +190,15 @@ export function VideoUploadModal({
           </div>
 
           {hitFreeLimit ? (
-            <div className="bg-[#FAF9F7] border border-[#E7E5E0] rounded-2xl p-5 space-y-4 text-center">
-              <div className="w-11 h-11 rounded-xl bg-[#ECFDF5] text-[#0E7C5B] flex items-center justify-center mx-auto">
+            <div className="bg-[#F4F9FF] border border-[#CFE4F7] rounded-2xl p-5 space-y-4 text-center">
+              <div className="w-11 h-11 rounded-xl bg-[#E0F2FE] text-[#0284C7] flex items-center justify-center mx-auto">
                 <Lock className="w-5 h-5" />
               </div>
               <div className="space-y-1">
-                <h3 className="font-display text-base font-bold text-[#141413]">
+                <h3 className="font-display text-base font-bold text-[#0C2340]">
                   Creator Pass Required
                 </h3>
-                <p className="text-xs text-[#5E5D59]">
+                <p className="text-xs text-[#4A6684]">
                   2 free posts used. Subscribe to keep posting · GH₵20/mo (Ghana) · $2/mo (Outside Ghana)
                 </p>
               </div>
@@ -207,7 +207,7 @@ export function VideoUploadModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="flex-1 min-h-[44px] px-4 py-2.5 text-sm font-semibold text-[#5E5D59] bg-white border border-[#E7E5E0] rounded-xl cursor-pointer"
+                  className="flex-1 min-h-[44px] px-4 py-2.5 text-sm font-semibold text-[#4A6684] bg-white border border-[#CFE4F7] rounded-xl cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -217,7 +217,7 @@ export function VideoUploadModal({
                     onClose();
                     onOpenSubscribe();
                   }}
-                  className="flex-[1.5] min-h-[44px] px-4 py-2.5 text-sm font-semibold text-white bg-[#0E7C5B] rounded-xl hover:bg-[#095E44] cursor-pointer"
+                  className="flex-[1.5] min-h-[44px] px-4 py-2.5 text-sm font-semibold text-white bg-[#0284C7] rounded-xl hover:bg-[#0369A1] cursor-pointer"
                 >
                   Subscribe
                 </button>
@@ -226,7 +226,7 @@ export function VideoUploadModal({
           ) : (
             <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
               {!hasPremiumAccess && (
-                <p className="text-xs text-[#5E5D59]">
+                <p className="text-xs text-[#4A6684]">
                   {remainingFreePosts} free {remainingFreePosts === 1 ? 'post' : 'posts'} left before Creator Pass.
                 </p>
               )}
@@ -235,8 +235,8 @@ export function VideoUploadModal({
                 htmlFor="challenge-video-file"
                 className={`block border-2 border-dashed rounded-xl p-4 text-center cursor-pointer transition-colors ${
                   meta
-                    ? 'border-[#0E7C5B] bg-[#ECFDF5]/40'
-                    : 'border-[#D4D1CA] bg-[#FAF9F7] hover:border-[#0E7C5B]'
+                    ? 'border-[#0284C7] bg-[#E0F2FE]/50'
+                    : 'border-[#A6D2F5] bg-[#F4F9FF] hover:border-[#0284C7]'
                 }`}
               >
                 <input
@@ -255,7 +255,7 @@ export function VideoUploadModal({
                       playsInline
                       className="w-full max-h-60 rounded-lg bg-black object-contain mx-auto"
                     />
-                    <div className="flex items-center justify-center gap-4 text-xs font-medium text-[#0E7C5B]">
+                    <div className="flex items-center justify-center gap-4 text-xs font-medium text-[#0369A1]">
                       <span className="flex items-center gap-1">
                         <Film className="w-3.5 h-3.5" />
                         {formatDurationSeconds(meta.durationSeconds)}
@@ -266,11 +266,11 @@ export function VideoUploadModal({
                   </div>
                 ) : (
                   <div className="py-5 space-y-2">
-                    <Upload className="w-8 h-8 text-[#0E7C5B] mx-auto" />
-                    <p className="text-sm font-semibold text-[#141413]">
+                    <Upload className="w-8 h-8 text-[#0284C7] mx-auto" />
+                    <p className="text-sm font-semibold text-[#0C2340]">
                       {validating ? 'Checking video...' : 'Choose Video'}
                     </p>
-                    <p className="text-xs text-[#5E5D59]">
+                    <p className="text-xs text-[#4A6684]">
                       MP4 / WebM · 30s–90s · &lt;15 MB
                     </p>
                   </div>
@@ -278,7 +278,7 @@ export function VideoUploadModal({
               </label>
 
               <div className="space-y-1.5">
-                <label htmlFor="video-title" className="block text-xs font-semibold text-[#141413]">
+                <label htmlFor="video-title" className="block text-xs font-semibold text-[#0C2340]">
                   Title
                 </label>
                 <input
@@ -289,20 +289,20 @@ export function VideoUploadModal({
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   disabled={uploading}
-                  className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-[#E7E5E0] rounded-xl text-base sm:text-sm text-[#141413] placeholder-[#9E9A93] focus:outline-none focus:border-[#0E7C5B]"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-[#CFE4F7] rounded-xl text-base sm:text-sm text-[#0C2340] placeholder-[#7D99B5] focus:outline-none focus:border-[#0284C7]"
                   required
                 />
               </div>
 
               {uploading && (
-                <div className="space-y-1.5 bg-[#FAF9F7] border border-[#E7E5E0] rounded-xl p-3">
+                <div className="space-y-1.5 bg-[#F4F9FF] border border-[#CFE4F7] rounded-xl p-3">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-[#141413] font-medium">{progressStage}</span>
-                    <span className="text-[#0E7C5B] font-bold tabular-nums">{progress}%</span>
+                    <span className="text-[#0C2340] font-medium">{progressStage}</span>
+                    <span className="text-[#0284C7] font-bold tabular-nums">{progress}%</span>
                   </div>
-                  <div className="h-2 bg-[#E7E5E0] rounded-full overflow-hidden">
+                  <div className="h-2 bg-[#CFE4F7] rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-[#0E7C5B] transition-all duration-300"
+                      className="h-full bg-[#0284C7] transition-all duration-300"
                       style={{ width: `${progress}%` }}
                     />
                   </div>
@@ -321,14 +321,14 @@ export function VideoUploadModal({
                   type="button"
                   onClick={onClose}
                   disabled={uploading}
-                  className="flex-1 min-h-[44px] px-4 py-2.5 text-sm font-semibold text-[#5E5D59] bg-[#FAF9F7] border border-[#E7E5E0] rounded-xl hover:text-[#141413] cursor-pointer"
+                  className="flex-1 min-h-[44px] px-4 py-2.5 text-sm font-semibold text-[#4A6684] bg-[#F4F9FF] border border-[#CFE4F7] rounded-xl hover:text-[#0C2340] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={uploading || validating || !meta}
-                  className="flex-[1.5] min-h-[44px] px-4 py-2.5 text-sm font-semibold text-white bg-[#0E7C5B] rounded-xl hover:bg-[#095E44] disabled:opacity-50 cursor-pointer"
+                  className="flex-[1.5] min-h-[44px] px-4 py-2.5 text-sm font-semibold text-white bg-[#0284C7] rounded-xl hover:bg-[#0369A1] disabled:opacity-50 cursor-pointer"
                 >
                   {uploading ? 'Uploading Video...' : 'Upload Story'}
                 </button>

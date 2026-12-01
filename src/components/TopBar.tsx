@@ -35,13 +35,13 @@ export function TopBar({
 
   return (
     <>
-      <header className="sticky top-0 z-30 bg-[#FAF9F7]/95 backdrop-blur-sm border-b border-[#E7E5E0]">
+      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-[#CFE4F7]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-6">
           {/* Zone 1: Brand Wordmark */}
           <button
             type="button"
             onClick={() => onSelectSection('home')}
-            className="font-display text-lg sm:text-xl font-bold tracking-tight text-[#141413] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E7C5B] rounded"
+            className="font-display text-lg sm:text-xl font-bold tracking-tight text-[#0C2340] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] rounded"
           >
             MoodSpace Africa
           </button>
@@ -59,16 +59,16 @@ export function TopBar({
                   key={id}
                   type="button"
                   onClick={() => onSelectSection(id)}
-                  className={`py-1.5 border-b-2 inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E7C5B] ${
+                  className={`py-1.5 border-b-2 inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7] ${
                     isActive
-                      ? 'border-[#0E7C5B] text-[#141413] font-semibold'
-                      : 'border-transparent text-[#5E5D59] hover:text-[#141413] hover:border-[#D4D1CA]'
+                      ? 'border-[#0284C7] text-[#0C2340] font-semibold'
+                      : 'border-transparent text-[#4A6684] hover:text-[#0C2340] hover:border-[#A6D2F5]'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
                   <span>{label}</span>
                   {showUnread && (
-                    <span className="ml-0.5 px-1.5 py-0.5 text-[10px] font-bold leading-none rounded bg-[#0E7C5B] text-white tabular-nums">
+                    <span className="ml-0.5 px-1.5 py-0.5 text-[10px] font-bold leading-none rounded bg-[#0284C7] text-white tabular-nums">
                       {unreadNotificationsCount > 9 ? '9+' : unreadNotificationsCount}
                     </span>
                   )}
@@ -84,7 +84,7 @@ export function TopBar({
                 <button
                   type="button"
                   onClick={onOpenVideoUpload}
-                  className="min-h-[38px] px-4 py-1.5 text-sm font-semibold text-white bg-[#0E7C5B] rounded-lg hover:bg-[#095E44] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0E7C5B]"
+                  className="min-h-[38px] px-4 py-1.5 text-sm font-semibold text-white bg-[#0284C7] rounded-lg hover:bg-[#0369A1] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0284C7]"
                 >
                   Upload Story
                 </button>
@@ -93,7 +93,7 @@ export function TopBar({
                   onClick={onOpenMyProfile}
                   aria-label="Open your profile"
                   title="Profile"
-                  className="w-9 h-9 rounded-full border border-[#E7E5E0] bg-white flex items-center justify-center overflow-hidden hover:border-[#0E7C5B] transition-colors cursor-pointer shrink-0"
+                  className="w-9 h-9 rounded-full border border-[#CFE4F7] bg-white flex items-center justify-center overflow-hidden hover:border-[#0284C7] transition-colors cursor-pointer shrink-0"
                 >
                   {profile?.avatarUrl ? (
                     <img
@@ -103,7 +103,7 @@ export function TopBar({
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <User className="w-4 h-4 text-[#141413]" />
+                    <User className="w-4 h-4 text-[#0C2340]" />
                   )}
                 </button>
               </>
@@ -112,7 +112,7 @@ export function TopBar({
                 type="button"
                 disabled={authBusy}
                 onClick={() => void signInWithGoogle()}
-                className="min-h-[38px] px-4 py-1.5 text-sm font-semibold text-white bg-[#0E7C5B] rounded-lg hover:bg-[#095E44] disabled:opacity-60 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0E7C5B]"
+                className="min-h-[38px] px-4 py-1.5 text-sm font-semibold text-white bg-[#0284C7] rounded-lg hover:bg-[#0369A1] disabled:opacity-60 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0284C7]"
               >
                 {authBusy ? 'Signing In...' : 'Sign In'}
               </button>
@@ -124,7 +124,7 @@ export function TopBar({
       {/* Friendly TikTok-Style Bottom Navigation Bar on Mobile (< md) */}
       <nav
         aria-label="Mobile bottom navigation"
-        className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#FAF9F7]/95 backdrop-blur-sm border-t border-[#E7E5E0] px-2 py-1 grid grid-cols-4 gap-1"
+        className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-sm border-t border-[#CFE4F7] px-2 py-1 grid grid-cols-4 gap-1"
       >
         {navItems.map(({ id, label, Icon }) => {
           const isActive = resolvedNav === id;
@@ -135,13 +135,13 @@ export function TopBar({
               type="button"
               onClick={() => onSelectSection(id)}
               className={`relative min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
-                isActive ? 'text-[#0E7C5B] font-semibold' : 'text-[#5E5D59] hover:text-[#141413]'
+                isActive ? 'text-[#0284C7] font-semibold' : 'text-[#4A6684] hover:text-[#0C2340]'
               }`}
             >
               <div className="relative">
                 <Icon className="w-5 h-5" />
                 {showUnread && (
-                  <span className="absolute -top-1.5 -right-2 px-1 min-w-[16px] h-4 flex items-center justify-center rounded-full bg-[#0E7C5B] text-white text-[9px] font-bold tabular-nums">
+                  <span className="absolute -top-1.5 -right-2 px-1 min-w-[16px] h-4 flex items-center justify-center rounded-full bg-[#0284C7] text-white text-[9px] font-bold tabular-nums">
                     {unreadNotificationsCount > 9 ? '9+' : unreadNotificationsCount}
                   </span>
                 )}
