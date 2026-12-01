@@ -18,14 +18,14 @@ interface WinnerSpotlightCardProps {
 }
 
 const CONFETTI_PIECES = [
-  { left: '8%', delay: '0s', color: '#0E7C5B' },
-  { left: '18%', delay: '0.4s', color: '#D97706' },
-  { left: '29%', delay: '0.9s', color: '#2563EB' },
-  { left: '41%', delay: '0.2s', color: '#F59E0B' },
-  { left: '53%', delay: '1.1s', color: '#10B981' },
-  { left: '66%', delay: '0.6s', color: '#EF4444' },
-  { left: '78%', delay: '0.3s', color: '#D97706' },
-  { left: '90%', delay: '0.8s', color: '#0E7C5B' },
+  { left: '8%', delay: '0s', color: '#0284C7' },
+  { left: '18%', delay: '0.4s', color: '#7DD3FC' },
+  { left: '29%', delay: '0.9s', color: '#38BDF8' },
+  { left: '41%', delay: '0.2s', color: '#BAE6FD' },
+  { left: '53%', delay: '1.1s', color: '#0369A1' },
+  { left: '66%', delay: '0.6s', color: '#38BDF8' },
+  { left: '78%', delay: '0.3s', color: '#0284C7' },
+  { left: '90%', delay: '0.8s', color: '#7DD3FC' },
 ];
 
 export function WinnerSpotlightCard({
@@ -80,9 +80,9 @@ export function WinnerSpotlightCard({
       const w = canvas.width;
       const h = canvas.height;
       const grad = ctx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, '#0F172A');
-      grad.addColorStop(0.6, '#064E3B');
-      grad.addColorStop(1, '#111827');
+      grad.addColorStop(0, '#0C2340');
+      grad.addColorStop(0.6, '#0369A1');
+      grad.addColorStop(1, '#0284C7');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
@@ -93,12 +93,12 @@ export function WinnerSpotlightCard({
         ctx.beginPath();
         ctx.arc(cx, cy, radius, 0, Math.PI * 2);
         ctx.strokeStyle =
-          ring === 1 ? 'rgba(251, 191, 36, 0.5)' : 'rgba(16, 185, 129, 0.45)';
+          ring === 1 ? 'rgba(186, 230, 253, 0.7)' : 'rgba(56, 189, 248, 0.5)';
         ctx.lineWidth = 2;
         ctx.stroke();
       }
 
-      ctx.fillStyle = '#FBBF24';
+      ctx.fillStyle = '#BAE6FD';
       ctx.font = 'bold 11px sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('PREVIOUS WINNER', cx, h * 0.72);
@@ -107,7 +107,7 @@ export function WinnerSpotlightCard({
       ctx.font = 'bold 16px sans-serif';
       ctx.fillText(config.winnerName || 'Ama Serwaa', cx, h * 0.82);
 
-      ctx.fillStyle = '#A7F3D0';
+      ctx.fillStyle = '#7DD3FC';
       ctx.font = '600 11px sans-serif';
       ctx.fillText('Monthly Champion', cx, h * 0.91);
 
@@ -150,7 +150,7 @@ export function WinnerSpotlightCard({
   return (
     <section
       aria-label="Previous round winner"
-      className="relative overflow-hidden bg-white border border-[#E7E5E0] rounded-2xl p-4 sm:p-5"
+      className="relative overflow-hidden bg-white border border-[#CFE4F7] rounded-2xl p-4 sm:p-5"
     >
       {confettiOn && (
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -169,7 +169,7 @@ export function WinnerSpotlightCard({
       )}
 
       <div className="relative z-10 flex flex-col sm:flex-row gap-4 items-stretch">
-        <div className="relative w-full sm:w-36 aspect-[9/12] sm:aspect-[3/4] rounded-xl overflow-hidden bg-[#111827] border border-[#E7E5E0] shrink-0">
+        <div className="relative w-full sm:w-36 aspect-[9/12] sm:aspect-[3/4] rounded-xl overflow-hidden bg-[#0C2340] border border-[#CFE4F7] shrink-0">
           {winnerVideoUrl ? (
             <video
               src={winnerVideoUrl}
@@ -201,7 +201,7 @@ export function WinnerSpotlightCard({
                   <button
                     type="button"
                     onClick={() => void handleLoadWinnerVideo()}
-                    className="w-full min-h-[36px] px-2.5 py-1 text-xs font-semibold text-white bg-[#0E7C5B] rounded-lg flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="w-full min-h-[36px] px-2.5 py-1 text-xs font-semibold text-white bg-[#0284C7] hover:bg-[#0369A1] rounded-lg flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <Play className="w-3.5 h-3.5 fill-current" />
                     {loadingVideo ? 'Loading...' : 'Watch Story'}
@@ -224,46 +224,46 @@ export function WinnerSpotlightCard({
         <div className="flex-1 flex flex-col justify-between min-w-0 space-y-2.5">
           <div className="space-y-1.5">
             <div className="flex items-center justify-between gap-2 flex-wrap">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#D97706]">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#0284C7]">
                 <Trophy className="w-4 h-4 shrink-0" />
                 <span>Previous Winner · {config.winnerRoundLabel || 'Last Month'}</span>
               </div>
               <button
                 type="button"
                 onClick={() => setConfettiOn((prev) => !prev)}
-                className="min-h-[34px] px-2.5 py-1 rounded-lg border border-[#E7E5E0] bg-[#FAF9F7] text-[11px] font-medium text-[#5E5D59] hover:text-[#141413] flex items-center gap-1 cursor-pointer"
+                className="min-h-[34px] px-2.5 py-1 rounded-lg border border-[#CFE4F7] bg-[#F4F9FF] text-[11px] font-medium text-[#4A6684] hover:text-[#0C2340] flex items-center gap-1 cursor-pointer"
               >
-                <PartyPopper className="w-3.5 h-3.5 text-[#D97706]" />
+                <PartyPopper className="w-3.5 h-3.5 text-[#0284C7]" />
                 {confettiOn ? 'Confetti On' : 'Celebrate'}
               </button>
             </div>
 
             <div>
-              <h3 className="font-display text-base sm:text-lg font-bold text-[#141413] leading-snug">
+              <h3 className="font-display text-base sm:text-lg font-bold text-[#0C2340] leading-snug">
                 {config.winnerName || 'Ama Serwaa'}
               </h3>
-              <p className="text-xs text-[#5E5D59] flex items-center gap-1 mt-0.5">
-                <MapPin className="w-3.5 h-3.5 text-[#0E7C5B]" />
+              <p className="text-xs text-[#4A6684] flex items-center gap-1 mt-0.5">
+                <MapPin className="w-3.5 h-3.5 text-[#0284C7]" />
                 <span>{config.winnerLocation || 'Africa'}</span>
               </p>
             </div>
 
-            <p className="text-xs sm:text-sm text-[#3F3E3B] line-clamp-2">
+            <p className="text-xs sm:text-sm text-[#1E3A5F] line-clamp-2">
               "{config.winnerTitle || 'Voices Along the Coast — Pan-African Rhythm'}"
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#E7E5E0]">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#CFE4F7]">
             <div className="flex items-center gap-2 text-xs">
-              <Award className="w-4 h-4 text-[#0E7C5B]" />
-              <span className="font-semibold text-[#0E7C5B]">Monthly Surprise Reward</span>
+              <Award className="w-4 h-4 text-[#0284C7]" />
+              <span className="font-semibold text-[#0369A1]">Monthly Surprise Reward</span>
             </div>
 
             {isAdmin && sortedBySupport.length > 0 && (
               <button
                 type="button"
                 onClick={() => setPickingWinner((v) => !v)}
-                className="min-h-[36px] px-3 py-1 text-xs font-semibold text-[#0E7C5B] bg-[#ECFDF5] border border-[#A7F3D0] rounded-lg hover:bg-[#D1FAE5] cursor-pointer"
+                className="min-h-[36px] px-3 py-1 text-xs font-semibold text-[#0369A1] bg-[#E0F2FE] border border-[#7DD3FC] rounded-lg hover:bg-[#BAE6FD] cursor-pointer"
               >
                 {pickingWinner ? 'Hide Picker' : 'Pick Winner'}
               </button>
@@ -271,8 +271,8 @@ export function WinnerSpotlightCard({
           </div>
 
           {isAdmin && pickingWinner && sortedBySupport.length > 0 && (
-            <div className="bg-[#FAF9F7] border border-[#E7E5E0] rounded-xl p-2.5 space-y-1.5 max-h-44 overflow-y-auto">
-              <p className="text-[11px] font-semibold text-[#5E5D59]">
+            <div className="bg-[#F4F9FF] border border-[#CFE4F7] rounded-xl p-2.5 space-y-1.5 max-h-44 overflow-y-auto">
+              <p className="text-[11px] font-semibold text-[#4A6684]">
                 Ranked by eligibility, votes &amp; engagement:
               </p>
               {sortedBySupport.slice(0, 12).map((v) => {
@@ -290,24 +290,24 @@ export function WinnerSpotlightCard({
                     }}
                     className={`w-full text-left px-2.5 py-2 rounded-lg border text-xs flex items-center justify-between gap-2 ${
                       eligible
-                        ? 'hover:bg-white border-transparent hover:border-[#E7E5E0] cursor-pointer'
+                        ? 'hover:bg-white border-transparent hover:border-[#CFE4F7] cursor-pointer'
                         : 'opacity-55 border-transparent cursor-not-allowed'
                     }`}
                   >
-                    <span className="truncate text-[#141413] font-medium">
+                    <span className="truncate text-[#0C2340] font-medium">
                       {v.authorName} — {v.title}
                     </span>
                     <span className="inline-flex items-center gap-2 shrink-0 tabular-nums">
                       <span
                         className={`text-[10px] font-semibold px-1.5 py-0.5 rounded ${
                           eligible
-                            ? 'bg-[#ECFDF5] text-[#0E7C5B]'
-                            : 'bg-[#F0EEE9] text-[#5E5D59]'
+                            ? 'bg-[#E0F2FE] text-[#0369A1]'
+                            : 'bg-[#E6F2FC] text-[#4A6684]'
                         }`}
                       >
                         {eligible ? 'Eligible' : 'Not Eligible'}
                       </span>
-                      <span className="text-[#0E7C5B] font-semibold">
+                      <span className="text-[#0284C7] font-semibold">
                         {v.votesCount}v
                       </span>
                     </span>

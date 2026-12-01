@@ -544,7 +544,7 @@ export function DashboardView({
 
   if (!authReady) {
     return (
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 py-16 text-center text-sm text-[#5E5D59]">
+      <main className="max-w-5xl mx-auto px-4 sm:px-6 py-16 text-center text-sm text-[#4A6684]">
         Loading Creator Studio...
       </main>
     );
@@ -553,21 +553,21 @@ export function DashboardView({
   if (!user || !profile) {
     return (
       <main className="max-w-xl mx-auto px-4 sm:px-6 py-16">
-        <div className="bg-white border border-[#E7E5E0] rounded-2xl p-8 text-center space-y-4">
-          <div className="w-12 h-12 rounded-2xl bg-[#ECFDF5] text-[#0E7C5B] flex items-center justify-center mx-auto">
+        <div className="bg-white border border-[#CFE4F7] rounded-2xl p-8 text-center space-y-4">
+          <div className="w-12 h-12 rounded-2xl bg-[#E0F2FE] text-[#0284C7] flex items-center justify-center mx-auto">
             <Video className="w-6 h-6" />
           </div>
-          <h1 className="font-display text-2xl font-bold text-[#141413]">
+          <h1 className="font-display text-2xl font-bold text-[#0C2340]">
             Creator Studio
           </h1>
-          <p className="text-sm text-[#5E5D59]">
+          <p className="text-sm text-[#4A6684]">
             Manage your stories, analytics, and Creator Pass.
           </p>
           <button
             type="button"
             disabled={authBusy}
             onClick={() => void signInWithGoogle()}
-            className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0E7C5B] text-white text-sm font-semibold hover:bg-[#095E44] disabled:opacity-60 cursor-pointer"
+            className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0284C7] text-white text-sm font-semibold hover:bg-[#0369A1] disabled:opacity-60 cursor-pointer"
           >
             {authBusy ? 'Signing In...' : 'Sign In with Google'}
           </button>
@@ -598,50 +598,50 @@ export function DashboardView({
   return (
     <main className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-24 md:pb-16 space-y-6">
       {/* Studio Top Bar */}
-      <header className="bg-white border border-[#E7E5E0] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <header className="bg-white border border-[#CFE4F7] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5 min-w-0">
           {profile.avatarUrl ? (
             <img
               src={profile.avatarUrl}
               alt={profile.displayName}
               referrerPolicy="no-referrer"
-              className="w-12 h-12 rounded-full object-cover border border-[#E7E5E0] shrink-0"
+              className="w-12 h-12 rounded-full object-cover border border-[#CFE4F7] shrink-0"
             />
           ) : (
-            <div className="w-12 h-12 rounded-full bg-[#141413] text-white font-bold flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 rounded-full bg-[#0C2340] text-white font-bold flex items-center justify-center shrink-0">
               {profile.displayName.charAt(0).toUpperCase()}
             </div>
           )}
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <h1 className="font-display text-lg sm:text-xl font-bold text-[#141413] truncate">
+              <h1 className="font-display text-lg sm:text-xl font-bold text-[#0C2340] truncate">
                 {profile.displayName}
               </h1>
               {profile.badgeVerified && (
-                <BadgeCheck className="w-4 h-4 fill-[#0E7C5B] text-white shrink-0" />
+                <BadgeCheck className="w-4 h-4 fill-[#0284C7] text-white shrink-0" />
               )}
               {hasCreatorPass ? (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#ECFDF5] text-[#0E7C5B] text-[11px] font-semibold">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#E0F2FE] text-[#0369A1] text-[11px] font-semibold">
                   Creator Pass Active
                 </span>
               ) : isAdmin ? (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#ECFDF5] text-[#0E7C5B] text-[11px] font-semibold">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#E0F2FE] text-[#0369A1] text-[11px] font-semibold">
                   Admin Access
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#FAF9F7] border border-[#E7E5E0] text-[#5E5D59] text-[11px] font-semibold">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#F4F9FF] border border-[#CFE4F7] text-[#4A6684] text-[11px] font-semibold">
                   {freePostsRemaining} of 2 Free Posts Left
                 </span>
               )}
             </div>
-            <p className="text-xs text-[#5E5D59] flex items-center gap-1.5 truncate">
-              <MapPin className="w-3.5 h-3.5 text-[#0E7C5B] shrink-0" />
+            <p className="text-xs text-[#4A6684] flex items-center gap-1.5 truncate">
+              <MapPin className="w-3.5 h-3.5 text-[#0284C7] shrink-0" />
               <span>{profile.location || myRegion}</span>
               <span aria-hidden="true">·</span>
               <button
                 type="button"
                 onClick={() => onViewProfile(profile.uid)}
-                className="text-[#0E7C5B] font-semibold hover:underline cursor-pointer"
+                className="text-[#0284C7] font-semibold hover:underline cursor-pointer"
               >
                 Public Profile
               </button>
@@ -653,7 +653,7 @@ export function DashboardView({
           <button
             type="button"
             onClick={onUploadStory}
-            className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#0E7C5B] text-white text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-[#095E44] cursor-pointer"
+            className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#0284C7] text-white text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-[#0369A1] cursor-pointer"
           >
             <Upload className="w-4 h-4" />
             <span>Upload Story</span>
@@ -661,7 +661,7 @@ export function DashboardView({
           <button
             type="button"
             onClick={() => void logout()}
-            className="min-h-[40px] px-3 py-2 rounded-xl border border-[#E7E5E0] bg-[#FAF9F7] text-xs font-semibold text-[#5E5D59] hover:text-[#141413] inline-flex items-center gap-1.5 cursor-pointer"
+            className="min-h-[40px] px-3 py-2 rounded-xl border border-[#CFE4F7] bg-[#F4F9FF] text-xs font-semibold text-[#4A6684] hover:text-[#0C2340] inline-flex items-center gap-1.5 cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Sign Out</span>
@@ -683,8 +683,8 @@ export function DashboardView({
               onClick={() => setActiveTab(tab.id)}
               className={`min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 active
-                  ? 'bg-[#141413] text-white'
-                  : 'bg-white border border-[#E7E5E0] text-[#5E5D59] hover:text-[#141413]'
+                  ? 'bg-[#0284C7] text-white'
+                  : 'bg-white border border-[#CFE4F7] text-[#4A6684] hover:text-[#0C2340]'
               }`}
             >
               <span>{tab.label}</span>
@@ -701,70 +701,70 @@ export function DashboardView({
         <div className="space-y-6">
           {/* 4 KPI Summary Cards */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-white border border-[#E7E5E0] rounded-2xl p-4 space-y-1">
-              <div className="flex items-center justify-between text-xs text-[#5E5D59]">
+            <div className="bg-white border border-[#CFE4F7] rounded-2xl p-4 space-y-1">
+              <div className="flex items-center justify-between text-xs text-[#4A6684]">
                 <span>Story Views</span>
-                <Eye className="w-4 h-4 text-[#0E7C5B]" />
+                <Eye className="w-4 h-4 text-[#0284C7]" />
               </div>
-              <p className="font-display text-2xl font-bold text-[#141413] tabular-nums">
+              <p className="font-display text-2xl font-bold text-[#0C2340] tabular-nums">
                 {formatCompactCount(myStats.views)}
               </p>
-              <p className="text-[11px] text-[#5E5D59]">
+              <p className="text-[11px] text-[#4A6684]">
                 {myStories.length} {myStories.length === 1 ? 'story' : 'stories'}
               </p>
             </div>
 
-            <div className="bg-white border border-[#E7E5E0] rounded-2xl p-4 space-y-1">
-              <div className="flex items-center justify-between text-xs text-[#5E5D59]">
+            <div className="bg-white border border-[#CFE4F7] rounded-2xl p-4 space-y-1">
+              <div className="flex items-center justify-between text-xs text-[#4A6684]">
                 <span>Community Votes</span>
-                <ThumbsUp className="w-4 h-4 text-[#0E7C5B]" />
+                <ThumbsUp className="w-4 h-4 text-[#0284C7]" />
               </div>
-              <p className="font-display text-2xl font-bold text-[#141413] tabular-nums">
+              <p className="font-display text-2xl font-bold text-[#0C2340] tabular-nums">
                 {formatCompactCount(myStats.votes)}
               </p>
             </div>
 
-            <div className="bg-white border border-[#E7E5E0] rounded-2xl p-4 space-y-1">
-              <div className="flex items-center justify-between text-xs text-[#5E5D59]">
+            <div className="bg-white border border-[#CFE4F7] rounded-2xl p-4 space-y-1">
+              <div className="flex items-center justify-between text-xs text-[#4A6684]">
                 <span>Engagement</span>
                 <Heart className="w-4 h-4 text-[#EF4444]" />
               </div>
-              <p className="font-display text-2xl font-bold text-[#141413] tabular-nums">
+              <p className="font-display text-2xl font-bold text-[#0C2340] tabular-nums">
                 {formatCompactCount(myStats.likes + myStats.comments + myStats.shares)}
               </p>
-              <p className="text-[11px] text-[#5E5D59]">
+              <p className="text-[11px] text-[#4A6684]">
                 {myStats.likes} likes · {myStats.comments} cmts · {myStats.shares} shares
               </p>
             </div>
 
-            <div className="bg-white border border-[#E7E5E0] rounded-2xl p-4 space-y-1.5">
-              <div className="flex items-center justify-between text-xs text-[#5E5D59]">
+            <div className="bg-white border border-[#CFE4F7] rounded-2xl p-4 space-y-1.5">
+              <div className="flex items-center justify-between text-xs text-[#4A6684]">
                 <span>Profile Views</span>
-                <UserCheck className="w-4 h-4 text-[#0E7C5B]" />
+                <UserCheck className="w-4 h-4 text-[#0284C7]" />
               </div>
               {hasPremiumAccess ? (
                 <>
-                  <p className="font-display text-2xl font-bold text-[#0E7C5B] tabular-nums">
+                  <p className="font-display text-2xl font-bold text-[#0284C7] tabular-nums">
                     {profileViewers.length}
                   </p>
                   <button
                     type="button"
                     onClick={() => setActiveTab('membership')}
-                    className="text-[11px] text-[#0E7C5B] font-semibold hover:underline cursor-pointer"
+                    className="text-[11px] text-[#0284C7] font-semibold hover:underline cursor-pointer"
                   >
                     See viewers
                   </button>
                 </>
               ) : (
                 <div className="pt-0.5 space-y-1.5">
-                  <p className="text-xs font-semibold text-[#5E5D59] flex items-center gap-1">
+                  <p className="text-xs font-semibold text-[#4A6684] flex items-center gap-1">
                     <Lock className="w-3.5 h-3.5" />
                     <span>Locked</span>
                   </p>
                   <button
                     type="button"
                     onClick={onOpenSubscribe}
-                    className="text-xs text-[#0E7C5B] font-semibold hover:underline cursor-pointer"
+                    className="text-xs text-[#0284C7] font-semibold hover:underline cursor-pointer"
                   >
                     Subscribe
                   </button>
@@ -774,15 +774,15 @@ export function DashboardView({
           </div>
 
           {/* Premium Creator Insights & CSV Export */}
-          <section className="bg-white border border-[#E7E5E0] rounded-2xl p-5 space-y-4">
+          <section className="bg-white border border-[#CFE4F7] rounded-2xl p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <BarChart3 className="w-5 h-5 text-[#0E7C5B]" />
+                <BarChart3 className="w-5 h-5 text-[#0284C7]" />
                 <div>
-                  <h2 className="font-display text-base font-bold text-[#141413]">
+                  <h2 className="font-display text-base font-bold text-[#0C2340]">
                     Creator Insights
                   </h2>
-                  <p className="text-xs text-[#5E5D59]">
+                  <p className="text-xs text-[#4A6684]">
                     Engagement rate, top story, and CSV export
                   </p>
                 </div>
@@ -793,7 +793,7 @@ export function DashboardView({
                   type="button"
                   disabled={myStories.length === 0}
                   onClick={handleExportAnalyticsCsv}
-                  className="min-h-[38px] px-3.5 py-1.5 rounded-xl border border-[#E7E5E0] bg-[#FAF9F7] text-xs font-semibold text-[#141413] hover:border-[#0E7C5B] hover:text-[#0E7C5B] inline-flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
+                  className="min-h-[38px] px-3.5 py-1.5 rounded-xl border border-[#CFE4F7] bg-[#F4F9FF] text-xs font-semibold text-[#0C2340] hover:border-[#0284C7] hover:text-[#0284C7] inline-flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Export CSV</span>
@@ -802,7 +802,7 @@ export function DashboardView({
                 <button
                   type="button"
                   onClick={onOpenSubscribe}
-                  className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#0E7C5B] text-white text-xs font-semibold hover:bg-[#095E44] inline-flex items-center gap-1.5 cursor-pointer"
+                  className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#0284C7] text-white text-xs font-semibold hover:bg-[#0369A1] inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Lock className="w-3.5 h-3.5" />
                   <span>Unlock Creator Pass</span>
@@ -812,26 +812,26 @@ export function DashboardView({
 
             {hasPremiumAccess && (
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="rounded-xl bg-[#FAF9F7] border border-[#E7E5E0] p-3.5 space-y-1">
-                  <p className="text-[11px] font-semibold text-[#5E5D59]">Engagement Rate</p>
-                  <p className="font-display text-2xl font-bold text-[#0E7C5B] tabular-nums">
+                <div className="rounded-xl bg-[#F4F9FF] border border-[#CFE4F7] p-3.5 space-y-1">
+                  <p className="text-[11px] font-semibold text-[#4A6684]">Engagement Rate</p>
+                  <p className="font-display text-2xl font-bold text-[#0284C7] tabular-nums">
                     {engagementRatePct}
                   </p>
                 </div>
 
-                <div className="rounded-xl bg-[#FAF9F7] border border-[#E7E5E0] p-3.5 space-y-1">
-                  <p className="text-[11px] font-semibold text-[#5E5D59]">Avg Views / Story</p>
-                  <p className="font-display text-2xl font-bold text-[#141413] tabular-nums">
+                <div className="rounded-xl bg-[#F4F9FF] border border-[#CFE4F7] p-3.5 space-y-1">
+                  <p className="text-[11px] font-semibold text-[#4A6684]">Avg Views / Story</p>
+                  <p className="font-display text-2xl font-bold text-[#0C2340] tabular-nums">
                     {myStories.length > 0
                       ? formatCompactCount(Math.round(myStats.views / myStories.length))
                       : '0'}
                   </p>
                 </div>
 
-                <div className="rounded-xl bg-[#FAF9F7] border border-[#E7E5E0] p-3.5 flex flex-col justify-between gap-2">
+                <div className="rounded-xl bg-[#F4F9FF] border border-[#CFE4F7] p-3.5 flex flex-col justify-between gap-2">
                   <div>
-                    <p className="text-[11px] font-semibold text-[#5E5D59]">Top Story</p>
-                    <p className="text-xs font-bold text-[#141413] truncate mt-0.5">
+                    <p className="text-[11px] font-semibold text-[#4A6684]">Top Story</p>
+                    <p className="text-xs font-bold text-[#0C2340] truncate mt-0.5">
                       {topPerformingStory ? topPerformingStory.title : 'None yet'}
                     </p>
                   </div>
@@ -839,7 +839,7 @@ export function DashboardView({
                     <button
                       type="button"
                       onClick={() => onJumpToStory(topPerformingStory.id)}
-                      className="self-start text-[11px] font-semibold text-[#0E7C5B] hover:underline cursor-pointer"
+                      className="self-start text-[11px] font-semibold text-[#0284C7] hover:underline cursor-pointer"
                     >
                       Open ({computeCreatorSupportScore(topPerformingStory)} pts)
                     </button>
@@ -851,15 +851,15 @@ export function DashboardView({
 
           {/* Pan-African Regional Reach & Supporter Streak */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            <section className="lg:col-span-2 bg-white border border-[#E7E5E0] rounded-2xl p-5 space-y-3.5">
+            <section className="lg:col-span-2 bg-white border border-[#CFE4F7] rounded-2xl p-5 space-y-3.5">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Globe2 className="w-4 h-4 text-[#0E7C5B]" />
-                  <h2 className="font-display text-sm font-bold text-[#141413]">
+                  <Globe2 className="w-4 h-4 text-[#0284C7]" />
+                  <h2 className="font-display text-sm font-bold text-[#0C2340]">
                     Continental Story Reach Across Africa
                   </h2>
                 </div>
-                <span className="text-[11px] text-[#5E5D59] tabular-nums">
+                <span className="text-[11px] text-[#4A6684] tabular-nums">
                   {allVideos.length} live {allVideos.length === 1 ? 'story' : 'stories'}
                 </span>
               </div>
@@ -868,14 +868,14 @@ export function DashboardView({
                 {regionalReach.map((item) => (
                   <div key={item.region} className="space-y-1">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-medium text-[#141413]">{item.region}</span>
-                      <span className="text-[#5E5D59] tabular-nums">
+                      <span className="font-medium text-[#0C2340]">{item.region}</span>
+                      <span className="text-[#4A6684] tabular-nums">
                         {item.count} {item.count === 1 ? 'story' : 'stories'} ({item.pct}%)
                       </span>
                     </div>
-                    <div className="h-2 rounded-full bg-[#F0EEE9] overflow-hidden">
+                    <div className="h-2 rounded-full bg-[#E6F2FC] overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-[#0E7C5B] transition-all"
+                        className="h-full rounded-full bg-[#0284C7] transition-all"
                         style={{ width: `${Math.max(item.pct, item.count > 0 ? 6 : 0)}%` }}
                       />
                     </div>
@@ -884,31 +884,31 @@ export function DashboardView({
               </div>
             </section>
 
-            <section className="bg-white border border-[#E7E5E0] rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <section className="bg-white border border-[#CFE4F7] rounded-2xl p-5 flex flex-col justify-between gap-4">
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
-                  <Flame className="w-4 h-4 text-[#D97706]" />
-                  <h2 className="font-display text-sm font-bold text-[#141413]">
+                  <Flame className="w-4 h-4 text-[#0284C7]" />
+                  <h2 className="font-display text-sm font-bold text-[#0C2340]">
                     Daily Supporter Streak
                   </h2>
                 </div>
-                <p className="font-display text-3xl font-bold text-[#141413] tabular-nums">
+                <p className="font-display text-3xl font-bold text-[#0C2340] tabular-nums">
                   {supporterStreak.count} {supporterStreak.count === 1 ? 'day' : 'days'}
                 </p>
-                <p className="text-xs text-[#5E5D59]">Vote daily to grow your streak.</p>
+                <p className="text-xs text-[#4A6684]">Vote daily to grow your streak.</p>
               </div>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setActiveTab('membership')}
-                  className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl border border-[#E7E5E0] bg-[#FAF9F7] text-xs font-semibold text-[#141413] hover:border-[#0E7C5B] cursor-pointer"
+                  className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl border border-[#CFE4F7] bg-[#F4F9FF] text-xs font-semibold text-[#0C2340] hover:border-[#0284C7] cursor-pointer"
                 >
                   Creator Pass
                 </button>
                 <button
                   type="button"
                   onClick={onUploadStory}
-                  className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-[#0E7C5B] text-white text-xs font-semibold hover:bg-[#095E44] cursor-pointer"
+                  className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-[#0284C7] text-white text-xs font-semibold hover:bg-[#0369A1] cursor-pointer"
                 >
                   Post Story
                 </button>
@@ -917,20 +917,20 @@ export function DashboardView({
           </div>
 
           {/* Story Performance Table */}
-          <section className="bg-white border border-[#E7E5E0] rounded-2xl overflow-hidden">
-            <div className="px-5 py-4 border-b border-[#E7E5E0] flex items-center justify-between gap-3">
+          <section className="bg-white border border-[#CFE4F7] rounded-2xl overflow-hidden">
+            <div className="px-5 py-4 border-b border-[#CFE4F7] flex items-center justify-between gap-3">
               <div>
-                <h2 className="font-display text-base font-bold text-[#141413]">
+                <h2 className="font-display text-base font-bold text-[#0C2340]">
                   Story Performance
                 </h2>
-                <p className="text-xs text-[#5E5D59]">
+                <p className="text-xs text-[#4A6684]">
                   Views, votes, likes, comments, and shares
                 </p>
               </div>
               <button
                 type="button"
                 onClick={onUploadStory}
-                className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#0E7C5B] text-white text-xs font-semibold hover:bg-[#095E44] cursor-pointer"
+                className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#0284C7] text-white text-xs font-semibold hover:bg-[#0369A1] cursor-pointer"
               >
                 Upload Story
               </button>
@@ -938,13 +938,13 @@ export function DashboardView({
 
             {myStories.length === 0 ? (
               <div className="p-8 text-center space-y-2">
-                <Video className="w-8 h-8 text-[#0E7C5B] mx-auto" />
-                <p className="text-sm font-semibold text-[#141413]">No stories yet</p>
+                <Video className="w-8 h-8 text-[#0284C7] mx-auto" />
+                <p className="text-sm font-semibold text-[#0C2340]">No stories yet</p>
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[#FAF9F7] border-b border-[#E7E5E0] text-[#5E5D59]">
+                  <thead className="bg-[#F4F9FF] border-b border-[#CFE4F7] text-[#4A6684]">
                     <tr>
                       <th className="py-3 px-4 font-semibold">Story</th>
                       <th className="py-3 px-3 font-semibold">Views</th>
@@ -954,50 +954,50 @@ export function DashboardView({
                       <th className="py-3 px-4 font-semibold text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#F0EEE9]">
+                  <tbody className="divide-y divide-[#E6F2FC]">
                     {myStories.map((story) => (
-                      <tr key={story.id} className="hover:bg-[#FAF9F7]">
+                      <tr key={story.id} className="hover:bg-[#F4F9FF]">
                         <td className="py-3 px-4">
                           <div className="flex items-center gap-3 min-w-[200px]">
                             {story.thumbnailUrl ? (
                               <img
                                 src={story.thumbnailUrl}
                                 alt={story.title}
-                                className="w-10 h-12 rounded-lg object-cover border border-[#E7E5E0] shrink-0"
+                                className="w-10 h-12 rounded-lg object-cover border border-[#CFE4F7] shrink-0"
                               />
                             ) : (
-                              <div className="w-10 h-12 rounded-lg bg-[#FAF9F7] border border-[#E7E5E0] flex items-center justify-center shrink-0">
-                                <Film className="w-4 h-4 text-[#0E7C5B]" />
+                              <div className="w-10 h-12 rounded-lg bg-[#F4F9FF] border border-[#CFE4F7] flex items-center justify-center shrink-0">
+                                <Film className="w-4 h-4 text-[#0284C7]" />
                               </div>
                             )}
                             <div className="min-w-0">
-                              <p className="font-semibold text-[#141413] truncate max-w-[220px]">
+                              <p className="font-semibold text-[#0C2340] truncate max-w-[220px]">
                                 {story.title}
                               </p>
-                              <p className="text-[11px] text-[#5E5D59]">
+                              <p className="text-[11px] text-[#4A6684]">
                                 {story.roundId.replace('_', ' ')} ·{' '}
                                 {formatDurationSeconds(story.durationSeconds)}
                               </p>
                             </div>
                           </div>
                         </td>
-                        <td className="py-3 px-3 font-semibold tabular-nums text-[#141413]">
+                        <td className="py-3 px-3 font-semibold tabular-nums text-[#0C2340]">
                           {formatCompactCount(story.viewsCount)}
                         </td>
-                        <td className="py-3 px-3 tabular-nums text-[#5E5D59]">
+                        <td className="py-3 px-3 tabular-nums text-[#4A6684]">
                           {story.likesCount} / {story.commentsCount} / {story.sharesCount}
                         </td>
-                        <td className="py-3 px-3 tabular-nums font-semibold text-[#0E7C5B]">
+                        <td className="py-3 px-3 tabular-nums font-semibold text-[#0284C7]">
                           {story.votesCount} votes
                         </td>
-                        <td className="py-3 px-3 tabular-nums font-mono text-[#141413]">
+                        <td className="py-3 px-3 tabular-nums font-mono text-[#0C2340]">
                           {computeCreatorSupportScore(story)}
                         </td>
                         <td className="py-3 px-4 text-right">
                           <button
                             type="button"
                             onClick={() => onJumpToStory(story.id)}
-                            className="min-h-[34px] px-3 py-1 rounded-lg border border-[#E7E5E0] bg-white hover:border-[#0E7C5B] hover:text-[#0E7C5B] font-semibold cursor-pointer whitespace-nowrap"
+                            className="min-h-[34px] px-3 py-1 rounded-lg border border-[#CFE4F7] bg-white hover:border-[#0284C7] hover:text-[#0284C7] font-semibold cursor-pointer whitespace-nowrap"
                           >
                             View in Feed
                           </button>
@@ -1016,13 +1016,13 @@ export function DashboardView({
       {activeTab === 'stories' && (
         <section className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-lg font-bold text-[#141413]">
+            <h2 className="font-display text-lg font-bold text-[#0C2340]">
               My Uploaded Video Stories ({myStories.length})
             </h2>
             <button
               type="button"
               onClick={onUploadStory}
-              className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#0E7C5B] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+              className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Upload className="w-4 h-4" />
               <span>Upload Story</span>
@@ -1030,15 +1030,15 @@ export function DashboardView({
           </div>
 
           {myStories.length === 0 ? (
-            <div className="bg-white border border-[#E7E5E0] rounded-2xl p-8 text-center space-y-3">
-              <Video className="w-8 h-8 text-[#0E7C5B] mx-auto" />
-              <p className="text-sm font-semibold text-[#141413]">
+            <div className="bg-white border border-[#CFE4F7] rounded-2xl p-8 text-center space-y-3">
+              <Video className="w-8 h-8 text-[#0284C7] mx-auto" />
+              <p className="text-sm font-semibold text-[#0C2340]">
                 You haven’t posted a story video yet
               </p>
               <button
                 type="button"
                 onClick={onUploadStory}
-                className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0E7C5B] text-white text-sm font-semibold cursor-pointer"
+                className="min-h-[44px] px-4 py-2 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-sm font-semibold cursor-pointer"
               >
                 Upload First African Story
               </button>
@@ -1052,11 +1052,11 @@ export function DashboardView({
                 <article
                   key={story.id}
                   className={`bg-white border rounded-2xl p-4 flex flex-col gap-3 ${
-                    isPinned ? 'border-[#0E7C5B] ring-1 ring-[#0E7C5B]/15' : 'border-[#E7E5E0]'
+                    isPinned ? 'border-[#0284C7] ring-1 ring-[#0284C7]/15' : 'border-[#CFE4F7]'
                   }`}
                 >
                   <div className="flex gap-4">
-                    <div className="relative w-24 aspect-[9/14] rounded-xl overflow-hidden bg-[#111827] shrink-0 flex items-center justify-center">
+                    <div className="relative w-24 aspect-[9/14] rounded-xl overflow-hidden bg-[#0C2340] shrink-0 flex items-center justify-center">
                       {story.thumbnailUrl ? (
                         <img
                           src={story.thumbnailUrl}
@@ -1067,7 +1067,7 @@ export function DashboardView({
                         <Film className="w-6 h-6 text-white/60" />
                       )}
                       {isPinned && (
-                        <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-[#0E7C5B] text-white text-[10px] font-semibold inline-flex items-center gap-0.5">
+                        <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-[#0284C7] text-white text-[10px] font-semibold inline-flex items-center gap-0.5">
                           <Pin className="w-2.5 h-2.5" />
                           <span>Pinned</span>
                         </span>
@@ -1076,7 +1076,7 @@ export function DashboardView({
                     <div className="flex-1 min-w-0 flex flex-col justify-between gap-3">
                       <div className="space-y-1">
                         <div className="flex items-start justify-between gap-2">
-                          <h3 className="font-display text-sm font-bold text-[#141413] line-clamp-2">
+                          <h3 className="font-display text-sm font-bold text-[#0C2340] line-clamp-2">
                             {story.title}
                           </h3>
                           <button
@@ -1084,23 +1084,23 @@ export function DashboardView({
                             disabled={deletingVideoId === story.id}
                             onClick={() => void handleDeleteStory(story.id)}
                             aria-label="Delete story"
-                            className="p-1.5 text-[#5E5D59] hover:text-[#B91C1C] cursor-pointer shrink-0"
+                            className="p-1.5 text-[#4A6684] hover:text-[#B91C1C] cursor-pointer shrink-0"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
                         </div>
-                        <p className="text-[11px] text-[#5E5D59]">
+                        <p className="text-[11px] text-[#4A6684]">
                           {story.roundId.replace('_', ' ')} · {formatTimestamp(story.createdAt)}
                         </p>
                         {story.caption && (
-                          <p className="text-[11px] text-[#5E5D59] line-clamp-1">
+                          <p className="text-[11px] text-[#4A6684] line-clamp-1">
                             Keywords: {story.caption}
                           </p>
                         )}
-                        <div className="flex flex-wrap gap-3 pt-1 text-xs text-[#3F3E3B] tabular-nums">
+                        <div className="flex flex-wrap gap-3 pt-1 text-xs text-[#1E3A5F] tabular-nums">
                           <span>{formatCompactCount(story.viewsCount)} views</span>
                           <span>{story.votesCount} votes</span>
-                          <span className="text-[#0E7C5B] font-semibold">
+                          <span className="text-[#0284C7] font-semibold">
                             {story.likesCount} likes
                           </span>
                         </div>
@@ -1110,7 +1110,7 @@ export function DashboardView({
                         <button
                           type="button"
                           onClick={() => onJumpToStory(story.id)}
-                          className="flex-1 min-h-[36px] px-3 py-1.5 rounded-xl bg-[#0E7C5B] text-white text-xs font-semibold cursor-pointer"
+                          className="flex-1 min-h-[36px] px-3 py-1.5 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs font-semibold cursor-pointer"
                         >
                           View in Feed
                         </button>
@@ -1121,8 +1121,8 @@ export function DashboardView({
                           title={hasPremiumAccess ? 'Pin to Profile' : 'Creator Pass feature'}
                           className={`min-h-[36px] px-2.5 py-1.5 rounded-xl border text-xs font-semibold inline-flex items-center gap-1 cursor-pointer ${
                             isPinned
-                              ? 'bg-[#ECFDF5] border-[#0E7C5B] text-[#0E7C5B]'
-                              : 'bg-[#FAF9F7] border-[#E7E5E0] text-[#5E5D59] hover:text-[#141413]'
+                              ? 'bg-[#E0F2FE] border-[#0284C7] text-[#0369A1]'
+                              : 'bg-[#F4F9FF] border-[#CFE4F7] text-[#4A6684] hover:text-[#0C2340]'
                           }`}
                         >
                           {isPinned ? <PinOff className="w-3.5 h-3.5" /> : <Pin className="w-3.5 h-3.5" />}
@@ -1144,7 +1144,7 @@ export function DashboardView({
                             }
                           }}
                           title={hasPremiumAccess ? 'Edit title & keywords' : 'Creator Pass feature'}
-                          className="min-h-[36px] px-2.5 py-1.5 rounded-xl border border-[#E7E5E0] bg-[#FAF9F7] text-xs font-semibold text-[#5E5D59] hover:text-[#141413] inline-flex items-center gap-1 cursor-pointer"
+                          className="min-h-[36px] px-2.5 py-1.5 rounded-xl border border-[#CFE4F7] bg-[#F4F9FF] text-xs font-semibold text-[#4A6684] hover:text-[#0C2340] inline-flex items-center gap-1 cursor-pointer"
                         >
                           {hasPremiumAccess ? (
                             <Pencil className="w-3.5 h-3.5" />
@@ -1158,9 +1158,9 @@ export function DashboardView({
                   </div>
 
                   {isEditing && hasPremiumAccess && (
-                    <div className="pt-3 border-t border-[#F0EEE9] space-y-2.5">
+                    <div className="pt-3 border-t border-[#E6F2FC] space-y-2.5">
                       <div className="space-y-1">
-                        <label className="block text-[11px] font-semibold text-[#141413]">
+                        <label className="block text-[11px] font-semibold text-[#0C2340]">
                           Story Title
                         </label>
                         <input
@@ -1168,11 +1168,11 @@ export function DashboardView({
                           maxLength={CHALLENGE_LIMITS.TITLE_MAX}
                           value={editTitle}
                           onChange={(e) => setEditTitle(e.target.value)}
-                          className="w-full min-h-[38px] px-3 py-1.5 bg-[#FAF9F7] border border-[#E7E5E0] rounded-lg text-xs text-[#141413] focus:outline-none focus:border-[#0E7C5B]"
+                          className="w-full min-h-[38px] px-3 py-1.5 bg-[#F4F9FF] border border-[#CFE4F7] rounded-lg text-xs text-[#0C2340] focus:outline-none focus:border-[#0284C7]"
                         />
                       </div>
                       <div className="space-y-1">
-                        <label className="block text-[11px] font-semibold text-[#141413]">
+                        <label className="block text-[11px] font-semibold text-[#0C2340]">
                           Search Keywords / Tags
                         </label>
                         <input
@@ -1181,14 +1181,14 @@ export function DashboardView({
                           value={editCaption}
                           onChange={(e) => setEditCaption(e.target.value)}
                           placeholder="e.g. makola market, street food, afrobeats, accra"
-                          className="w-full min-h-[38px] px-3 py-1.5 bg-[#FAF9F7] border border-[#E7E5E0] rounded-lg text-xs text-[#141413] focus:outline-none focus:border-[#0E7C5B]"
+                          className="w-full min-h-[38px] px-3 py-1.5 bg-[#F4F9FF] border border-[#CFE4F7] rounded-lg text-xs text-[#0C2340] focus:outline-none focus:border-[#0284C7]"
                         />
                       </div>
                       <div className="flex items-center justify-end gap-2">
                         <button
                           type="button"
                           onClick={() => setEditingStoryId(null)}
-                          className="min-h-[34px] px-3 py-1 rounded-lg border border-[#E7E5E0] bg-white text-xs font-semibold text-[#5E5D59] inline-flex items-center gap-1 cursor-pointer"
+                          className="min-h-[34px] px-3 py-1 rounded-lg border border-[#CFE4F7] bg-white text-xs font-semibold text-[#4A6684] inline-flex items-center gap-1 cursor-pointer"
                         >
                           <X className="w-3.5 h-3.5" />
                           <span>Cancel</span>
@@ -1197,7 +1197,7 @@ export function DashboardView({
                           type="button"
                           disabled={savingStoryId === story.id}
                           onClick={() => void handleSaveStoryDetails(story.id)}
-                          className="min-h-[34px] px-3 py-1 rounded-lg bg-[#0E7C5B] text-white text-xs font-semibold inline-flex items-center gap-1 disabled:opacity-60 cursor-pointer"
+                          className="min-h-[34px] px-3 py-1 rounded-lg bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs font-semibold inline-flex items-center gap-1 disabled:opacity-60 cursor-pointer"
                         >
                           <Check className="w-3.5 h-3.5" />
                           <span>{savingStoryId === story.id ? 'Saving...' : 'Save'}</span>
@@ -1216,22 +1216,22 @@ export function DashboardView({
       {/* TAB: SAVED STORIES */}
       {activeTab === 'saved' && (
         <section className="space-y-4">
-          <h2 className="font-display text-lg font-bold text-[#141413]">
+          <h2 className="font-display text-lg font-bold text-[#0C2340]">
             Saved African Stories ({savedStories.length})
           </h2>
           {savedStories.length === 0 ? (
-            <div className="bg-white border border-[#E7E5E0] rounded-2xl p-8 text-center space-y-2">
-              <Bookmark className="w-7 h-7 text-[#0E7C5B] mx-auto" />
-              <p className="text-sm font-semibold text-[#141413]">No saved stories</p>
+            <div className="bg-white border border-[#CFE4F7] rounded-2xl p-8 text-center space-y-2">
+              <Bookmark className="w-7 h-7 text-[#0284C7] mx-auto" />
+              <p className="text-sm font-semibold text-[#0C2340]">No saved stories</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {savedStories.map((story) => (
                 <article
                   key={story.id}
-                  className="bg-white border border-[#E7E5E0] rounded-2xl overflow-hidden flex flex-col"
+                  className="bg-white border border-[#CFE4F7] rounded-2xl overflow-hidden flex flex-col"
                 >
-                  <div className="relative aspect-[16/10] bg-[#111827] flex items-center justify-center">
+                  <div className="relative aspect-[16/10] bg-[#0C2340] flex items-center justify-center">
                     {story.thumbnailUrl ? (
                       <img
                         src={story.thumbnailUrl}
@@ -1244,25 +1244,25 @@ export function DashboardView({
                   </div>
                   <div className="p-4 flex-1 flex flex-col justify-between gap-3">
                     <div>
-                      <h3 className="font-display text-sm font-bold text-[#141413] line-clamp-2">
+                      <h3 className="font-display text-sm font-bold text-[#0C2340] line-clamp-2">
                         {story.title}
                       </h3>
-                      <p className="text-xs text-[#5E5D59] mt-0.5">
+                      <p className="text-xs text-[#4A6684] mt-0.5">
                         {story.authorName} · {story.authorLocation || 'Africa'}
                       </p>
                     </div>
-                    <div className="flex items-center gap-2 pt-2 border-t border-[#F0EEE9]">
+                    <div className="flex items-center gap-2 pt-2 border-t border-[#E6F2FC]">
                       <button
                         type="button"
                         onClick={() => onJumpToStory(story.id)}
-                        className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-[#0E7C5B] text-white text-xs font-semibold cursor-pointer"
+                        className="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs font-semibold cursor-pointer"
                       >
                         Watch Story
                       </button>
                       <button
                         type="button"
                         onClick={() => onToggleSaved(story.id)}
-                        className="min-h-[38px] px-3 py-1.5 rounded-xl border border-[#E7E5E0] bg-[#FAF9F7] text-xs font-semibold text-[#5E5D59] hover:text-[#B91C1C] cursor-pointer"
+                        className="min-h-[38px] px-3 py-1.5 rounded-xl border border-[#CFE4F7] bg-[#F4F9FF] text-xs font-semibold text-[#4A6684] hover:text-[#B91C1C] cursor-pointer"
                       >
                         Remove
                       </button>
@@ -1278,17 +1278,17 @@ export function DashboardView({
       {/* TAB: CREATOR PASS & PROFILE VIEWS */}
       {activeTab === 'membership' && (
         <div className="space-y-6">
-          <section className="bg-white border border-[#E7E5E0] rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <section className="bg-white border border-[#CFE4F7] rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-2 max-w-xl">
               <div className="flex items-center gap-2">
-                <BadgeCheck className="w-5 h-5 text-[#0E7C5B]" />
-                <h2 className="font-display text-base font-bold text-[#141413]">
+                <BadgeCheck className="w-5 h-5 text-[#0284C7]" />
+                <h2 className="font-display text-base font-bold text-[#0C2340]">
                   Creator Pass · GH₵20/mo (Ghana) · $2/mo (Outside Ghana)
                 </h2>
               </div>
               {hasCreatorPass && activePass ? (
-                <div className="space-y-1 text-xs text-[#5E5D59]">
-                  <p className="text-[#0E7C5B] font-semibold">
+                <div className="space-y-1 text-xs text-[#4A6684]">
+                  <p className="text-[#0284C7] font-semibold">
                     Active ·{' '}
                     {formatLocalCurrencyPrice(
                       activePass.localAmount,
@@ -1303,9 +1303,9 @@ export function DashboardView({
                   </p>
                 </div>
               ) : isAdmin ? (
-                <p className="text-xs text-[#0E7C5B] font-semibold">Admin Access</p>
+                <p className="text-xs text-[#0284C7] font-semibold">Admin Access</p>
               ) : (
-                <p className="text-xs text-[#5E5D59]">
+                <p className="text-xs text-[#4A6684]">
                   {freePostsRemaining} of 2 free posts left · Subscribe for unlimited posts &amp; profile views.
                 </p>
               )}
@@ -1325,7 +1325,7 @@ export function DashboardView({
                   {cancellingPass ? 'Cancelling...' : 'Cancel Membership'}
                 </button>
               ) : isAdmin ? (
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] text-xs font-semibold text-[#0E7C5B]">
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#E0F2FE] border border-[#7DD3FC] text-xs font-semibold text-[#0369A1]">
                   <ShieldCheck className="w-4 h-4" />
                   <span>Admin</span>
                 </span>
@@ -1333,7 +1333,7 @@ export function DashboardView({
                 <button
                   type="button"
                   onClick={onOpenSubscribe}
-                  className="min-h-[42px] px-5 py-2 rounded-xl bg-[#0E7C5B] text-white text-xs font-semibold hover:bg-[#095E44] cursor-pointer"
+                  className="min-h-[42px] px-5 py-2 rounded-xl bg-[#0284C7] text-white text-xs font-semibold hover:bg-[#0369A1] cursor-pointer"
                 >
                   Subscribe
                 </button>
@@ -1341,32 +1341,32 @@ export function DashboardView({
             </div>
           </section>
 
-          <section className="bg-white border border-[#E7E5E0] rounded-2xl p-5 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#E7E5E0] pb-3">
-              <h3 className="font-display text-base font-bold text-[#141413]">
+          <section className="bg-white border border-[#CFE4F7] rounded-2xl p-5 space-y-4">
+            <div className="flex items-center justify-between border-b border-[#CFE4F7] pb-3">
+              <h3 className="font-display text-base font-bold text-[#0C2340]">
                 Profile Views{hasPremiumAccess ? ` (${profileViewers.length})` : ''}
               </h3>
-              <Eye className="w-5 h-5 text-[#0E7C5B]" />
+              <Eye className="w-5 h-5 text-[#0284C7]" />
             </div>
 
             {!hasPremiumAccess ? (
               <div className="py-8 text-center space-y-3">
-                <Lock className="w-7 h-7 text-[#5E5D59] mx-auto" />
-                <p className="text-xs text-[#5E5D59]">
+                <Lock className="w-7 h-7 text-[#4A6684] mx-auto" />
+                <p className="text-xs text-[#4A6684]">
                   Subscribe to see who visited your profile.
                 </p>
                 <button
                   type="button"
                   onClick={onOpenSubscribe}
-                  className="min-h-[40px] px-5 py-2 rounded-xl bg-[#0E7C5B] text-white text-xs font-semibold hover:bg-[#095E44] cursor-pointer"
+                  className="min-h-[40px] px-5 py-2 rounded-xl bg-[#0284C7] text-white text-xs font-semibold hover:bg-[#0369A1] cursor-pointer"
                 >
                   Subscribe
                 </button>
               </div>
             ) : profileViewers.length === 0 ? (
-              <p className="text-xs text-[#5E5D59] py-6 text-center">No profile views yet</p>
+              <p className="text-xs text-[#4A6684] py-6 text-center">No profile views yet</p>
             ) : (
-              <ul className="divide-y divide-[#F0EEE9]">
+              <ul className="divide-y divide-[#E6F2FC]">
                 {profileViewers.map((viewer) => (
                   <li
                     key={viewer.viewerId}
@@ -1382,18 +1382,18 @@ export function DashboardView({
                           src={viewer.viewerAvatar}
                           alt={viewer.viewerName}
                           referrerPolicy="no-referrer"
-                          className="w-9 h-9 rounded-full object-cover border border-[#E7E5E0] shrink-0"
+                          className="w-9 h-9 rounded-full object-cover border border-[#CFE4F7] shrink-0"
                         />
                       ) : (
-                        <div className="w-9 h-9 rounded-full bg-[#141413] text-white font-bold flex items-center justify-center shrink-0">
+                        <div className="w-9 h-9 rounded-full bg-[#0C2340] text-white font-bold flex items-center justify-center shrink-0">
                           {viewer.viewerName.charAt(0).toUpperCase()}
                         </div>
                       )}
                       <div className="min-w-0">
-                        <p className="font-semibold text-[#141413] group-hover:text-[#0E7C5B] truncate">
+                        <p className="font-semibold text-[#0C2340] group-hover:text-[#0284C7] truncate">
                           {viewer.viewerName}
                         </p>
-                        <p className="text-[11px] text-[#5E5D59] truncate">
+                        <p className="text-[11px] text-[#4A6684] truncate">
                           {viewer.viewerLocation || 'Africa'} · Viewed {formatTimestamp(viewer.viewedAt)}
                         </p>
                       </div>
@@ -1402,7 +1402,7 @@ export function DashboardView({
                     <button
                       type="button"
                       onClick={() => onViewProfile(viewer.viewerId)}
-                      className="min-h-[34px] px-3 py-1 rounded-lg border border-[#E7E5E0] bg-[#FAF9F7] text-xs font-semibold text-[#141413] hover:border-[#0E7C5B] shrink-0 cursor-pointer"
+                      className="min-h-[34px] px-3 py-1 rounded-lg border border-[#CFE4F7] bg-[#F4F9FF] text-xs font-semibold text-[#0C2340] hover:border-[#0284C7] shrink-0 cursor-pointer"
                     >
                       View Profile
                     </button>
@@ -1416,37 +1416,37 @@ export function DashboardView({
 
       {/* TAB: VERIFICATION */}
       {activeTab === 'verification' && (
-        <section className="bg-white border border-[#E7E5E0] rounded-2xl p-5 sm:p-6 space-y-5 max-w-2xl">
+        <section className="bg-white border border-[#CFE4F7] rounded-2xl p-5 sm:p-6 space-y-5 max-w-2xl">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <h2 className="font-display text-lg font-bold text-[#141413]">
+              <h2 className="font-display text-lg font-bold text-[#0C2340]">
                 Creator Verification
               </h2>
-              <p className="text-xs text-[#5E5D59]">
+              <p className="text-xs text-[#4A6684]">
                 Apply for a verified storyteller badge.
               </p>
             </div>
-            <ShieldCheck className="w-6 h-6 text-[#0E7C5B] shrink-0" />
+            <ShieldCheck className="w-6 h-6 text-[#0284C7] shrink-0" />
           </div>
 
           {myVerification && (
-            <div className="bg-[#FAF9F7] border border-[#E7E5E0] rounded-xl p-4 space-y-1 text-xs">
+            <div className="bg-[#F4F9FF] border border-[#CFE4F7] rounded-xl p-4 space-y-1 text-xs">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-[#141413]">Current Application Status</span>
+                <span className="font-bold text-[#0C2340]">Current Application Status</span>
                 <span
                   className={`px-2 py-0.5 rounded font-semibold uppercase ${
                     myVerification.status === 'approved'
-                      ? 'bg-[#ECFDF5] text-[#0E7C5B]'
+                      ? 'bg-[#E0F2FE] text-[#0369A1]'
                       : myVerification.status === 'rejected'
                         ? 'bg-[#FEF2F2] text-[#B91C1C]'
-                        : 'bg-[#FEF3C7] text-[#92400E]'
+                        : 'bg-[#E0F2FE] text-[#0369A1]'
                   }`}
                 >
                   {myVerification.status}
                 </span>
               </div>
               {myVerification.reviewNote && (
-                <p className="text-[#5E5D59]">Review note: {myVerification.reviewNote}</p>
+                <p className="text-[#4A6684]">Review note: {myVerification.reviewNote}</p>
               )}
             </div>
           )}
@@ -1454,7 +1454,7 @@ export function DashboardView({
           <form onSubmit={(e) => void handleSubmitVerification(e)} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-[#141413]">
+                <label className="block text-xs font-semibold text-[#0C2340]">
                   Legal Name or Studio Name
                 </label>
                 <input
@@ -1462,19 +1462,19 @@ export function DashboardView({
                   value={legalOrBrandName}
                   onChange={(e) => setLegalOrBrandName(e.target.value)}
                   placeholder="Full name or collective"
-                  className="w-full min-h-[42px] px-3 py-2 bg-white border border-[#E7E5E0] rounded-xl text-sm text-[#141413] focus:outline-none focus:border-[#0E7C5B]"
+                  className="w-full min-h-[42px] px-3 py-2 bg-white border border-[#CFE4F7] rounded-xl text-sm text-[#0C2340] focus:outline-none focus:border-[#0284C7]"
                   required
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-[#141413]">
+                <label className="block text-xs font-semibold text-[#0C2340]">
                   Storyteller Category
                 </label>
                 <select
                   value={verCategory}
                   onChange={(e) => setVerCategory(e.target.value as VerificationCategory)}
-                  className="w-full min-h-[42px] px-3 py-2 bg-white border border-[#E7E5E0] rounded-xl text-sm text-[#141413] focus:outline-none focus:border-[#0E7C5B]"
+                  className="w-full min-h-[42px] px-3 py-2 bg-white border border-[#CFE4F7] rounded-xl text-sm text-[#0C2340] focus:outline-none focus:border-[#0284C7]"
                 >
                   <option value="creator">Independent Storyteller</option>
                   <option value="media">Media / Film Studio</option>
@@ -1486,13 +1486,13 @@ export function DashboardView({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-[#141413]">
+                <label className="block text-xs font-semibold text-[#0C2340]">
                   Verification Document Type
                 </label>
                 <select
                   value={idType}
                   onChange={(e) => setIdType(e.target.value as VerificationIdType)}
-                  className="w-full min-h-[42px] px-3 py-2 bg-white border border-[#E7E5E0] rounded-xl text-sm text-[#141413] focus:outline-none focus:border-[#0E7C5B]"
+                  className="w-full min-h-[42px] px-3 py-2 bg-white border border-[#CFE4F7] rounded-xl text-sm text-[#0C2340] focus:outline-none focus:border-[#0284C7]"
                 >
                   <option value="ghana_card">National ID / Passport</option>
                   <option value="social_handle">Verified Social Channel</option>
@@ -1502,7 +1502,7 @@ export function DashboardView({
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-[#141413]">
+                <label className="block text-xs font-semibold text-[#0C2340]">
                   ID / Handle Reference
                 </label>
                 <input
@@ -1510,7 +1510,7 @@ export function DashboardView({
                   value={idReference}
                   onChange={(e) => setIdReference(e.target.value)}
                   placeholder="e.g. @handle or ID last 4 digits"
-                  className="w-full min-h-[42px] px-3 py-2 bg-white border border-[#E7E5E0] rounded-xl text-sm text-[#141413] focus:outline-none focus:border-[#0E7C5B]"
+                  className="w-full min-h-[42px] px-3 py-2 bg-white border border-[#CFE4F7] rounded-xl text-sm text-[#0C2340] focus:outline-none focus:border-[#0284C7]"
                   required
                 />
               </div>
@@ -1518,7 +1518,7 @@ export function DashboardView({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-[#141413]">
+                <label className="block text-xs font-semibold text-[#0C2340]">
                   Badge Label
                 </label>
                 <input
@@ -1526,11 +1526,11 @@ export function DashboardView({
                   value={proposedLabel}
                   onChange={(e) => setProposedLabel(e.target.value)}
                   placeholder="Verified Storyteller"
-                  className="w-full min-h-[42px] px-3 py-2 bg-white border border-[#E7E5E0] rounded-xl text-sm text-[#141413] focus:outline-none focus:border-[#0E7C5B]"
+                  className="w-full min-h-[42px] px-3 py-2 bg-white border border-[#CFE4F7] rounded-xl text-sm text-[#0C2340] focus:outline-none focus:border-[#0284C7]"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-[#141413]">
+                <label className="block text-xs font-semibold text-[#0C2340]">
                   Proof Link (Optional)
                 </label>
                 <input
@@ -1538,27 +1538,27 @@ export function DashboardView({
                   value={proofLink}
                   onChange={(e) => setProofLink(e.target.value)}
                   placeholder="https://..."
-                  className="w-full min-h-[42px] px-3 py-2 bg-white border border-[#E7E5E0] rounded-xl text-sm text-[#141413] focus:outline-none focus:border-[#0E7C5B]"
+                  className="w-full min-h-[42px] px-3 py-2 bg-white border border-[#CFE4F7] rounded-xl text-sm text-[#0C2340] focus:outline-none focus:border-[#0284C7]"
                 />
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-[#141413]">
+              <label className="block text-xs font-semibold text-[#0C2340]">
                 Supporting Image (Optional)
               </label>
               <input
                 type="file"
                 accept="image/*"
                 onChange={(e) => void handleProofUpload(e)}
-                className="text-xs text-[#5E5D59]"
+                className="text-xs text-[#4A6684]"
               />
             </div>
 
             <button
               type="submit"
               disabled={verSubmitting}
-              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0E7C5B] text-white text-sm font-semibold hover:bg-[#095E44] disabled:opacity-50 cursor-pointer"
+              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0284C7] text-white text-sm font-semibold hover:bg-[#0369A1] disabled:opacity-50 cursor-pointer"
             >
               {verSubmitting ? 'Submitting...' : 'Submit Verification Request'}
             </button>
@@ -1569,19 +1569,19 @@ export function DashboardView({
       {/* TAB: LEADERBOARD & WINNER SPOTLIGHT */}
       {activeTab === 'leaderboard' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <section className="lg:col-span-7 bg-white border border-[#E7E5E0] rounded-2xl p-5 space-y-4">
-            <div className="flex items-center justify-between gap-2 border-b border-[#E7E5E0] pb-3.5">
+          <section className="lg:col-span-7 bg-white border border-[#CFE4F7] rounded-2xl p-5 space-y-4">
+            <div className="flex items-center justify-between gap-2 border-b border-[#CFE4F7] pb-3.5">
               <div className="flex items-center gap-2">
-                <Award className="w-5 h-5 text-[#0E7C5B]" />
-                <h2 className="font-display text-lg font-bold text-[#141413]">
+                <Award className="w-5 h-5 text-[#0284C7]" />
+                <h2 className="font-display text-lg font-bold text-[#0C2340]">
                   {round.label} Top 10 Leaderboard
                 </h2>
               </div>
-              <span className="text-xs text-[#5E5D59]">Votes &amp; Views</span>
+              <span className="text-xs text-[#4A6684]">Votes &amp; Views</span>
             </div>
 
             {top10Leaderboard.length === 0 ? (
-              <p className="text-sm text-[#5E5D59] py-6 text-center">
+              <p className="text-sm text-[#4A6684] py-6 text-center">
                 No stories posted yet in {round.label}.
               </p>
             ) : (
@@ -1595,14 +1595,14 @@ export function DashboardView({
                         ? 'bg-[#F3F4F6] text-[#374151] border-[#D1D5DB]'
                         : rank === 3
                           ? 'bg-[#FFEDD5] text-[#9A3412] border-[#FDBA74]'
-                          : 'bg-[#FAF9F7] text-[#5E5D59] border-[#E7E5E0]';
+                          : 'bg-[#F4F9FF] text-[#4A6684] border-[#CFE4F7]';
                   const tierLabel =
                     rank === 1 ? 'Gold' : rank === 2 ? 'Silver' : rank === 3 ? 'Bronze' : `#${rank}`;
 
                   return (
                     <li
                       key={item.id}
-                      className="p-3 rounded-xl bg-[#FAF9F7] border border-[#E7E5E0] flex items-center justify-between gap-3"
+                      className="p-3 rounded-xl bg-[#F4F9FF] border border-[#CFE4F7] flex items-center justify-between gap-3"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <div
@@ -1616,13 +1616,13 @@ export function DashboardView({
                           onClick={() => onJumpToStory(item.id)}
                           className="text-left min-w-0 group cursor-pointer"
                         >
-                          <p className="text-sm font-bold text-[#141413] truncate group-hover:underline">
+                          <p className="text-sm font-bold text-[#0C2340] truncate group-hover:underline">
                             {item.title}
                           </p>
-                          <p className="text-xs text-[#5E5D59] truncate">
+                          <p className="text-xs text-[#4A6684] truncate">
                             {item.authorName} · {item.authorLocation || 'Africa'}
                           </p>
-                          <p className="text-[11px] text-[#5E5D59] tabular-nums mt-0.5">
+                          <p className="text-[11px] text-[#4A6684] tabular-nums mt-0.5">
                             {formatCompactCount(item.votesCount)} votes ·{' '}
                             {formatCompactCount(item.viewsCount)} views ·{' '}
                             {formatCompactCount(item.likesCount)} likes
@@ -1633,7 +1633,7 @@ export function DashboardView({
                       <button
                         type="button"
                         onClick={() => onViewProfile(item.authorId)}
-                        className="min-h-[36px] px-3 py-1.5 rounded-lg bg-white border border-[#E7E5E0] text-xs font-semibold text-[#141413] hover:border-[#0E7C5B] shrink-0 cursor-pointer"
+                        className="min-h-[36px] px-3 py-1.5 rounded-lg bg-white border border-[#CFE4F7] text-xs font-semibold text-[#0C2340] hover:border-[#0284C7] shrink-0 cursor-pointer"
                       >
                         Profile
                       </button>
@@ -1659,32 +1659,32 @@ export function DashboardView({
       {/* TAB: ADMIN WINNER PICKER & APPROVALS */}
       {activeTab === 'winner_admin' && isAdmin && (
         <div className="space-y-6">
-          <section className="bg-white border border-[#E7E5E0] rounded-2xl overflow-hidden">
-            <div className="px-5 py-4 border-b border-[#E7E5E0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <section className="bg-white border border-[#CFE4F7] rounded-2xl overflow-hidden">
+            <div className="px-5 py-4 border-b border-[#CFE4F7] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <div className="flex items-center gap-2">
-                  <Trophy className="w-5 h-5 text-[#D97706]" />
-                  <h2 className="font-display text-base font-bold text-[#141413]">
+                  <Trophy className="w-5 h-5 text-[#0284C7]" />
+                  <h2 className="font-display text-base font-bold text-[#0C2340]">
                     {round.label} Winner Selection (Votes &amp; Engagement Rankings)
                   </h2>
                 </div>
-                <p className="text-xs text-[#5E5D59] mt-0.5">
+                <p className="text-xs text-[#4A6684] mt-0.5">
                   Current winner spotlight: {challengeConfig.winnerName} ({challengeConfig.winnerRoundLabel})
                 </p>
               </div>
-              <span className="text-xs font-semibold text-[#0E7C5B] bg-[#ECFDF5] border border-[#A7F3D0] px-3 py-1.5 rounded-lg">
+              <span className="text-xs font-semibold text-[#0369A1] bg-[#E0F2FE] border border-[#7DD3FC] px-3 py-1.5 rounded-lg">
                 Monthly Surprise Reward
               </span>
             </div>
 
             {adminSortedRoundStories.length === 0 ? (
-              <p className="p-8 text-center text-sm text-[#5E5D59]">
+              <p className="p-8 text-center text-sm text-[#4A6684]">
                 No video stories uploaded yet in {round.label}.
               </p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-[#FAF9F7] border-b border-[#E7E5E0] text-[#5E5D59]">
+                  <thead className="bg-[#F4F9FF] border-b border-[#CFE4F7] text-[#4A6684]">
                     <tr>
                       <th className="py-3 px-4 font-semibold">Rank &amp; Storyteller</th>
                       <th className="py-3 px-3 font-semibold">Monthly Posts</th>
@@ -1694,24 +1694,24 @@ export function DashboardView({
                       <th className="py-3 px-4 font-semibold text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#F0EEE9]">
+                  <tbody className="divide-y divide-[#E6F2FC]">
                     {adminSortedRoundStories.map((v, idx) => {
                       const isWinner = challengeConfig.winnerVideoId === v.id;
                       const score = computeCreatorSupportScore(v);
                       const monthlyCount = monthlyPostCounts[v.authorId] ?? 0;
                       const isEligible = monthlyCount >= MONTHLY_WIN_MIN_VIDEOS;
                       return (
-                        <tr key={v.id} className="hover:bg-[#FAF9F7]">
+                        <tr key={v.id} className="hover:bg-[#F4F9FF]">
                           <td className="py-3 px-4">
                             <div className="flex items-center gap-2.5 min-w-[200px]">
-                              <span className="font-mono font-bold text-[#0E7C5B] w-6">
+                              <span className="font-mono font-bold text-[#0284C7] w-6">
                                 #{idx + 1}
                               </span>
                               <div className="min-w-0">
-                                <p className="font-semibold text-[#141413] truncate max-w-[200px]">
+                                <p className="font-semibold text-[#0C2340] truncate max-w-[200px]">
                                   {v.title}
                                 </p>
-                                <p className="text-[11px] text-[#5E5D59] truncate">
+                                <p className="text-[11px] text-[#4A6684] truncate">
                                   {v.authorName} · {v.authorLocation || 'Africa'}
                                 </p>
                               </div>
@@ -1721,20 +1721,20 @@ export function DashboardView({
                             <span
                               className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold ${
                                 isEligible
-                                  ? 'bg-[#ECFDF5] text-[#0E7C5B]'
-                                  : 'bg-[#F0EEE9] text-[#5E5D59]'
+                                  ? 'bg-[#E0F2FE] text-[#0369A1]'
+                                  : 'bg-[#E6F2FC] text-[#4A6684]'
                               }`}
                             >
                               {monthlyCount} {isEligible ? '· Eligible' : '· Not Eligible'}
                             </span>
                           </td>
-                          <td className="py-3 px-3 font-semibold tabular-nums text-[#0E7C5B]">
+                          <td className="py-3 px-3 font-semibold tabular-nums text-[#0284C7]">
                             {v.votesCount} votes
                           </td>
-                          <td className="py-3 px-3 tabular-nums text-[#5E5D59]">
+                          <td className="py-3 px-3 tabular-nums text-[#4A6684]">
                             {v.viewsCount} / {v.likesCount} / {v.commentsCount} / {v.sharesCount}
                           </td>
-                          <td className="py-3 px-3 font-mono font-bold text-[#141413] tabular-nums">
+                          <td className="py-3 px-3 font-mono font-bold text-[#0C2340] tabular-nums">
                             {score}
                           </td>
                           <td className="py-3 px-4 text-right">
@@ -1744,10 +1744,10 @@ export function DashboardView({
                               onClick={() => void handleCrownWinner(v)}
                               className={`min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap ${
                                 isWinner
-                                  ? 'bg-[#FEF3C7] text-[#92400E] border border-[#FCD34D] cursor-default'
+                                  ? 'bg-[#E0F2FE] text-[#0369A1] border border-[#7DD3FC] cursor-default'
                                   : !isEligible
-                                    ? 'bg-[#F0EEE9] text-[#9E9A93] cursor-not-allowed'
-                                    : 'bg-[#0E7C5B] text-white hover:bg-[#095E44] cursor-pointer'
+                                    ? 'bg-[#E6F2FC] text-[#7D99B5] cursor-not-allowed'
+                                    : 'bg-[#0284C7] text-white hover:bg-[#0369A1] cursor-pointer'
                               }`}
                             >
                               {isWinner
@@ -1769,16 +1769,16 @@ export function DashboardView({
           </section>
 
           {/* Creator Verification Approvals Queue */}
-          <section className="bg-white border border-[#E7E5E0] rounded-2xl p-5 space-y-4">
-            <div className="flex items-center gap-2 border-b border-[#E7E5E0] pb-3">
-              <Award className="w-5 h-5 text-[#0E7C5B]" />
-              <h2 className="font-display text-base font-bold text-[#141413]">
+          <section className="bg-white border border-[#CFE4F7] rounded-2xl p-5 space-y-4">
+            <div className="flex items-center gap-2 border-b border-[#CFE4F7] pb-3">
+              <Award className="w-5 h-5 text-[#0284C7]" />
+              <h2 className="font-display text-base font-bold text-[#0C2340]">
                 Verification Queue ({allVerifications.length})
               </h2>
             </div>
 
             {allVerifications.length === 0 ? (
-              <p className="text-xs text-[#5E5D59] py-4 text-center">
+              <p className="text-xs text-[#4A6684] py-4 text-center">
                 No creator verification requests yet.
               </p>
             ) : (
@@ -1786,19 +1786,19 @@ export function DashboardView({
                 {allVerifications.map((req) => (
                   <div
                     key={req.uid}
-                    className="border border-[#E7E5E0] rounded-xl p-4 space-y-3 bg-[#FAF9F7]"
+                    className="border border-[#CFE4F7] rounded-xl p-4 space-y-3 bg-[#F4F9FF]"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <p className="text-sm font-bold text-[#141413]">
+                        <p className="text-sm font-bold text-[#0C2340]">
                           {req.requesterName} ({req.legalOrBrandName})
                         </p>
-                        <p className="text-xs text-[#5E5D59]">
+                        <p className="text-xs text-[#4A6684]">
                           {req.requesterLocation} · {req.idType} ({req.idReference}) ·{' '}
                           {formatFullDate(req.updatedAt)}
                         </p>
                       </div>
-                      <span className="text-xs font-bold uppercase text-[#0E7C5B]">
+                      <span className="text-xs font-bold uppercase text-[#0284C7]">
                         {req.status}
                       </span>
                     </div>
@@ -1811,7 +1811,7 @@ export function DashboardView({
                         onChange={(e) =>
                           setAdminLabels((p) => ({ ...p, [req.uid]: e.target.value }))
                         }
-                        className="min-h-[38px] px-3 py-1.5 bg-white border border-[#E7E5E0] rounded-lg text-xs"
+                        className="min-h-[38px] px-3 py-1.5 bg-white border border-[#CFE4F7] rounded-lg text-xs"
                       />
                       <input
                         type="text"
@@ -1820,7 +1820,7 @@ export function DashboardView({
                         onChange={(e) =>
                           setAdminNotes((p) => ({ ...p, [req.uid]: e.target.value }))
                         }
-                        className="min-h-[38px] px-3 py-1.5 bg-white border border-[#E7E5E0] rounded-lg text-xs"
+                        className="min-h-[38px] px-3 py-1.5 bg-white border border-[#CFE4F7] rounded-lg text-xs"
                       />
                     </div>
 
@@ -1829,7 +1829,7 @@ export function DashboardView({
                         type="button"
                         disabled={reviewingUid === req.uid}
                         onClick={() => void handleAdminDecision(req, 'approved')}
-                        className="min-h-[36px] px-3 py-1.5 rounded-lg bg-[#0E7C5B] text-white text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                        className="min-h-[36px] px-3 py-1.5 rounded-lg bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         Approve
@@ -1854,12 +1854,12 @@ export function DashboardView({
 
       {/* TAB: PROFILE & REGION */}
       {activeTab === 'profile' && (
-        <section className="bg-white border border-[#E7E5E0] rounded-2xl p-5 sm:p-6 max-w-2xl space-y-5">
+        <section className="bg-white border border-[#CFE4F7] rounded-2xl p-5 sm:p-6 max-w-2xl space-y-5">
           <div>
-            <h2 className="font-display text-lg font-bold text-[#141413]">
+            <h2 className="font-display text-lg font-bold text-[#0C2340]">
               Profile &amp; Region
             </h2>
-            <p className="text-xs text-[#5E5D59]">
+            <p className="text-xs text-[#4A6684]">
               Set your city and bio for regional discovery.
             </p>
           </div>
@@ -1870,15 +1870,15 @@ export function DashboardView({
                 <img
                   src={avatarUrl}
                   alt={displayName}
-                  className="w-16 h-16 rounded-full object-cover border border-[#E7E5E0]"
+                  className="w-16 h-16 rounded-full object-cover border border-[#CFE4F7]"
                 />
               ) : (
-                <div className="w-16 h-16 rounded-full bg-[#141413] text-white font-bold flex items-center justify-center">
+                <div className="w-16 h-16 rounded-full bg-[#0C2340] text-white font-bold flex items-center justify-center">
                   {displayName.charAt(0).toUpperCase() || 'M'}
                 </div>
               )}
               <div>
-                <label className="inline-block px-3.5 py-2 rounded-xl border border-[#E7E5E0] bg-[#FAF9F7] text-xs font-semibold text-[#141413] cursor-pointer hover:border-[#0E7C5B]">
+                <label className="inline-block px-3.5 py-2 rounded-xl border border-[#CFE4F7] bg-[#F4F9FF] text-xs font-semibold text-[#0C2340] cursor-pointer hover:border-[#0284C7]">
                   Change Avatar
                   <input
                     type="file"
@@ -1892,26 +1892,26 @@ export function DashboardView({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-[#141413]">
+                <label className="block text-xs font-semibold text-[#0C2340]">
                   Storyteller Name
                 </label>
                 <input
                   type="text"
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
-                  className="w-full min-h-[42px] px-3 py-2 bg-white border border-[#E7E5E0] rounded-xl text-sm text-[#141413] focus:outline-none focus:border-[#0E7C5B]"
+                  className="w-full min-h-[42px] px-3 py-2 bg-white border border-[#CFE4F7] rounded-xl text-sm text-[#0C2340] focus:outline-none focus:border-[#0284C7]"
                   required
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-xs font-semibold text-[#141413]">
+                <label className="block text-xs font-semibold text-[#0C2340]">
                   Role
                 </label>
                 <select
                   value={accountType}
                   onChange={(e) => setAccountType(e.target.value as AccountType)}
-                  className="w-full min-h-[42px] px-3 py-2 bg-white border border-[#E7E5E0] rounded-xl text-sm text-[#141413] focus:outline-none focus:border-[#0E7C5B]"
+                  className="w-full min-h-[42px] px-3 py-2 bg-white border border-[#CFE4F7] rounded-xl text-sm text-[#0C2340] focus:outline-none focus:border-[#0284C7]"
                 >
                   <option value="creator">Storyteller / Creator</option>
                   <option value="business">Media / Studio</option>
@@ -1921,7 +1921,7 @@ export function DashboardView({
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-[#141413]">
+              <label className="block text-xs font-semibold text-[#0C2340]">
                 African City &amp; Country
               </label>
               <input
@@ -1930,7 +1930,7 @@ export function DashboardView({
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
                 placeholder="e.g. Nairobi, Kenya / Lagos, Nigeria / Accra, Ghana"
-                className="w-full min-h-[42px] px-3 py-2 bg-white border border-[#E7E5E0] rounded-xl text-sm text-[#141413] focus:outline-none focus:border-[#0E7C5B]"
+                className="w-full min-h-[42px] px-3 py-2 bg-white border border-[#CFE4F7] rounded-xl text-sm text-[#0C2340] focus:outline-none focus:border-[#0284C7]"
               />
               <datalist id="african-cities-list">
                 {AFRICAN_CITIES.map((city) => (
@@ -1940,20 +1940,20 @@ export function DashboardView({
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-[#141413]">Bio</label>
+              <label className="block text-xs font-semibold text-[#0C2340]">Bio</label>
               <textarea
                 rows={3}
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
                 placeholder="Tell viewers across Africa what kind of stories you share..."
-                className="w-full px-3 py-2 bg-white border border-[#E7E5E0] rounded-xl text-sm text-[#141413] focus:outline-none focus:border-[#0E7C5B]"
+                className="w-full px-3 py-2 bg-white border border-[#CFE4F7] rounded-xl text-sm text-[#0C2340] focus:outline-none focus:border-[#0284C7]"
               />
             </div>
 
             <button
               type="submit"
               disabled={profileSaving}
-              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0E7C5B] text-white text-sm font-semibold hover:bg-[#095E44] disabled:opacity-50 cursor-pointer"
+              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0284C7] text-white text-sm font-semibold hover:bg-[#0369A1] disabled:opacity-50 cursor-pointer"
             >
               {profileSaving ? 'Saving...' : 'Save Profile'}
             </button>

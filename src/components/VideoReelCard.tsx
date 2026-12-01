@@ -425,10 +425,10 @@ export function VideoReelCard({
     <article
       ref={cardRef}
       id={`video-reel-${video.id}`}
-      className="w-full max-w-[440px] mx-auto bg-white border border-[#E7E5E0] rounded-2xl overflow-hidden shadow-xs snap-start"
+      className="w-full max-w-[440px] mx-auto bg-white border border-[#CFE4F7] rounded-2xl overflow-hidden shadow-xs snap-start"
     >
       {/* Clean Pan-African Story Header */}
-      <div className="px-4 py-3 flex items-center justify-between gap-2.5 border-b border-[#E7E5E0]">
+      <div className="px-4 py-3 flex items-center justify-between gap-2.5 border-b border-[#CFE4F7]">
         <button
           type="button"
           onClick={() => onViewProfile(video.authorId)}
@@ -439,22 +439,22 @@ export function VideoReelCard({
               src={video.authorAvatar}
               alt={video.authorName}
               referrerPolicy="no-referrer"
-              className="w-9 h-9 rounded-full object-cover border border-[#E7E5E0] shrink-0"
+              className="w-9 h-9 rounded-full object-cover border border-[#CFE4F7] shrink-0"
             />
           ) : (
-            <div className="w-9 h-9 rounded-full bg-[#0E7C5B] text-white font-bold text-sm flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-full bg-[#0284C7] text-white font-bold text-sm flex items-center justify-center shrink-0">
               {video.authorName.charAt(0).toUpperCase()}
             </div>
           )}
           <div className="min-w-0">
             <div className="flex items-center gap-1">
-              <span className="text-sm font-bold text-[#141413] truncate group-hover:underline">
+              <span className="text-sm font-bold text-[#0C2340] truncate group-hover:underline">
                 {video.authorName}
               </span>
-              {badge && <BadgeCheck className="w-4 h-4 text-[#0E7C5B] shrink-0" />}
+              {badge && <BadgeCheck className="w-4 h-4 text-[#0284C7] shrink-0" />}
             </div>
-            <div className="flex items-center gap-1.5 text-[11px] text-[#5E5D59] truncate">
-              <MapPin className="w-3 h-3 text-[#0E7C5B] shrink-0" />
+            <div className="flex items-center gap-1.5 text-[11px] text-[#4A6684] truncate">
+              <MapPin className="w-3 h-3 text-[#0284C7] shrink-0" />
               <span className="truncate">{video.authorLocation || regionLabel}</span>
               <span aria-hidden="true">·</span>
               <span className="shrink-0">{formatTimestamp(video.createdAt)}</span>
@@ -476,8 +476,8 @@ export function VideoReelCard({
               }
               className={`min-h-[34px] px-3 py-1 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap ${
                 isFollowing
-                  ? 'bg-[#FAF9F7] border border-[#E7E5E0] text-[#141413] hover:bg-[#F2F0EC]'
-                  : 'bg-[#0E7C5B] text-white hover:bg-[#095E44]'
+                  ? 'bg-[#F4F9FF] border border-[#CFE4F7] text-[#0C2340] hover:bg-[#E6F2FC]'
+                  : 'bg-[#0284C7] text-white hover:bg-[#0369A1]'
               }`}
             >
               {isFollowing ? (
@@ -499,7 +499,7 @@ export function VideoReelCard({
               onClick={() => void handleDeleteVideo()}
               disabled={deletingVideo}
               aria-label="Delete story"
-              className="w-9 h-9 rounded-lg text-[#5E5D59] hover:text-[#B91C1C] hover:bg-[#FEF2F2] flex items-center justify-center cursor-pointer"
+              className="w-9 h-9 rounded-lg text-[#4A6684] hover:text-[#B91C1C] hover:bg-[#FEF2F2] flex items-center justify-center cursor-pointer"
             >
               <Trash2 className="w-4 h-4" />
             </button>
@@ -508,7 +508,7 @@ export function VideoReelCard({
       </div>
 
       {/* Vertical 9:16 Video Player */}
-      <div className="relative aspect-[9/16] max-h-[68dvh] w-full bg-[#111827] select-none overflow-hidden">
+      <div className="relative aspect-[9/16] max-h-[68dvh] w-full bg-[#0C2340] select-none overflow-hidden">
         <video
           ref={videoRef}
           src={videoSrc || undefined}
@@ -536,7 +536,7 @@ export function VideoReelCard({
         {!videoSrc && (
           <div
             onClick={handleTogglePlay}
-            className="absolute inset-0 bg-[#111827] flex flex-col items-center justify-center cursor-pointer"
+            className="absolute inset-0 bg-[#0C2340] flex flex-col items-center justify-center cursor-pointer"
           >
             {video.thumbnailUrl && (
               <img
@@ -545,7 +545,7 @@ export function VideoReelCard({
                 className="absolute inset-0 w-full h-full object-cover opacity-85"
               />
             )}
-            <div className="relative z-10 flex flex-col items-center gap-2 px-5 py-3.5 rounded-2xl bg-black/65 backdrop-blur-xs text-white text-center">
+            <div className="relative z-10 flex flex-col items-center gap-2 px-5 py-3.5 rounded-2xl bg-[#0C2340]/70 backdrop-blur-xs text-white text-center">
               {loadingVideo ? (
                 <span className="text-xs font-semibold">
                   {dataSaver ? 'Loading low-quality stream...' : 'Loading story...'}
@@ -554,7 +554,7 @@ export function VideoReelCard({
                 <span className="text-xs font-medium text-[#FCA5A5]">{loadError}</span>
               ) : (
                 <>
-                  <div className="w-12 h-12 rounded-full bg-[#0E7C5B] text-white flex items-center justify-center shadow-lg">
+                  <div className="w-12 h-12 rounded-full bg-[#0284C7] text-white flex items-center justify-center shadow-lg">
                     <Play className="w-6 h-6 fill-current ml-0.5" />
                   </div>
                   <span className="text-xs font-semibold">
@@ -571,7 +571,7 @@ export function VideoReelCard({
             type="button"
             onClick={handleTogglePlay}
             aria-label="Play story"
-            className="absolute inset-0 m-auto w-14 h-14 rounded-full bg-black/55 border border-white/25 text-white flex items-center justify-center cursor-pointer"
+            className="absolute inset-0 m-auto w-14 h-14 rounded-full bg-[#0C2340]/60 border border-white/25 text-white flex items-center justify-center cursor-pointer"
           >
             <Play className="w-7 h-7 fill-current ml-0.5" />
           </button>
@@ -587,11 +587,11 @@ export function VideoReelCard({
                   <span
                     className={`font-bold ${
                       rank === 1
-                        ? 'text-[#FBBF24]'
+                        ? 'text-[#7DD3FC]'
                         : rank === 2
-                          ? 'text-[#E5E7EB]'
+                          ? 'text-[#BAE6FD]'
                           : rank === 3
-                            ? 'text-[#F59E0B]'
+                            ? 'text-[#38BDF8]'
                             : 'text-white'
                     }`}
                   >
@@ -605,7 +605,7 @@ export function VideoReelCard({
               <span>{formatCompactCount(video.viewsCount)} views</span>
             </div>
             {dataSaver && (
-              <span className="inline-flex items-center gap-1 text-[#A7F3D0] text-[11px] font-medium px-1">
+              <span className="inline-flex items-center gap-1 text-[#BAE6FD] text-[11px] font-medium px-1">
                 <Wifi className="w-3 h-3" />
                 Low Quality Mode
               </span>
@@ -618,7 +618,7 @@ export function VideoReelCard({
               onClick={() => onToggleSaved(video.id)}
               aria-label={isSaved ? 'Remove from saved stories' : 'Save story'}
               className={`w-10 h-10 rounded-full flex items-center justify-center cursor-pointer transition-colors ${
-                isSaved ? 'bg-[#0E7C5B] text-white' : 'bg-black/50 text-white'
+                isSaved ? 'bg-[#0284C7] text-white' : 'bg-black/50 text-white'
               }`}
             >
               <Bookmark className={`w-4 h-4 ${isSaved ? 'fill-current' : ''}`} />
@@ -641,7 +641,7 @@ export function VideoReelCard({
         {/* Bottom Gradient Scrim + Story Title Only (No Description) */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
         <div className="absolute bottom-4 left-3.5 right-20 z-20 text-white space-y-0.5">
-          <p className="text-[11px] font-medium text-[#A7F3D0]">{regionLabel}</p>
+          <p className="text-[11px] font-medium text-[#7DD3FC]">{regionLabel}</p>
           <h3 className="font-display text-base font-bold leading-snug line-clamp-2 drop-shadow">
             {video.title}
           </h3>
@@ -676,7 +676,7 @@ export function VideoReelCard({
           >
             <div
               className={`w-11 h-11 rounded-full backdrop-blur-xs flex items-center justify-center ${
-                commentsOpen ? 'bg-[#0E7C5B] text-white' : 'bg-black/50 text-white'
+                commentsOpen ? 'bg-[#0284C7] text-white' : 'bg-black/50 text-white'
               }`}
             >
               <MessageCircle className="w-5 h-5" />
@@ -696,8 +696,8 @@ export function VideoReelCard({
             <div
               className={`w-11 h-11 rounded-full flex items-center justify-center backdrop-blur-xs ${
                 hasVotedThisVideo
-                  ? 'bg-[#0E7C5B] text-white'
-                  : 'bg-black/50 text-white hover:bg-[#0E7C5B]/80'
+                  ? 'bg-[#0284C7] text-white'
+                  : 'bg-black/50 text-white hover:bg-[#0284C7]/85'
               }`}
             >
               {hasVotedThisVideo ? (
@@ -728,7 +728,7 @@ export function VideoReelCard({
       </div>
 
       {/* Action Bar: Like, Comment, Share, Vote, WhatsApp & Profile */}
-      <div className="px-3.5 py-2.5 bg-white border-t border-[#E7E5E0] flex items-center justify-between gap-1.5 flex-wrap text-xs">
+      <div className="px-3.5 py-2.5 bg-white border-t border-[#CFE4F7] flex items-center justify-between gap-1.5 flex-wrap text-xs">
         <div className="flex items-center gap-1 flex-wrap">
           <button
             type="button"
@@ -738,7 +738,7 @@ export function VideoReelCard({
             className={`min-h-[36px] px-2.5 py-1 rounded-lg font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
               liked
                 ? 'bg-[#FEF2F2] text-[#DC2626]'
-                : 'text-[#5E5D59] hover:bg-[#FAF9F7] hover:text-[#141413]'
+                : 'text-[#4A6684] hover:bg-[#F4F9FF] hover:text-[#0C2340]'
             }`}
           >
             <Heart className={`w-3.5 h-3.5 ${liked ? 'fill-current' : ''}`} />
@@ -751,8 +751,8 @@ export function VideoReelCard({
             aria-expanded={commentsOpen}
             className={`min-h-[36px] px-2.5 py-1 rounded-lg font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
               commentsOpen
-                ? 'bg-[#ECFDF5] text-[#0E7C5B]'
-                : 'text-[#5E5D59] hover:bg-[#FAF9F7] hover:text-[#141413]'
+                ? 'bg-[#E0F2FE] text-[#0369A1]'
+                : 'text-[#4A6684] hover:bg-[#F4F9FF] hover:text-[#0C2340]'
             }`}
           >
             <MessageCircle className="w-3.5 h-3.5" />
@@ -762,7 +762,7 @@ export function VideoReelCard({
           <button
             type="button"
             onClick={() => void handleShare()}
-            className="min-h-[36px] px-2.5 py-1 rounded-lg font-semibold inline-flex items-center gap-1.5 text-[#5E5D59] hover:bg-[#FAF9F7] hover:text-[#141413] cursor-pointer transition-colors"
+            className="min-h-[36px] px-2.5 py-1 rounded-lg font-semibold inline-flex items-center gap-1.5 text-[#4A6684] hover:bg-[#F4F9FF] hover:text-[#0C2340] cursor-pointer transition-colors"
           >
             <Share2 className="w-3.5 h-3.5" />
             <span className="tabular-nums">Share ({formatCompactCount(video.sharesCount)})</span>
@@ -774,8 +774,8 @@ export function VideoReelCard({
             disabled={voteBusy}
             className={`min-h-[36px] px-2.5 py-1 rounded-lg font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
               hasVotedThisVideo
-                ? 'bg-[#ECFDF5] text-[#0E7C5B]'
-                : 'text-[#5E5D59] hover:bg-[#FAF9F7] hover:text-[#141413]'
+                ? 'bg-[#E0F2FE] text-[#0369A1]'
+                : 'text-[#4A6684] hover:bg-[#F4F9FF] hover:text-[#0C2340]'
             }`}
           >
             <ThumbsUp className="w-3.5 h-3.5" />
@@ -794,7 +794,7 @@ export function VideoReelCard({
               void incrementChallengeVideoShare(video.id);
             }}
             aria-label={`Share ${video.title} to WhatsApp`}
-            className="min-h-[36px] px-3 py-1 rounded-lg bg-[#128C7E] hover:bg-[#0E7266] text-white font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
+            className="min-h-[36px] px-3 py-1 rounded-lg bg-[#0284C7] hover:bg-[#0369A1] text-white font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
           >
             <MessageCircle className="w-3.5 h-3.5 shrink-0" />
             <span>Share to WhatsApp</span>
@@ -803,7 +803,7 @@ export function VideoReelCard({
           <button
             type="button"
             onClick={() => onViewProfile(video.authorId)}
-            className="min-h-[36px] px-3 py-1 rounded-lg border border-[#E7E5E0] bg-[#FAF9F7] hover:border-[#0E7C5B] hover:text-[#0E7C5B] text-[#141413] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
+            className="min-h-[36px] px-3 py-1 rounded-lg border border-[#CFE4F7] bg-[#F4F9FF] hover:border-[#0284C7] hover:text-[#0284C7] text-[#0C2340] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
           >
             <span>Profile</span>
           </button>
@@ -814,31 +814,31 @@ export function VideoReelCard({
       <section
         ref={commentsSectionRef}
         aria-label={`Comments for ${video.title}`}
-        className="border-t border-[#E7E5E0] bg-[#FAF9F7]"
+        className="border-t border-[#CFE4F7] bg-[#F4F9FF]"
       >
         <button
           type="button"
           onClick={() => setCommentsOpen((prev) => !prev)}
           aria-expanded={commentsOpen}
-          className="w-full px-4 py-2.5 flex items-center justify-between text-xs font-semibold text-[#141413] hover:bg-[#F2F0EC] transition-colors cursor-pointer"
+          className="w-full px-4 py-2.5 flex items-center justify-between text-xs font-semibold text-[#0C2340] hover:bg-[#E6F2FC] transition-colors cursor-pointer"
         >
           <span className="inline-flex items-center gap-1.5">
-            <MessageCircle className="w-3.5 h-3.5 text-[#0E7C5B]" />
+            <MessageCircle className="w-3.5 h-3.5 text-[#0284C7]" />
             <span>Comments ({video.commentsCount})</span>
           </span>
-          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#5E5D59]">
+          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#4A6684]">
             <span>{commentsOpen ? 'Hide' : video.commentsCount > 0 ? 'Read & reply' : 'Add comment'}</span>
             {commentsOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
           </span>
         </button>
 
         {commentsOpen && (
-          <div className="border-t border-[#E7E5E0] bg-white">
+          <div className="border-t border-[#CFE4F7] bg-white">
             <div className="max-h-64 overflow-y-auto px-4 py-3 space-y-3">
               {!commentsLoaded ? (
-                <p className="text-xs text-[#5E5D59] text-center py-4">Loading comments...</p>
+                <p className="text-xs text-[#4A6684] text-center py-4">Loading comments...</p>
               ) : comments.length === 0 ? (
-                <p className="text-xs text-[#5E5D59] text-center py-4">
+                <p className="text-xs text-[#4A6684] text-center py-4">
                   No comments yet.
                 </p>
               ) : (
@@ -854,23 +854,23 @@ export function VideoReelCard({
                           src={c.authorAvatar}
                           alt={c.authorName}
                           referrerPolicy="no-referrer"
-                          className="w-7 h-7 rounded-full object-cover shrink-0 mt-0.5 border border-[#E7E5E0]"
+                          className="w-7 h-7 rounded-full object-cover shrink-0 mt-0.5 border border-[#CFE4F7]"
                         />
                       ) : (
-                        <div className="w-7 h-7 rounded-full bg-[#0E7C5B] text-white font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        <div className="w-7 h-7 rounded-full bg-[#0284C7] text-white font-bold flex items-center justify-center shrink-0 mt-0.5">
                           {c.authorName.charAt(0).toUpperCase()}
                         </div>
                       )}
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-bold text-[#141413] truncate">
+                          <span className="font-bold text-[#0C2340] truncate">
                             {c.authorName}
                           </span>
-                          <span className="text-[10px] text-[#5E5D59] shrink-0">
+                          <span className="text-[10px] text-[#4A6684] shrink-0">
                             {formatTimestamp(c.createdAt)}
                           </span>
                         </div>
-                        <p className="text-[#3F3E3B] break-words mt-0.5">{c.text}</p>
+                        <p className="text-[#1E3A5F] break-words mt-0.5">{c.text}</p>
                       </div>
                       {canDeleteComment && (
                         <button
@@ -879,7 +879,7 @@ export function VideoReelCard({
                           onClick={() => void handleDeleteComment(c.id)}
                           aria-label="Delete comment"
                           title={isCommentAuthor ? 'Delete your comment' : 'Remove comment'}
-                          className="p-1.5 rounded-lg text-[#5E5D59] hover:text-[#B91C1C] hover:bg-[#FEF2F2] disabled:opacity-50 cursor-pointer shrink-0"
+                          className="p-1.5 rounded-lg text-[#4A6684] hover:text-[#B91C1C] hover:bg-[#FEF2F2] disabled:opacity-50 cursor-pointer shrink-0"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -893,7 +893,7 @@ export function VideoReelCard({
             {user ? (
               <form
                 onSubmit={(e) => void handleAddComment(e)}
-                className="p-3 border-t border-[#E7E5E0] flex items-center gap-2 bg-[#FAF9F7]"
+                className="p-3 border-t border-[#CFE4F7] flex items-center gap-2 bg-[#F4F9FF]"
               >
                 <input
                   ref={commentInputRef}
@@ -904,25 +904,25 @@ export function VideoReelCard({
                   value={commentText}
                   onChange={(e) => setCommentText(e.target.value)}
                   disabled={commentBusy}
-                  className="flex-1 min-w-0 min-h-[40px] px-3 py-2 bg-white border border-[#E7E5E0] rounded-xl text-sm sm:text-xs text-[#141413] placeholder-[#9E9A93] focus:outline-none focus:border-[#0E7C5B]"
+                  className="flex-1 min-w-0 min-h-[40px] px-3 py-2 bg-white border border-[#CFE4F7] rounded-xl text-sm sm:text-xs text-[#0C2340] placeholder-[#7D99B5] focus:outline-none focus:border-[#0284C7]"
                 />
                 <button
                   type="submit"
                   disabled={commentBusy || !commentText.trim()}
                   aria-label="Post comment"
-                  className="min-h-[40px] px-3.5 rounded-xl bg-[#0E7C5B] hover:bg-[#095E44] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 disabled:opacity-50 cursor-pointer shrink-0"
+                  className="min-h-[40px] px-3.5 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 disabled:opacity-50 cursor-pointer shrink-0"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>{commentBusy ? 'Posting...' : 'Post'}</span>
                 </button>
               </form>
             ) : (
-              <div className="p-3 border-t border-[#E7E5E0] bg-[#FAF9F7] flex items-center justify-between gap-2">
-                <span className="text-xs text-[#5E5D59]">Sign in to post a comment.</span>
+              <div className="p-3 border-t border-[#CFE4F7] bg-[#F4F9FF] flex items-center justify-between gap-2">
+                <span className="text-xs text-[#4A6684]">Sign in to post a comment.</span>
                 <button
                   type="button"
                   onClick={() => void signInWithGoogle()}
-                  className="min-h-[36px] px-3.5 py-1.5 rounded-xl bg-[#0E7C5B] hover:bg-[#095E44] text-white text-xs font-semibold cursor-pointer shrink-0"
+                  className="min-h-[36px] px-3.5 py-1.5 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs font-semibold cursor-pointer shrink-0"
                 >
                   Sign In
                 </button>

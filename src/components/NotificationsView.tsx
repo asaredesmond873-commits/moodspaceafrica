@@ -279,20 +279,20 @@ export function NotificationsView({
   if (!user) {
     return (
       <main className="max-w-xl mx-auto px-4 sm:px-6 py-16">
-        <div className="bg-white border border-[#E7E5E0] rounded-2xl p-8 text-center space-y-4">
-          <div className="w-12 h-12 rounded-2xl bg-[#ECFDF5] text-[#0E7C5B] flex items-center justify-center mx-auto">
+        <div className="bg-white border border-[#CFE4F7] rounded-2xl p-8 text-center space-y-4">
+          <div className="w-12 h-12 rounded-2xl bg-[#E0F2FE] text-[#0284C7] flex items-center justify-center mx-auto">
             <Bell className="w-6 h-6" />
           </div>
-          <h1 className="font-display text-2xl font-bold text-[#141413]">
+          <h1 className="font-display text-2xl font-bold text-[#0C2340]">
             Notifications
           </h1>
-          <p className="text-sm text-[#5E5D59]">
+          <p className="text-sm text-[#4A6684]">
             Followers, comments, and profile views.
           </p>
           <button
             type="button"
             onClick={() => void signInWithGoogle()}
-            className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0E7C5B] text-white text-sm font-semibold hover:bg-[#095E44] cursor-pointer"
+            className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0284C7] text-white text-sm font-semibold hover:bg-[#0369A1] cursor-pointer"
           >
             Sign In with Google
           </button>
@@ -305,8 +305,8 @@ export function NotificationsView({
     <main className="max-w-2xl mx-auto px-4 sm:px-6 pt-6 pb-20 space-y-5">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-bold text-[#141413]">Notifications</h1>
-          <p className="text-xs text-[#5E5D59]">
+          <h1 className="font-display text-2xl font-bold text-[#0C2340]">Notifications</h1>
+          <p className="text-xs text-[#4A6684]">
             {unreadCount > 0
               ? `${unreadCount} new ${unreadCount === 1 ? 'update' : 'updates'}`
               : 'All caught up'}
@@ -317,7 +317,7 @@ export function NotificationsView({
           <button
             type="button"
             onClick={handleMarkAllRead}
-            className="min-h-[40px] px-3.5 py-2 rounded-xl border border-[#E7E5E0] bg-white text-xs font-semibold text-[#141413] hover:border-[#0E7C5B] hover:text-[#0E7C5B] inline-flex items-center gap-1.5 cursor-pointer"
+            className="min-h-[40px] px-3.5 py-2 rounded-xl border border-[#CFE4F7] bg-white text-xs font-semibold text-[#0C2340] hover:border-[#0284C7] hover:text-[#0284C7] inline-flex items-center gap-1.5 cursor-pointer"
           >
             <CheckCheck className="w-4 h-4" />
             <span>Mark all read</span>
@@ -325,7 +325,7 @@ export function NotificationsView({
         )}
       </div>
 
-      <div className="inline-flex items-center p-1 bg-white border border-[#E7E5E0] rounded-xl">
+      <div className="inline-flex items-center p-1 bg-white border border-[#CFE4F7] rounded-xl">
         {[
           { id: 'all' as const, label: 'All Activity' },
           { id: 'friends' as const, label: 'Friends & Comments' },
@@ -338,7 +338,7 @@ export function NotificationsView({
               type="button"
               onClick={() => setFilter(tab.id)}
               className={`min-h-[36px] px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                active ? 'bg-[#141413] text-white' : 'text-[#5E5D59] hover:text-[#141413]'
+                active ? 'bg-[#0284C7] text-white' : 'text-[#4A6684] hover:text-[#0C2340]'
               }`}
             >
               {tab.label}
@@ -348,15 +348,15 @@ export function NotificationsView({
       </div>
 
       {filteredActivities.length === 0 ? (
-        <div className="bg-white border border-[#E7E5E0] rounded-2xl p-10 text-center space-y-2.5">
-          <Bell className="w-8 h-8 text-[#0E7C5B] mx-auto" />
-          <h2 className="font-display text-base font-bold text-[#141413]">No activity yet</h2>
-          <p className="text-xs text-[#5E5D59]">
+        <div className="bg-white border border-[#CFE4F7] rounded-2xl p-10 text-center space-y-2.5">
+          <Bell className="w-8 h-8 text-[#0284C7] mx-auto" />
+          <h2 className="font-display text-base font-bold text-[#0C2340]">No activity yet</h2>
+          <p className="text-xs text-[#4A6684]">
             Updates from your stories and followers appear here.
           </p>
         </div>
       ) : (
-        <ul className="bg-white border border-[#E7E5E0] rounded-2xl divide-y divide-[#F0EEE9] overflow-hidden">
+        <ul className="bg-white border border-[#CFE4F7] rounded-2xl divide-y divide-[#E6F2FC] overflow-hidden">
           {filteredActivities.map((item) => {
             const isUnread = item.createdAtMs > lastReadMs;
             const handleClick = () => {
@@ -372,30 +372,30 @@ export function NotificationsView({
                 <button
                   type="button"
                   onClick={handleClick}
-                  className={`w-full px-4 py-3.5 flex items-start gap-3 text-left transition-colors hover:bg-[#FAF9F7] cursor-pointer ${
-                    isUnread ? 'bg-[#ECFDF5]/40' : ''
+                  className={`w-full px-4 py-3.5 flex items-start gap-3 text-left transition-colors hover:bg-[#F4F9FF] cursor-pointer ${
+                    isUnread ? 'bg-[#E0F2FE]/50' : ''
                   }`}
                 >
-                  <div className="w-10 h-10 rounded-full bg-[#FAF9F7] border border-[#E7E5E0] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-[#F4F9FF] border border-[#CFE4F7] flex items-center justify-center shrink-0">
                     {item.kind === 'follow' ? (
-                      <UserPlus className="w-4 h-4 text-[#0E7C5B]" />
+                      <UserPlus className="w-4 h-4 text-[#0284C7]" />
                     ) : item.kind === 'comment' ? (
-                      <MessageCircle className="w-4 h-4 text-[#0E7C5B]" />
+                      <MessageCircle className="w-4 h-4 text-[#0284C7]" />
                     ) : item.kind === 'profile_view' ? (
-                      <Eye className="w-4 h-4 text-[#0E7C5B]" />
+                      <Eye className="w-4 h-4 text-[#0284C7]" />
                     ) : item.kind === 'winner' ? (
-                      <Trophy className="w-4 h-4 text-[#D97706]" />
+                      <Trophy className="w-4 h-4 text-[#0284C7]" />
                     ) : (
-                      <Video className="w-4 h-4 text-[#0E7C5B]" />
+                      <Video className="w-4 h-4 text-[#0284C7]" />
                     )}
                   </div>
 
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold text-[#141413] leading-snug">
+                    <p className="text-sm font-semibold text-[#0C2340] leading-snug">
                       {item.title}
                     </p>
-                    <p className="text-xs text-[#5E5D59] line-clamp-2 mt-0.5">{item.detail}</p>
-                    <p className="text-[11px] text-[#9E9A93] mt-1">{item.createdAtLabel}</p>
+                    <p className="text-xs text-[#4A6684] line-clamp-2 mt-0.5">{item.detail}</p>
+                    <p className="text-[11px] text-[#7D99B5] mt-1">{item.createdAtLabel}</p>
                   </div>
                 </button>
               </li>
